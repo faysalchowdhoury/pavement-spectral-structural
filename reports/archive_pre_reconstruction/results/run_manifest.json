@@ -1,0 +1,76 @@
+{
+  "seed": 20260101,
+  "python": "3.12.10",
+  "sklearn": "1.9.1",
+  "numpy": "2.5.5",
+  "pandas": "3.1.1",
+  "model_table": {
+    "pairs_in": 95,
+    "pairs_with_all_required_values": 95
+  },
+  "external_table": {
+    "pairs_in": 2,
+    "pairs_with_all_required_values": 2
+  },
+  "bootstrap_outer_calibration": 500,
+  "bootstrap_inner_calibration": 100,
+  "chosen_residual_params_per_fold": [
+    {
+      "base_alpha": 10.0,
+      "coupling_alpha": 0.1,
+      "coupling_l1_ratio": 0.5
+    },
+    {
+      "base_alpha": 10.0,
+      "coupling_alpha": 0.1,
+      "coupling_l1_ratio": 0.5
+    },
+    {
+      "base_alpha": 10.0,
+      "coupling_alpha": 0.1,
+      "coupling_l1_ratio": 0.5
+    },
+    {
+      "base_alpha": 10.0,
+      "coupling_alpha": 0.1,
+      "coupling_l1_ratio": 0.5
+    },
+    {
+      "base_alpha": 10.0,
+      "coupling_alpha": 0.1,
+      "coupling_l1_ratio": 0.5
+    }
+  ],
+  "generalization": {
+    "Mainline_to_LowVolumeRoad": {
+      "n_train": 90,
+      "n_test": 5,
+      "train_sections": 34,
+      "test_sections": 5
+    },
+    "Flexible_to_Rigid": {
+      "n_train": 71,
+      "n_test": 24,
+      "train_sections": 30,
+      "test_sections": 9
+    },
+    "Rigid_to_Flexible": {
+      "n_train": 24,
+      "n_test": 71,
+      "train_sections": 9,
+      "test_sections": 30
+    }
+  },
+  "external": {
+    "pairs": 2,
+    "sections": 2
+  },
+  "speed_protocol_mph": 60.0,
+  "temp_ref_c": 20.0,
+  "config_sha256": {
+    "experiments.yaml": "f300d09c655c79e8ff75c00a1fa7a1e6cf41a827d7fe84458ff87ce0ea1f3fdd",
+    "multiloop.yaml": "f56a013e9bad97fb810c6fb0858b2ab415a317260621cb12b634080accd3b712",
+    "features.yaml": "9dfbd4be25da56c3b7ce484c64f39b3e7bb693c7de2c4533d602e333c65b9395"
+  },
+  "temporal": null
+}

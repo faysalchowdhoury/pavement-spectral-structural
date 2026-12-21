@@ -1,0 +1,32 @@
+{
+  "fits": {
+    "within_cell": {
+      "slope_speed": 0.0,
+      "slope_temp": -0.034746027580520235,
+      "ci_speed": [
+        0.0,
+        0.0
+      ],
+      "ci_temp": [
+        -0.07537788427301424,
+        0.01762777132635494
+      ]
+    },
+    "pooled": {
+      "slope_speed": 0.0,
+      "slope_temp": 0.047220279600055926,
+      "ci_speed": [
+        0.0,
+        0.0
+      ],
+      "ci_temp": [
+        0.00020294879760143777,
+        0.09936682403591557
+      ]
+    }
+  },
+  "selected": "pooled",
+  "note": "fit on all declared sections for description only; speed slope not estimable because the protocol fixes the test speed",
+  "selected_slope_temp_db_per_c": 0.047220279600055926,
+  "train_sections": 39
+}

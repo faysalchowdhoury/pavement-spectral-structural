@@ -1,0 +1,180 @@
+{
+  "status": "GO",
+  "gates": {
+    "G1_coverage": {
+      "pass": true,
+      "states": 1,
+      "loops_meeting_min": [
+        "LowVolumeRoad",
+        "Mainline"
+      ],
+      "families_meeting_min": [
+        "Flexible",
+        "Rigid"
+      ],
+      "min_sections_per_group": 10
+    },
+    "G2_matched_triples": {
+      "pass": true,
+      "value": 234,
+      "threshold": 150
+    },
+    "G3_sections": {
+      "pass": true,
+      "value": 106,
+      "threshold": 30
+    },
+    "G4_clean_pairs": {
+      "pass": true,
+      "value_1yr": 52,
+      "value_2yr": 43,
+      "threshold_1yr": 45,
+      "threshold_2yr": 35
+    },
+    "all_pass": true
+  },
+  "coverage": {
+    "per_loop": {
+      "LowVolumeRoad": 15,
+      "Mainline": 91
+    },
+    "per_family": {
+      "Flexible": 67,
+      "Rigid": 39
+    },
+    "loops_ok": [
+      "LowVolumeRoad",
+      "Mainline"
+    ],
+    "families_ok": [
+      "Flexible",
+      "Rigid"
+    ],
+    "cross_tab": {
+      "LowVolumeRoad": {
+        "Flexible": 15,
+        "Rigid": 0
+      },
+      "Mainline": {
+        "Flexible": 52,
+        "Rigid": 39
+      }
+    },
+    "unassigned_sections": 0
+  },
+  "logs": {
+    "obsi": {
+      "rows_in": 165492,
+      "after_tire": 165492,
+      "after_grind_rows": 161334,
+      "after_composite_comments": 140689,
+      "visits_full_band_set": 2287
+    },
+    "fwd": {
+      "rows_in": 53537,
+      "after_surface_layer": 53441,
+      "after_position": 20769,
+      "after_min_drops": 19779,
+      "rows_missing_required_offset": 613,
+      "visits": 18265
+    },
+    "van": {
+      "rows_in": 21032,
+      "visits": 8439
+    },
+    "cm": {
+      "rows_in": 3351,
+      "visits": 631
+    },
+    "maintenance": {
+      "events_total": 1681,
+      "events_breaking": 629,
+      "events_undated": 0
+    }
+  },
+  "generalization_splits": {
+    "Mainline_to_LowVolumeRoad": {
+      "train_triples": 212,
+      "train_sections": 91,
+      "test_triples": 22,
+      "test_sections": 15
+    },
+    "Flexible_to_Rigid": {
+      "train_triples": 151,
+      "train_sections": 67,
+      "test_triples": 83,
+      "test_sections": 39
+    },
+    "Rigid_to_Flexible": {
+      "train_triples": 83,
+      "train_sections": 39,
+      "test_triples": 151,
+      "test_sections": 67
+    }
+  },
+  "external_us169": {
+    "triples": 51,
+    "clean_pairs_1yr": 2,
+    "clean_pairs_2yr": 0
+  },
+  "secondary_triples_circular_meter": 56,
+  "secondary_pairs_cm": {
+    "clean_1yr": 3,
+    "clean_2yr": 10
+  },
+  "triples_outside_declared_groups": 51,
+  "export_sha256": [
+    {
+      "file": "cm_visits.csv",
+      "sha256": "42e65c10186479402856bf478c70247313233711a4ad44bae08ec6cc6f246eb7"
+    },
+    {
+      "file": "fwd_sessions.csv",
+      "sha256": "e8981f35e490076f49ead90511972789693cc3936833bedf42afea3e2ffd1025"
+    },
+    {
+      "file": "fwd_visits.csv",
+      "sha256": "92ebf4a241344d1b0a42f9796384b0569c70731915de250055962349faaf6ce8"
+    },
+    {
+      "file": "merra_temp_hourly.csv",
+      "sha256": "ad103c1d7590ca9f3b03913f1e3aff6113728397ecf2ef13bc388fc35ce9f228"
+    },
+    {
+      "file": "obsi_band_visits.csv",
+      "sha256": "358dd0e6711c42c695cd306751a65143010dea8faec9bd92f412b569a8b065ef"
+    },
+    {
+      "file": "obsi_bands.csv",
+      "sha256": "c40b8a420dcba678a8e340001bb0eae31dab8e87f5e883cfb6c1a5487d9ba68b"
+    },
+    {
+      "file": "obsi_sum_visits.csv",
+      "sha256": "4087884033816969741994087eb4f522e65d758a5aea5d1bd784b725a28965d7"
+    },
+    {
+      "file": "obsi_summary.csv",
+      "sha256": "9e9e11274f0941abc6f9d0f3f8ef5d08a5a27026977abae76b831810ada5ca8d"
+    },
+    {
+      "file": "sections.csv",
+      "sha256": "aa4714728be1bd92ce875c63f4e684218bcc362c01d8f77f920e7d20a05613f2"
+    },
+    {
+      "file": "texture_circular_meter.csv",
+      "sha256": "973c4553b0f83d49ffded7ce6fb03ea6946cfbcb6c7b336808747498d70a680c"
+    },
+    {
+      "file": "texture_van.csv",
+      "sha256": "5474dd5286fdaae7b40e6daca99b31e75cd037015b26e2c91921255edbfff0f2"
+    },
+    {
+      "file": "timeline.csv",
+      "sha256": "bb8855fec7ca2f35d3bad63e4bcb94dcfab53b38bd6234a5787b51368325a2ee"
+    },
+    {
+      "file": "van_texture_visits.csv",
+      "sha256": "b51166bb0d2d2220852fdffc48eb4fea261075bc7b8de4662617d983b61e0d8f"
+    }
+  ]
+}

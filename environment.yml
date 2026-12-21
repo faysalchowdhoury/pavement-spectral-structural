@@ -1,0 +1,14 @@
+name: pavement-spectral-structural
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - numpy>=1.26
+  - pandas>=2.1
+  - scipy>=1.11
+  - scikit-learn>=1.4
+  - lightgbm>=4.0
+  - matplotlib>=3.8
+  - pyyaml
+  - openpyxl
+  - pytest

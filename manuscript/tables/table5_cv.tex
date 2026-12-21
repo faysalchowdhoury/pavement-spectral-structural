@@ -1,0 +1,20 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Nested section-grouped cross-validation. RMSE in ln units (S, stiffness loss) and dBA (A, OBSI level), with 95 percent section-bootstrap intervals in brackets.}
+\label{tab:cv}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.12\linewidth}>{\centering\arraybackslash}p{0.12\linewidth}ccc>{\centering\arraybackslash}p{0.12\linewidth}ccc}
+\toprule
+Model & RMSE (S) & MAE (S) & $R^2$ (S) & Skill (S) & RMSE (A) & MAE (A) & $R^2$ (A) & Skill (A) \\
+\midrule
+Persistence & 0.411 [0.338, 0.484] & 0.305 & -0.16 & 0 & 1.451 [1.279, 1.617] & 1.134 & 0.26 & 0 \\
+Training mean & 0.384 [0.315, 0.453] & 0.291 & -0.01 & 0.07 & 1.779 [1.415, 2.106] & 1.412 & -0.11 & -0.23 \\
+Ridge & 0.278 [0.231, 0.327] & 0.210 & 0.47 & 0.32 & 0.652 [0.557, 0.750] & 0.521 & 0.85 & 0.55 \\
+Elastic net & 0.276 [0.231, 0.321] & 0.208 & 0.48 & 0.33 & 0.652 [0.544, 0.757] & 0.512 & 0.85 & 0.55 \\
+Random forest & 0.250 [0.181, 0.318] & 0.169 & 0.57 & 0.39 & 0.767 [0.623, 0.918] & 0.602 & 0.79 & 0.47 \\
+LightGBM & 0.264 [0.190, 0.335] & 0.181 & 0.52 & 0.36 & 0.756 [0.616, 0.903] & 0.601 & 0.80 & 0.48 \\
+Residual decomposition & 0.295 [0.239, 0.355] & 0.222 & 0.41 & 0.28 & 0.657 [0.572, 0.743] & 0.527 & 0.85 & 0.55 \\
+\bottomrule
+\end{tabular}
+\end{table}

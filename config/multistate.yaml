@@ -1,0 +1,53 @@
+# Multi-state Stage 0B configuration.
+#
+# Each entry in `sources` is one real file group on disk. The state code is
+# declared here by the author after reading the agency file. It is never guessed.
+# Column mappings follow the same rule as data_schema.yaml: null until verified
+# against the real headers (see reports/raw_header_inventory.md), then set
+# verified: true.
+#
+# Example entry (do not enable until the files and headers are verified):
+#   - name: mnroad_fwd
+#     state: MN
+#     kind: fwd              # one of: fwd, obsi, mpd, maintenance
+#     dir: data/raw/mnroad/fwd
+#     verified: false
+#     columns: {section: null, date: null, lane: null, wheelpath: null}
+
+sources: []
+
+windows_days:
+  fwd_obsi: 30
+  obsi_mpd: 30
+  fwd_mpd: 60
+
+maintenance:
+  post_event_exclusion_days: 90
+
+horizons:
+  tolerance_days: 90
+
+gates:
+  g1_min_states: 4
+  g2_min_triples: 150
+  g3_min_sections: 30
+  g4_min_clean_pairs_1yr: 100
+  g4_min_clean_pairs_2yr: 75
+
+raw_dirs_checked: [data/raw/mnroad, data/raw/caltrans, data/raw/ncat, data/raw/state_dots, data/raw/italy_tuscany]
+
+manual_download_pages:
+  - "https://rosap.ntl.bts.gov/"
+  - "https://www.dot.state.mn.us/mnroad/"
+  - "https://ucprc.ucdavis.edu/"
+  - "https://eng.auburn.edu/research/centers/ncat/"
+
+# Audit notes written to reports/stage0b_matching_audit.md while the gate is not GO.
+# Each note states a measured fact about a file on disk. None is an empirical result.
+source_notes:
+  - "MN: MnROAD FWD workbook covers cells 513, 53 and 613 only (18847 drops, concrete). The OBSI workbook covers cells 2, 3, 4, 15, 16 and 70 (1107 runs, overall level only, no 1/3-octave bands). The two files share no cell, so no FWD to OBSI match exists. No MPD or maintenance table is on disk."
+  - "MN: concreteTSD-main.zip holds Traffic Speed Deflectometer workbooks and MATLAB code. TSD is not FWD and has no OBSI counterpart on disk."
+  - "CA: the Caltrans/UCPRC file is a 352-page report. Its 323 extracted tables are glossaries, unit conversions and summary statistics over 71 sections. They are not per-section, per-date measurements."
+  - "AL: the NCAT file is a 197-page Phase VI report. Its 75 extracted tables are test-method lists, laboratory modulus tables and mix properties. They contain no FWD basins and no tire-pavement noise levels by section and date."
+  - "MN: the MnROAD CAPT PDF is a 51-page pooled-fund report with 4 extractable tables and no section-level noise or deflection records."
+  - "IT: the Tuscany workbook has 1/3-octave CPX and SPB noise with repeats, IRI and MPD, but no FWD. It is outside the three-state design and is not declared as a source."

@@ -1,0 +1,20 @@
+\begin{table}[H]
+\centering
+\small
+\caption{Forecasting the acoustic increment $\Delta$OBSI (descriptive), in dBA. Intervals are 95 percent section-bootstrap intervals on RMSE.}
+\label{tab:delta}
+\resizebox{\linewidth}{!}{%
+\begin{tabular}{lcccccc}
+\toprule
+Model & CV RMSE & CV $R^2$ & CV skill & Temporal RMSE & Temporal $R^2$ & Temporal skill \\
+\midrule
+Persistence & 1.451 [1.279, 1.617] & -0.21 & 0 & 1.297 [1.002, 1.566] & -0.15 & 0 \\
+Training mean & 1.345 [1.221, 1.475] & -0.04 & 0.07 & 1.284 [1.090, 1.485] & -0.13 & 0.01 \\
+Ridge & 0.674 [0.570, 0.774] & 0.74 & 0.54 & 1.080 [0.778, 1.370] & 0.20 & 0.17 \\
+Elastic net & 0.693 [0.589, 0.802] & 0.72 & 0.52 & 1.064 [0.761, 1.357] & 0.22 & 0.18 \\
+Random forest & 0.595 [0.480, 0.716] & 0.80 & 0.59 & 0.664 [0.508, 0.816] & 0.70 & 0.49 \\
+LightGBM & 0.673 [0.524, 0.829] & 0.74 & 0.54 & 0.752 [0.613, 0.886] & 0.61 & 0.42 \\
+Residual decomposition & 0.644 [0.559, 0.730] & 0.76 & 0.56 & 2.492 [1.358, 3.405] & -3.26 & -0.92 \\
+\bottomrule
+\end{tabular}}
+\end{table}

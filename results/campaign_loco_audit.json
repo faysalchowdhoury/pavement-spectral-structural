@@ -1,0 +1,184 @@
+{
+  "min_test_pairs": 9,
+  "min_train_pairs": 20,
+  "merge_days": 10,
+  "campaigns": [
+    {
+      "campaign_dates": [
+        "2011-04-18"
+      ],
+      "n_test_pairs": 0,
+      "test_sections": 0,
+      "n_train_pairs": 83,
+      "train_sections": 39,
+      "sections_in_both": 0,
+      "status": "SKIPPED",
+      "reason": "needs at least 9 test and 20 training pairs"
+    },
+    {
+      "campaign_dates": [
+        "2013-04-03"
+      ],
+      "n_test_pairs": 12,
+      "test_sections": 12,
+      "n_train_pairs": 43,
+      "train_sections": 26,
+      "sections_in_both": 8,
+      "status": "RAN",
+      "train_calibration_slope": -0.023702955685642894,
+      "chosen": {
+        "persistence": {},
+        "train_mean": {},
+        "ridge": {
+          "alpha": 10.0
+        },
+        "elastic_net": {
+          "alpha": 0.1,
+          "l1_ratio": 0.1
+        },
+        "residual_decomposition": {
+          "base_alpha": 10.0,
+          "coupling_alpha": 0.1,
+          "coupling_l1_ratio": 0.1
+        }
+      }
+    },
+    {
+      "campaign_dates": [
+        "2014-03-26"
+      ],
+      "n_test_pairs": 21,
+      "test_sections": 21,
+      "n_train_pairs": 56,
+      "train_sections": 30,
+      "sections_in_both": 14,
+      "status": "RAN",
+      "train_calibration_slope": 0.010909532430859034,
+      "chosen": {
+        "persistence": {},
+        "train_mean": {},
+        "ridge": {
+          "alpha": 10.0
+        },
+        "elastic_net": {
+          "alpha": 0.1,
+          "l1_ratio": 0.1
+        },
+        "residual_decomposition": {
+          "base_alpha": 0.1,
+          "coupling_alpha": 0.1,
+          "coupling_l1_ratio": 0.5
+        }
+      }
+    },
+    {
+      "campaign_dates": [
+        "2014-10-23"
+      ],
+      "n_test_pairs": 0,
+      "test_sections": 0,
+      "n_train_pairs": 92,
+      "train_sections": 39,
+      "sections_in_both": 0,
+      "status": "SKIPPED",
+      "reason": "needs at least 9 test and 20 training pairs"
+    },
+    {
+      "campaign_dates": [
+        "2015-05-11"
+      ],
+      "n_test_pairs": 37,
+      "test_sections": 25,
+      "n_train_pairs": 58,
+      "train_sections": 35,
+      "sections_in_both": 21,
+      "status": "RAN",
+      "train_calibration_slope": -0.12368060040512863,
+      "chosen": {
+        "persistence": {},
+        "train_mean": {},
+        "ridge": {
+          "alpha": 10.0
+        },
+        "elastic_net": {
+          "alpha": 0.1,
+          "l1_ratio": 0.1
+        },
+        "residual_decomposition": {
+          "base_alpha": 10.0,
+          "coupling_alpha": 0.1,
+          "coupling_l1_ratio": 0.1
+        }
+      }
+    },
+    {
+      "campaign_dates": [
+        "2016-10-27"
+      ],
+      "n_test_pairs": 3,
+      "test_sections": 3,
+      "n_train_pairs": 74,
+      "train_sections": 34,
+      "sections_in_both": 3,
+      "status": "SKIPPED",
+      "reason": "needs at least 9 test and 20 training pairs"
+    },
+    {
+      "campaign_dates": [
+        "2017-11-16",
+        "2017-11-20"
+      ],
+      "n_test_pairs": 9,
+      "test_sections": 9,
+      "n_train_pairs": 82,
+      "train_sections": 36,
+      "sections_in_both": 6,
+      "status": "RAN",
+      "train_calibration_slope": 0.10962214520092936,
+      "chosen": {
+        "persistence": {},
+        "train_mean": {},
+        "ridge": {
+          "alpha": 10.0
+        },
+        "elastic_net": {
+          "alpha": 0.1,
+          "l1_ratio": 0.5
+        },
+        "residual_decomposition": {
+          "base_alpha": 10.0,
+          "coupling_alpha": 0.1,
+          "coupling_l1_ratio": 0.1
+        }
+      }
+    },
+    {
+      "campaign_dates": [
+        "2018-10-30"
+      ],
+      "n_test_pairs": 13,
+      "test_sections": 9,
+      "n_train_pairs": 82,
+      "train_sections": 37,
+      "sections_in_both": 7,
+      "status": "RAN",
+      "train_calibration_slope": 0.02519148689921578,
+      "chosen": {
+        "persistence": {},
+        "train_mean": {},
+        "ridge": {
+          "alpha": 10.0
+        },
+        "elastic_net": {
+          "alpha": 0.1,
+          "l1_ratio": 0.5
+        },
+        "residual_decomposition": {
+          "base_alpha": 10.0,
+          "coupling_alpha": 0.1,
+          "coupling_l1_ratio": 0.1
+        }
+      }
+    }
+  ]
+}

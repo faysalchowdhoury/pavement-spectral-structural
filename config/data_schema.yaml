@@ -1,0 +1,105 @@
+# Column-name schema for raw public exports.
+#
+# RULE: no column name below is guessed. Every mapped value starts as null and
+# `verified` starts as false. After downloading the real exports, run
+#     python src/stage0b_global_matching.py --inspect
+# which writes reports/raw_header_inventory.md listing the true headers of every
+# raw file. Copy the exact header strings here, then set `verified: true` for the
+# source. The loaders refuse to run on any source that is unverified or that has
+# a null value for a required canonical key.
+#
+# Canonical keys (left) are internal names. Values (right) are raw header strings.
+# All raw tables are read with dtype=str. Identifiers are never normalized.
+
+version: 1
+
+sources:
+  mnroad_fwd:
+    dir: data/raw/mnroad/fwd
+    verified: false
+    required: [cell, date, load, deflection_columns, sensor_offsets_mm]
+    columns:
+      cell: null                 # exact cell identifier column, kept as string
+      date: null
+      lane: null                 # optional, used only with a verified crosswalk
+      wheelpath: null            # optional
+      station: null              # optional
+      load: null                 # drop load column
+      surface_temp: null         # optional
+      air_temp: null             # optional
+    load_unit: null              # one of: lbf, kN, N
+    deflection_unit: null        # one of: um, mil, mm, in
+    deflection_columns: {}       # {sensor_offset_mm (number): raw column name}
+    sensor_offsets_mm: []        # verified offsets in mm, from file metadata
+
+  mnroad_obsi:
+    dir: data/raw/mnroad/obsi
+    verified: false
+    required: [cell, date, overall_dba, speed, temp, band_columns]
+    columns:
+      cell: null
+      date: null
+      lane: null
+      wheelpath: null
+      overall_dba: null          # reported overall A-weighted level
+      speed: null                # test speed
+      temp: null                 # temperature used for calibration
+      tire: null                 # optional (SRTT/ASTM tire identifier)
+    speed_unit: null             # one of: mph, kph
+    temp_unit: null              # one of: C, F
+    band_weighting: null         # one of: A, Z (as stored in the file)
+    band_columns: {}             # {center_frequency_hz (number): raw column name}
+
+  mnroad_mpd:
+    dir: data/raw/mnroad/mpd
+    verified: false
+    required: [cell, date, mpd]
+    columns:
+      cell: null
+      date: null
+      lane: null
+      wheelpath: null
+      mpd: null
+    mpd_unit: null               # one of: mm, um
+
+  mnroad_maintenance:
+    dir: data/raw/mnroad/maintenance
+    verified: false
+    required: [cell, date]
+    columns:
+      cell: null
+      date: null                 # event date, rows with unparseable dates exclude the whole cell
+      event_type: null           # optional
+
+  caltrans_obsi:
+    dir: data/raw/caltrans
+    verified: false
+    required: [section, date, overall_dba, speed, temp, band_columns]
+    columns:
+      section: null
+      date: null
+      surface_type: null         # DGAC, OGAC, RAC, PCC as written in the file
+      overall_dba: null
+      speed: null
+      temp: null
+    speed_unit: null
+    temp_unit: null
+    band_weighting: null
+    band_columns: {}
+    has_compatible_fwd: false    # stays false unless FWD files are verified present and compatible
+
+  # LTPP InfoPave tables. Only listed so the loader knows what to expect.
+  # Columns are to be filled from the real headers.
+  ltpp:
+    dir: data/raw/ltpp
+    verified: false
+    tables:
+      - MON_DEFL_DROP_DATA
+      - MON_DEFL_MASTER
+      - MON_DEFL_LOC_INFO
+      - MON_DEFL_TEMP_VALUES
+      - MON_DIS_AC_REV
+      - MON_DIS_JPCC_REV
+      - TRF_ESAL_COMPUTED
+      - CLM_VWS_TEMP_ANNUAL
+    columns: {}

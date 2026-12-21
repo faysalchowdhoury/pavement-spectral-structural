@@ -1,0 +1,28 @@
+# Feature definitions. Sensor offsets and units must match the verified metadata
+# in config/data_schema.yaml. A missing offset raises an error, it is never
+# replaced by the nearest sensor.
+
+fwd:
+  reference_load_kn: 40.0          # normalization load, confirm against file metadata
+  center_offset_mm: 0.0
+  sci_outer_offset_mm: 305.0
+  bdi_offsets_mm: [305.0, 610.0]
+  bci_offsets_mm: [610.0, 914.0]
+  area_offsets_mm: [0.0, 305.0, 610.0, 914.0]
+  area_scale_mm: 152.4             # 6 in expressed in mm
+  offset_tolerance_mm: 2.0
+
+acoustic:
+  # Energy is always integrated in linear space, never averaged in dB.
+  band_groups_hz:
+    low: [0, 630]                  # lower inclusive, upper exclusive
+    mid: [630, 2000]
+    high: [2000, 100000]
+  overall_consistency_tolerance_db: 0.5
+
+calibration:
+  reference_speed: null            # set in OBSI speed units after verification (e.g. 60 for mph)
+  reference_temp: null             # set in OBSI temperature units after verification
+  n_bootstrap: 2000
+  ci_level: 0.95
+  selection_rule: within_cell_unless_pooled_ci_overlaps_both

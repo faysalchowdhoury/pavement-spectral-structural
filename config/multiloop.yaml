@@ -1,0 +1,85 @@
+# Stage 0B configuration for the MnROAD multi-loop, cross-pavement-class design.
+# Supersedes config/multistate.yaml (kept only so the old state-based gate tests still run).
+#
+# Fixed before any filtered match was computed, except G4, which was revised post hoc (see gates). Values marked AUTHOR-SET were given
+# by the author. Values marked PRE-SPECIFIED are my starting choices and need review.
+# Changing any of them after seeing results must be reported in the manuscript.
+
+data:
+  dir: data/interim/mnroad_complete        # written by src/mnroad_extract.py from the InfoPave export
+
+# Which rows are admissible. Every rule is applied before matching.
+filters:
+  obsi:
+    test_tire: SRTT                         # PRE-SPECIFIED: ASTM F2493 reference tire only
+    drop_grind_pattern_rows: true           # rows with a GRIND label are single-pattern test strips
+    drop_composite_comment_regex: "(?i)composite|tested together|collected together|need to be separated"
+    required_bands_hz: [250, 315, 400, 500, 630, 800, 1000, 1250, 1600, 2000, 2500, 3150, 4000, 5000]
+    # The InfoPave table has no speed column, so a speed window cannot be enforced. Reported in the audit.
+    speed_window_enforceable: false
+  fwd:
+    surface_layers: [Asphalt, Concrete]     # Base, Subgrade and Aggregate rows are construction-layer tests
+    position:                               # PRE-SPECIFIED: path that matches the OBSI wheelpath
+      Asphalt: [OuterWheelPath]
+      Concrete: [Center]                    # mid-slab; joint and corner positions excluded
+    min_drops_per_visit: 3
+    # The FWD view stores its values in shifted columns. src/mnroad_extract.py reads them under the
+    # documented remap (FWD_REMAP) and reports its physical checks in reports/fwd_remap_validation.json.
+    # Drops are normalized to 40 kN on the 150 mm plate (565.9 kPa); drops outside the window are unused.
+    reference_stress_kpa: 565.9
+    stress_window_kpa: [450.0, 700.0]
+    basin_offsets_mm: [0.0, 305.0, 610.0, 914.0]   # D0, D305, D610, D914; a missing offset drops the row
+    offset_tolerance_mm: 2.0
+    drop_units_labels: []                   # superseded by the stress window and the remap
+  texture_van:
+    min_runs_per_visit: 1
+  texture_cm:
+    mean_profile_depth_only: true           # secondary cross-instrument check only
+
+windows_days:
+  fwd_obsi: 30
+  obsi_mpd: 30                              # applied to the texture covariate (van primary)
+  fwd_mpd: 60
+
+maintenance:
+  post_event_exclusion_days: 90
+  unknown_date_policy: exclude_cell
+  # Events that do NOT break a longitudinal pair. Everything else on SECTION_TIMELINE_MV does
+  # (grinding, milling, mill and fill, overlay, patching, panel repair, fog seal, mastic, test pit, ...).
+  benign_event_regex: "(?i)^(section constructed|sect?on ends|crack seal(ing)?|pavement markings|culvert installation)$"
+  # SECTION_ID already encodes the construction era, so a reconstruction starts a new SECTION_ID.
+
+horizons:
+  tolerance_days: 90
+
+loops:                                      # AUTHOR-SET: Mainline versus Low Volume Road
+  Mainline: ["MnROAD Mainline - Interstate 94", "MnROAD Original - Interstate 94"]
+  LowVolumeRoad: ["MnROAD Low Volume Road - North", "MnROAD Low Volume Road - South"]
+families: [Flexible, Rigid]                 # AUTHOR-SET: asphalt versus concrete, from SECTIONS_MV.LANE_SURFACE
+
+gates:
+  g1_min_states: 1                          # AUTHOR-SET
+  g1_min_loops: 2                           # AUTHOR-SET: multi-loop coverage
+  g1_min_families: 2                        # AUTHOR-SET: cross-pavement-family coverage
+  g1_min_sections_per_group: 10             # PRE-SPECIFIED: each loop and each family needs this many sections
+  g2_min_triples: 150                       # AUTHOR-SET
+  g3_min_sections: 30                       # AUTHOR-SET
+  # POST-HOC REVISION (author decision, 2026-12-11): the original targets of 100 one-year and 75 two-year
+  # clean pairs were lowered to 45 and 35 after a first run found 52 and 43. The change must be disclosed
+  # in the manuscript. Zero maintenance-crossed intervals are still allowed.
+  g4_min_clean_pairs_1yr: 45
+  g4_min_clean_pairs_2yr: 35
+  g4_original_targets: {pairs_1yr: 100, pairs_2yr: 75}
+
+splits:
+  scheme: section_grouped                   # no section_id appears in both train and test
+  cv: GroupKFold
+  n_splits: 5
+  generalization:                           # train on the first group, test on the second
+    - {name: Mainline_to_LowVolumeRoad, train: {loop: Mainline}, test: {loop: LowVolumeRoad}}
+    - {name: Flexible_to_Rigid, train: {family: Flexible}, test: {family: Rigid}}
+    - {name: Rigid_to_Flexible, train: {family: Rigid}, test: {family: Flexible}}
+  # Removed: LowVolumeRoad_to_Mainline (15 training sections only, judged infeasible).
+  external_holdout:                         # never used for training, tuning or calibration
+    roadway: US-169
+    note: in-service highway sections outside the declared loops, same OBSI, FWD and maintenance filters

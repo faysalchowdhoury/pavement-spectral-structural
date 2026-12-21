@@ -1,0 +1,80 @@
+{
+  "python": "3.12.10",
+  "platform": "Windows-11-10.0.26300-SP0",
+  "packages": {
+    "numpy": "2.5.5",
+    "pandas": "3.1.1",
+    "scipy": "1.18.1",
+    "scikit-learn": "1.9.1",
+    "lightgbm": "4.7.0"
+  },
+  "seeds": {
+    "experiment_seed": 20260101,
+    "model_internal": {
+      "random_forest": 0,
+      "lightgbm": 0,
+      "residual_decomposition": 0
+    },
+    "tuning_grid_sampling": "crc32 of the model name when a grid exceeds max_configs"
+  },
+  "tuning_max_configs": 12,
+  "config_sha256": {
+    "data_schema.yaml": "0f75fdae34774c55ab94be723e547202bf6c5b32528138ea99d3da1c72d8a41b",
+    "experiments.yaml": "46fc31ce1adfa4d4699c3119b249b6ccb50b97a1e67663e1de74df20755c8ebd",
+    "features.yaml": "9dfbd4be25da56c3b7ce484c64f39b3e7bb693c7de2c4533d602e333c65b9395",
+    "matching.yaml": "feec6b759fc1447b415ec36a63f820c52aef4050a417ae340976f45227a9da6f",
+    "multiloop.yaml": "f56a013e9bad97fb810c6fb0858b2ab415a317260621cb12b634080accd3b712",
+    "multistate.yaml": "20e0571772d8f38030f7237e6526aba84a4b6f44f797fd03f23eea96ea653bdb"
+  },
+  "inputs": {
+    "raw_export": {
+      "data\\raw\\MnROAD_Complete_Data.zip": {
+        "sha256": "18f424dfed702b6b66b8577e0dbdc678bf2975bef6773bad03584c5451b0d33a",
+        "bytes": 243456437
+      }
+    },
+    "processed": {
+      "fwd_visits.csv": "243bdf8d7b96ed141c85e660269b93b11c5f48dbe604c1f3367bb1846ef6d012",
+      "matched_triples.csv": "e72f3c9fc16fff5b98c9597ece512b71d35f95a6fb145d5fdcd188f26c84fe99",
+      "matched_triples_circular_meter.csv": "3730cc9784608ddf2227ac4c6d32ba83edc1df523de71f48a0764b0e5c2219ab",
+      "matched_triples_external_us169.csv": "f1114000f102de48be48f05baf9006ff1203c8636daaff2749d72d593042b350",
+      "model_table.csv": "e41dba6569f5a1761b3944eec10989c08c319dc3544cf1e2f552f95de92ed80a",
+      "model_table_external.csv": "162caae1fdbc619d7ec7c499fd7918e5158be0db09eaf7275e27f005222d0f86",
+      "obsi_visit_bands.csv": "d7180baba359dc46bfb3ffb8b71b997bd1204bef300c29fccb2278c0bde44b9c",
+      "obsi_visits.csv": "513dd3036e20066d28afb2f0d3eda0d59889237f0a0d5f160e3ec7dfa54c6b8a",
+      "pairs_1yr.csv": "156da0b89148c2d86af32de9867ecdb1948c9bedb5c46ddcece2ad96b424f1af",
+      "pairs_2yr.csv": "118a731bf1728f2f49a90bd741d02357b14afd68f7850de9131ddbc06f42e5ab",
+      "pairs_ext_1yr.csv": "9fcf55a79588d2dc93db2af6461af7584f41696012d9b5c4c0525b64cd0b99a3",
+      "pairs_ext_2yr.csv": "db88b13c44b505c3b81c9717bff74752fd467c016f74850b251c002885263f38",
+      "section_groups.csv": "a25d45c629bcd4ce57e68d1b321a40a8de0392e357a5529969e7ae213503921d",
+      "texture_cm_visits.csv": "33a5a22b3411f3d9a829e77edc6f5f8b326de3313e2e01dde9529a19f54be3be",
+      "texture_van_visits.csv": "e7b46234fb7974b679f326cd312d6efe485728eca04ca12d805f7d98d6893a9c",
+      "visit_features.csv": "95f827c0a6fd320c0416154243ea04af2dba392063cb3e4aa053c63d5d32cfee",
+      "visit_features_external.csv": "97c5707dbc55ed86eb1f3cf160027984ad9aae1688fdca51031d05e91ded2d7c"
+    },
+    "interim_merra": {
+      "merra_temp_hourly.csv": "ad103c1d7590ca9f3b03913f1e3aff6113728397ecf2ef13bc388fc35ce9f228"
+    }
+  },
+  "source_sha256": {
+    "build_model_table.py": "b5e2ec94a324a5e7e202b582bea5dd28b9e4af1dd42629fa03204f5d70b41997",
+    "calibration_freeze.py": "393d14bff22d411f1559656fa5b78f4437db59f5c3ccb96d399845d1eb0ca2db",
+    "evaluate.py": "e0a68af4874ffddbb5d3ed28cd6f0051faf39f9c4bd8e4a0e68d3e0d06993d05",
+    "extract_pdf_tables.py": "7cb282058d880348ae6440c4728cff8cc0c789fc9c2ddd5ccff4c826c2db8339",
+    "generate_figures.py": "d5a24f32c761f22e5d15e98cac306260d74a481f38175a7af77b300d33fa4579",
+    "inventory_raw.py": "da6fac0219e8ee079a91606a7eceaf1011042ece47114f8991d417f96ed39488",
+    "make_tables.py": "24d03b97e5d186ce0fd42ed1bdd3a19691a6ef5ec1049b3fa199fb4eaf199dd8",
+    "mnroad_extract.py": "21ab95dac209cfa763a417eeafd51902c7eb03e98b1cf3d14c1dd948d746b4e2",
+    "mnroad_inventory.py": "3db887c27dea97f73babe8fbd522ab64bc7713e9f999564c3a4165cad95d7c51",
+    "models.py": "24f050c709cb78a7a557a36788e357f465aeace82387c466d7073a658671da49",
+    "physics_features.py": "e9c157fcf0b43d61e2d6b95ec3e4119ccc8ce0810edfd2987d2f540762577318",
+    "repro_manifest.py": "582bc6afd254e01f04be4b54b2140f47cc424eeb781272d09fe8cedaad864d04",
+    "run_audit.py": "2aa256d50354f757b488e1393feff9b5aa1647f77191f2352a51144df3871c7f",
+    "run_delta_obsi.py": "a6977d1645b693d4d225f0d318e73895cc326dbae7e9e5291153211efdffb575",
+    "run_experiments.py": "3d2959faba38c19076e935bf42ba1f72ab24193382a0c1ec7667cddf19dfcd4d",
+    "splits.py": "1b630a74c858a48f6fe2643174c48a8f03f7934e532680391a5b590f4cb7580d",
+    "stage0b_global_matching.py": "05191807bfd36ccb2765380f24cd8f0f8c2a2dcc747f45517338bf0c5efb2f07",
+    "stage0b_mnroad_gate.py": "ae131767a31210d14b2644d539e09439296e6af09a16288d38db6ab494fd5045",
+    "stage0b_multistate_gate.py": "c4ccb2fb370d176b89571418a61d2fc62456053096e665d9fe7298d29bd58b8d"
+  }
+}

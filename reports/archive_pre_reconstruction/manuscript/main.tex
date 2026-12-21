@@ -1,0 +1,396 @@
+\documentclass[11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{array,tabularx}
+\usepackage{placeins}
+\usepackage{graphicx}
+\usepackage{float}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,positioning,fit,calc,backgrounds}
+\usepackage{siunitx}
+\usepackage[numbers,sort&compress]{natbib}
+\usepackage[margin=1in]{geometry}
+\usepackage{setspace}
+\usepackage[hidelinks]{hyperref}
+\usepackage{xurl}
+\onehalfspacing
+
+
+\input{generated/numbers}
+
+\title{Empirical Benchmarking and Confounding Audit of Spectral-Structural Residual Decomposition for Joint Pavement Stiffness and Tire-Pavement Noise Forecasting}
+\author{S M Tanvir Faysal Alam Chowdhoury, Ph.D.\\
+Department of Civil Engineering Technology, Environmental Management and Safety,\\
+Rochester Institute of Technology, Rochester, NY}
+\date{}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Structural stiffness and tire-pavement noise are monitored by separate programs, and a joint forecast would need paired falling weight deflectometer (FWD), on-board sound intensity (OBSI) and texture records on the same sections. We screened the MnROAD InfoPave export for such records and tested whether coupling a structural forecast with an acoustic forecast improves either one. It does not. A spectral-structural residual decomposition performs no better than ridge regression in section-grouped nested cross-validation. Its apparent acoustic gain over the uncoupled version disappears when the coupling is restricted to deflection-basin indices. The gain is therefore carried by age, traffic, season and temperature, not by the basin. The public cohort is thin. Matching yields \nTriples{} triples in \nSections{} sections, but only \nModelPairs{} maintenance-clean pairs from 39 sections, and every matched OBSI visit falls on one of ten campaign days. Campaign day, season and age cannot be separated. Gate G4 was lowered after a first run, and we report that change. The temporal holdout and the transfer splits are descriptive and are not used to rank models. In the temporal holdout the cross-validated advantage over persistence does not carry over, and the decomposition has a higher RMSE than persistence on both targets. The study is predictive only. It supports a benchmarking protocol and a negative finding on residual coupling.
+\end{abstract}
+
+\noindent\textbf{Keywords:} pavement structural condition; falling weight deflectometer; on-board sound intensity; tire-pavement noise; residual decomposition; longitudinal forecasting
+
+\section{Introduction}
+Structural deterioration and tire-pavement noise are usually monitored by separate programs, each with its own equipment, schedule, and reporting format. Falling weight deflectometer (FWD) campaigns track structural stiffness through the shape of the deflection basin. On-board sound intensity (OBSI) campaigns track the acoustic level at the tire-pavement interface. Both are collected on the same test sections, and both respond to age, traffic, climate, and maintenance history in ways that are hard to separate by inspection alone.
+
+A joint forecast would be useful only if the two quantities carried information about each other. Public records that pair FWD, OBSI, and texture measurements on one section over several years are scarce. The first task is to establish whether such records exist in sufficient number. The second is to test whether coupling a structural forecast with an acoustic forecast improves either one.
+
+We report that the coupling does not help. A spectral-structural residual decomposition was built to carry information between the two domains. In section-grouped cross-validation it performs no better than ridge regression. Its apparent acoustic gain over a version without coupling disappears when the coupling is restricted to the deflection-basin indices. The gain is carried by age, traffic, season and temperature.
+
+The cohort that produces this result is small. Matching yields \nTriples{} triples in \nSections{} sections, but only \nModelPairs{} maintenance-clean pairs from 39 sections. All matched OBSI visits fall on ten campaign days, so campaign, season and age are partly confounded. The temporal holdout and the transfer splits are reported as descriptive behavior and not as a ranking of models.
+
+The analysis is predictive. It does not claim causal identification of any structural effect on noise or of any acoustic effect on structure. The contributions are listed below.
+\begin{itemize}
+\item A negative result. A spectral-structural residual decomposition of paired FWD and OBSI forecasts does not improve on regularized linear baselines once age, traffic, season and temperature are present.
+\item Fail-fast matching and gating that decide, before any model is fitted, whether the paired longitudinal records suffice, with the post-hoc revision of gate G4 disclosed.
+\item A temperature calibration that is estimated on training sections only and frozen before any held-out data are touched.
+\item A confounding audit on the OBSI level and the OBSI increment that ablates the covariates standing in for the shared test campaign.
+\item A documented account of what a public cohort of this size can and cannot support.
+\end{itemize}
+
+\section{Related Work}
+\subsection{Deflection basin indices, backcalculation, and thermal confounding}
+The deflection basin recorded by a falling weight deflectometer carries information about every layer of the structure, and basin indices condense it into a few numbers. The center deflection $D_0$ reflects the combined response of the whole pavement. The surface curvature index (SCI), the base damage index (BDI), and the base curvature index (BCI) are commonly associated with the upper layers, the middle layers, and the subgrade. The AREA parameter was introduced by Hoffman and Thompson \citep{hoffman1981mechanistic}, and because it divides every offset deflection by $D_0$ it describes basin shape independently of load magnitude. The same authors proposed a procedure that recovers stress-dependent resilient moduli from measured basins \citep{hoffman1982backcalculating}. Horak benchmarked structural condition by splitting the basin into zones and rating each parameter against criteria for the pavement type, which avoids a full layered back-analysis \citep{horak2008benchmarking}. Xu et al.\ related basin deflections to layer condition indicators in asphalt pavements \citep{xu2002fwdindicators}.
+
+Backcalculation of layer moduli has a long history. Lytton reviewed the approach \citep{lytton1989backcalc}, Ullidtz and Peattie built an early calculator-based analysis \citep{ullidtz1980programmable}, and Stubstad et al.\ added forward calculation from load-deflection data \citep{stubstad2007forward}. Later work replaced the search over layer moduli by a learned surrogate. Saltan and Terzi modeled the basin with a neural network and cross-validation \citep{saltan2008ann}, and Gopalakrishnan combined a neural network with swarm optimization \citep{gopalakrishnan2010hybrid}. In this journal, Wu et al.\ backcalculated asphalt modulus from deflections under moving loads \citep{wu2020movingloads}, and Coletti et al.\ used Markov chain Monte Carlo to give backcalculated properties a posterior distribution \citep{coletti2024bayes}.
+
+All of these methods meet the same obstacle in repeated field testing. Asphalt stiffness depends on temperature, so a deflection measured in spring differs from one measured in summer for reasons that have nothing to do with damage. Park and Kim corrected backcalculated moduli and deflections with linear viscoelasticity and time-temperature superposition \citep{park1997tempcorr}, and MnROAD itself has published pavement temperature profiles \citep{johnson2009mnroadtemp}. The export used here does not store pavement temperature for the FWD sessions, so a correction of that kind is not available. Our design therefore keeps air temperature as a covariate, reads the basin indices as indicators and not as layer moduli, and tracks the change in $D_0$ between consecutive matched visits.
+
+\subsection{Tire-pavement noise, OBSI spectra, and macrotexture}
+Tire-pavement noise arises from several mechanisms whose importance depends on frequency. Tread impact and the vibration it excites in the tire dominate at lower frequencies, and air pumping in grooves and cavities contributes at higher frequencies. The boundary between the two regimes is broad \citep{sandberg2002tyre,sandberg2007handbook}. Li et al.\ reviewed the models that describe this interaction \citep{li2018tireinteraction}. Measurement at the source is standardized by the on-board sound intensity method, in which microphones near the contact patch of a test tire give one-third octave band levels from which an overall A-weighted level follows \citep{aashto_t360,donavan2009source,rasmussen2012obsi}. The reference tire is specified separately \citep{astm_f2493}.
+
+Surface type and texture shape the spectrum. Bennert et al.\ compared tire-pavement noise across surface types \citep{bennert2005surfacetype}, and the Federal Highway Administration guide summarizes which surfaces tend to be quieter \citep{rasmussen2007little}. Macrotexture is measured with a vehicle-mounted laser profiler or with a circular track meter. Flintsch et al.\ reviewed macrotexture measurement and its uses \citep{flintsch2003macrotexture}, Prowell and Hanson evaluated the circular texture meter \citep{prowell2005ctm}, and the method is standardized in ASTM E2157 \citep{astm_e2157}. Because the two instruments do not measure exactly the same quantity, we compare them on co-located visits instead of assuming that they agree. Diamond grinding can change the acoustic behavior of a concrete surface \citep{izevbekhai2013grinding}, which is one reason why grinding is treated here as a maintenance event.
+
+The measured level also depends on temperature. Anfosso-L\'ed\'ee and Pichaud quantified the temperature effect on tire-road noise \citep{anfosso2007temperature}, and Bueno et al.\ related pavement temperature to close-proximity noise \citep{bueno2011pavtemp}. Because the overall level is an energy sum, two pavements with the same overall level can differ in spectral shape, and averaging band levels in decibels would hide that difference. These facts motivate the linear-space band features and the train-only temperature calibration of this study.
+
+\subsection{Multi-sensor forecasting, grouped validation, and confounding audits}
+Pavement condition forecasting rests on multi-year deterioration models that relate a condition measure to age, traffic, and climate. Prozzi and Madanat combined experimental and field data in performance models \citep{prozzi2004models}, and Mishalani and Madanat estimated transition probabilities with duration models \citep{mishalani2002transition}. Neural networks entered the field early \citep{attoh1999nn}, and recent work applies machine learning to the pavement condition index \citep{piryonesi2020pci}, transfer learning for performance prediction \citep{marcelino2019transfer}. Reinforcement learning to maintenance planning \citep{yao2020drl}. Multi-sensor and multi-task learning are established in structural health monitoring \citep{azimi2020compressed,huang2019multitask}, and the general ideas are well described \citep{caruana1997multitask,zhang2022mtl}. Stacking and boosting supply the template for a residual stage that corrects a first-stage prediction \citep{wolpert1992stacked,breiman1996stacked,friedman2001gbm}. We are not aware of a public study that forecasts stiffness loss and tire-pavement noise together from matched FWD and OBSI records. That statement rests on the sources cited here and not on a systematic search.
+
+Two features of the data complicate any such forecast. Maintenance resets the condition of a section, so a pair of observations that straddles a treatment measures the treatment and not the deterioration. Pairs that span an event are therefore excluded. Repeated measurements within one section are also correlated, so error estimates that ignore the grouping are too optimistic. Section-grouped and blocked validation address this \citep{roberts2017blockcv,ploton2020spatial}, as does nested cross-validation for model selection \citep{varma2006nestedcv,cawley2010overfitting}. Time-ordered data need their own care \citep{bergmeir2012cvts}, and information that reaches the test set through preprocessing is a common source of inflated scores \citep{kapoor2023leakage}. Models are therefore compared with plain regularized and tree baselines \citep{hoerl1970ridge,zou2005elasticnet,breiman2001rf,ke2017lightgbm}.
+
+This study differs from earlier work in its purpose as much as in its method. It is a benchmark with a confounding audit. It asks whether a coupled forecast beats simple baselines on a small public cohort, and it checks whether the apparent gain survives a time-ordered split, a change of pavement class. An ablation of the covariates that stand in for the test campaign.
+
+\section{Study Cohort and Matching Design}
+\subsection{Public source}
+All records come from the MnROAD InfoPave complete export of 2026, which is distributed as Microsoft Access databases. Table~\ref{tab:sources} lists the tables used and what remains of them after the screening below. The unit of observation is a section identifier. Each identifier encodes the cell, the lane, and the construction era, so a reconstruction starts a new identifier and no match can cross a change of surface. Two test loops are declared in advance. They are the Mainline (Interstate 94 and the original Interstate 94 alignment) and the Low Volume Road (north and south loops). The section table gives two pavement families, flexible and rigid. Sections on other roadways are kept apart from training, as described under the splits.
+
+\input{tables/table1_sources}
+
+Table~\ref{tab:cohort} summarizes the matched cohort by loop and pavement family. A section belongs to one loop and one family, so the family columns and the loop columns each cover the same triples. Rigid sections have much lower center deflections than flexible ones and are louder, with a median overall level of 105.4 dBA against 103.9 dBA. The Low Volume Road has no rigid section and carries little traffic. A comparison between loops is therefore partly a comparison between pavement types.
+
+\input{tables/table2_cohort}
+
+\subsection{Data screening}
+\paragraph{OBSI.}
+The OBSI table \texttt{FIELD\_NOISE\_OBSI\_DATA\_MV} holds one-third octave intensity levels. The MnROAD measurements follow AASHTO T 360, formerly TP 76 \citep{aashto_t360}. The protocol sets a nominal test speed of 60 mph (96.6 km/h) and the Standard Reference Test Tire (SRTT) of ASTM F2493 \citep{astm_f2493}. Levels are A-weighted third-octave sound intensity in dBA. The export stores neither the test speed nor the weighting as a column, so both are fixed by the protocol and cannot be checked or filtered record by record. Every row carries the reference tire. We drop rows labelled with a diamond-grinding pattern, because they are single-pattern test strips. We also drop rows whose comment says that cells were measured as a composite or tested together, because they cannot be assigned to one section. A visit must carry all fourteen bands from 250 to 5000 Hz. Trials within a visit are combined by energy, never by averaging decibels.
+
+\paragraph{FWD.}
+The deflection table \texttt{FIELD\_STIFFNESS\_FWD\_MV} stores its values in columns other than the ones its names and data dictionary give. Read under the dictionary names, the column called deflection 2 holds 150 and the column called deflection 3 holds 0, which are the plate radius in millimetres and the first sensor offset. Read under the mapping that we document in the code, the offsets are the standard sensor spacings of 0, 203, 305, 457, 610 and 914 mm. The plate radius is 150 mm. The applied stress has a median between 570 and 582 kPa in four samples of 25\,000 to 40\,000 drops, which is a 40 kN load on that plate. Between 95 and 99 percent of basins decrease with distance from the load. The mapping is an inference from these checks, which are exported with the code. It should be confirmed by the data owner. Surface and air temperature cannot be recovered from this view.
+
+We keep drops on the surface layer, in the outer wheelpath for asphalt and at mid-slab for concrete, which is the path the OBSI tire follows. We keep drops with an applied stress between 450 and 700 kPa. Each deflection is scaled linearly to 565.9 kPa, a 40 kN load on the 150 mm plate, before drops are averaged. A visit needs at least three such drops, a non-null, readable centre deflection $D_0$, and sensors at the 305, 610 and 914 mm offsets within 2 mm. A missing offset removes the row and the nearest sensor is never substituted.
+
+\paragraph{Texture.}
+The primary texture covariate is the macrotexture depth in millimetres from \texttt{FIELD\_\allowbreak TEXTURE\_\allowbreak VAN\_\allowbreak MV}, which the MnROAD data dictionary describes as ``Macro Texture in millimeters''. A vehicle-mounted high-speed profiler measures it. As a cross-instrument check we use the mean profile depth from the circular track meter in \texttt{FIELD\_\allowbreak TEXTURE\_\allowbreak CIRCULAR\_\allowbreak METR\_\allowbreak MV} \citep{astm_e2157}. The dictionary does not state the processing behind the van value, so we call it macrotexture depth and do not call it MPD.
+
+\paragraph{Temperature.}
+The OBSI and FWD tables carry no usable temperature for the matched visits, and the OBSI comments carry an air temperature for about half of them. We therefore use the hourly MERRA-2 two-metre air temperature for the single grid cell at MnROAD that ships with the export. The OBSI covariate is the mean over three hours either side of the test time. The FWD covariates are the mean of the five days up to the session. The time zone of the series is taken as stored. Where both are available, the MERRA value differs from the air temperature in the OBSI comments by up to about five degrees. That holds on the seven campaigns that have a comment, and it sets the accuracy of this proxy.
+
+\subsection{Identifier handling and matching}
+All raw tables are read as strings, so identifiers keep their form. Records from FWD, OBSI, and texture are matched within each section identifier by an exact integer program. It first maximizes the number of one-to-one triples. It then minimizes the total absolute date gap. The windows are 30 days between FWD and OBSI, 30 days between OBSI and texture, and 60 days between FWD and texture. A record can enter at most one triple.
+
+\subsection{Maintenance handling}
+Every event in the section timeline breaks a pair except construction and end markers, crack sealing, pavement markings and culvert installation. Grinding, milling, mill and fill, patching, panel repair, fog sealing, mastic repair and test pits are therefore treated as events. A consecutive pair is excluded when an event falls between the two observations, when the first observation lies within 90 days after an event, or when the section carries an event whose date is unknown. No timeline date was missing. The list of events that do not break a pair is our own choice, fixed before the matched outputs were inspected, and it is stored in \texttt{config/multiloop.yaml}.
+
+\subsection{Longitudinal sufficiency gates}
+Four gates must pass before any empirical analysis begins. G1 requires coverage of at least one state, two loops and two pavement families, each with at least ten matched sections. G2 requires 150 matched triples and G3 requires 30 independent sections. G4 requires maintenance-clean consecutive pairs one and two years apart, with a tolerance of 90 days on each interval and no interval that crosses a maintenance event.
+
+The original pair targets of 100 one-year and 75 two-year pairs were revised after the fact, to 45 and 35, to match the multi-year survey cadence of MnROAD. The revision was made after a first run found 52 clean one-year pairs and 43 clean two-year pairs, so it was chosen with those counts in view. G4 should be read as a feasibility screen and not as a pre-specified test. The \nTriples{} matched triples come from \nSections{} sections, and the 52 one-year and 43 two-year pairs come from 39 of them, because most sections were matched at a single visit. Table~\ref{tab:gates} lists the observed values and the thresholds.
+
+\input{tables/table3_gates}
+
+\section{Methodology}
+Figure~\ref{fig:schematic} summarizes the pipeline: public records are matched and gated, calibrated on training sections only, converted to features, and passed to a model that is tested as a joint forecast of stiffness loss and acoustic evolution. Section US-169 is routed to the external holdout only. In Stage 4 each prediction is a within-domain base learner plus a cross-domain residual learner that uses out-of-fold (OOF) base predictions, and the summation nodes add the two terms.
+
+\begin{figure}[t]
+\centering
+\makebox[\textwidth][c]{%
+\begin{tikzpicture}[
+  font=\scriptsize, x=1cm, y=1cm,
+  blk/.style={draw=black!80, fill=white, line width=0.5pt, rounded corners=1pt, align=center, inner sep=2pt, minimum height=6mm},
+  stage/.style={draw=black!35, fill=black!3, line width=0.5pt, rounded corners=1pt},
+  ttl/.style={anchor=north west, font=\scriptsize\bfseries, inner sep=3pt},
+  flow/.style={-{Stealth[length=2mm,width=1.4mm]}, line width=0.5pt, draw=black!80},
+  dflow/.style={-{Stealth[length=2mm,width=1.4mm]}, line width=0.5pt, draw=black!80, densely dashed},
+  sumn/.style={circle, draw=black!80, fill=white, line width=0.5pt, inner sep=0pt, minimum size=4.4mm}]
+% stage containers
+\path[stage] (0,7.2) rectangle (10.2,12.2);
+\path[stage] (10.9,7.2) rectangle (16.3,12.2);
+\path[stage] (0,0) rectangle (6.7,5.7);
+\path[stage] (7.4,0) rectangle (16.3,5.7);
+\node[ttl] at (0,12.2) {Stage 1: Multi-loop screening and matching};
+\node[ttl] at (10.9,12.2) {Stage 2: Fail-fast gates};
+\node[ttl] at (0,5.7) {Stage 3: Frozen calibration and features};
+\node[ttl] at (7.4,5.7) {Stage 4: Residual decomposition and evaluation};
+% stage 1
+\node[blk, minimum width=2.7cm] (fwd) at (1.55,10.8) {FWD basins};
+\node[blk, minimum width=2.7cm] (obs) at (1.55,9.9) {OBSI 250 to 5000 Hz};
+\node[blk, minimum width=2.7cm] (tex) at (1.55,9.0) {Van macrotexture};
+\node[blk, minimum width=2.7cm] (tim) at (1.55,8.1) {Timeline events};
+\node[blk, minimum width=3.0cm, minimum height=3.0cm] (hig) at (5.0,9.5) {HiGHS one-to-one\\integer matching\\[2pt]$|\Delta t|\le 30$ d\\within each section\\[2pt]maintenance-censored};
+\node[blk, minimum width=2.7cm] (tri) at (8.65,10.9) {234 triples\\(106 sections)};
+\node[blk, minimum width=2.7cm] (pai) at (8.65,9.6) {95 clean pairs\\(39 sections)};
+\node[blk, minimum width=2.7cm] (us) at (8.65,8.3) {US-169, 28 sections\\external holdout};
+\foreach \n in {fwd,obs,tex,tim} {\draw[flow] (\n.east) -- (hig.west |- \n.east);}
+\draw[flow] (hig.east |- tri) -- (tri.west);
+\draw[flow] (tri.south) -- (pai.north);
+\draw[flow] (hig.east |- us) -- (us.west);
+% stage 2
+\node[blk, minimum width=4.9cm] (g1) at (13.6,10.9) {G1: 2 loops, 2 families};
+\node[blk, minimum width=4.9cm] (g2) at (13.6,9.95) {G2: $\ge 150$ triples};
+\node[blk, minimum width=4.9cm] (g3) at (13.6,9.0) {G3: $\ge 30$ sections};
+\node[blk, minimum width=4.9cm] (g4) at (13.6,7.9) {G4: $\ge 45$ and $\ge 35$ pairs (1 and 2 y)\\post hoc feasibility screen};
+\draw[flow] (g1) -- (g2); \draw[flow] (g2) -- (g3); \draw[flow] (g3) -- (g4);
+\draw[flow] (tri.east) -- (g1.west);
+\draw[flow] (pai.east) -- ++(0.45,0) |- (g4.west);
+\draw[flow] (g4.south) -- (13.6,6.6) -- (3.35,6.6) -- (3.35,5.7);
+% stage 3
+\path[draw=black!70, densely dashed, line width=0.5pt] (0.2,0.2) rectangle (6.5,4.95);
+\node[anchor=north, align=center, inner sep=1pt] at (3.35,4.9) {Estimated on training sections only;\\frozen before validation and test};
+\node[blk, minimum width=5.7cm] (c1) at (3.35,3.45) {Cluster-bootstrap temperature slope $\hat{\beta}_T$\\($T_{\mathrm{ref}}=20\,^{\circ}$C)};
+\node[blk, minimum width=5.7cm] (c2) at (3.35,2.3) {Linear-space energy integration\\$L_{\mathcal{G}}=10\log_{10}\sum_{k\in\mathcal{G}}10^{L_k/10}$};
+\node[blk, minimum width=5.7cm, minimum height=9mm] (c3) at (3.35,0.95) {Load-normalized basin indices\\SCI, BDI, BCI, AREA\\macrotexture depth};
+\draw[flow] (6.7,2.8) -- (7.4,2.8);
+% stage 4
+\node (xs) at (7.8,4.6) {$x^S$};
+\node[blk, minimum width=1.5cm] (fs) at (9.1,4.6) {$f_S(x^S)$};
+\node[sumn] (ss) at (11.6,4.6) {$+$};
+\node[blk, minimum width=2.6cm] (ys) at (14.55,4.6) {$\hat{y}^S=$\\$\ln(D_0^{t_1}/D_0^{t_0})$};
+\node (xa) at (7.8,2.4) {$x^A$};
+\node[blk, minimum width=1.5cm] (fa) at (9.1,2.4) {$f_A(x^A)$};
+\node[sumn] (sa) at (11.6,2.4) {$+$};
+\node[blk, minimum width=2.6cm] (ya) at (14.55,2.4) {$\hat{y}^A\in$\\$\{\mathrm{OBSI}_{t_1},\Delta\mathrm{OBSI}\}$};
+\draw[flow] (xs) -- (fs); \draw[flow] (fs) -- (ss); \draw[flow] (ss) -- (ys);
+\draw[flow] (xa) -- (fa); \draw[flow] (fa) -- (sa); \draw[flow] (sa) -- (ya);
+\node[blk, minimum width=2.3cm, minimum height=5mm] (hs) at (11.6,3.85) {$h_S(x^A,f_A^{\mathrm{OOF}})$};
+\node[blk, minimum width=2.3cm, minimum height=5mm] (ha) at (11.6,3.15) {$h_A(x^S,f_S^{\mathrm{OOF}})$};
+\draw[flow] (hs.north) -- (ss.south);
+\draw[flow] (ha.south) -- (sa.north);
+\draw[dflow] (10.25,2.4) -- (10.25,3.85) -- (hs.west);
+\draw[dflow] (10.0,4.6) -- (10.0,3.15) -- (ha.west);
+% evaluation
+\foreach \x/\t in {8.55/{5-fold\\section-grouped\\nested CV},10.75/{Temporal\\holdout},12.95/{Loop and family\\transfer},15.15/{External\\US-169}} {
+  \node[blk, minimum width=2.0cm, minimum height=10mm] (e\x) at (\x,0.75) {\t};
+  \draw[flow] (\x,1.6) -- (\x,1.2);}
+\draw[line width=0.5pt, draw=black!80] (ys.east) -- (16.05,4.6) -- (16.05,1.6) -- (8.55,1.6);
+\draw[line width=0.5pt, draw=black!80] (ya.east) -- (16.05,2.4);
+\draw[dflow] (us.south) -- (8.65,6.15) -- (16.45,6.15) -- (16.45,0.75) -- (16.15,0.75);
+\end{tikzpicture}}
+\caption{Study design in four stages. Stage 1 screens and matches the MnROAD views, Stage 2 applies the sufficiency gates, Stage 3 fits and freezes the calibration and features on training sections, and Stage 4 forms the base and residual predictions and scores them under four evaluation splits. Dashed arrows carry out-of-fold (OOF) predictions.}
+\label{fig:schematic}
+\end{figure}
+
+\subsection{Linear-space acoustic energy}
+Band levels $L_k$ in dBA are never averaged in decibels, because decibel values are logarithmic and their arithmetic mean misstates the energy. The overall level and every band-group level are therefore obtained by energy integration,
+\begin{equation}
+L_{\mathrm{group}} = 10\log_{10}\sum_{k\in\mathcal{G}} 10^{L_k/10}.
+\end{equation}
+The groups are below 630 Hz, 630 Hz up to 2000 Hz, and 2000 Hz and above.
+
+\subsection{FWD basin indices}
+After load normalization, with deflections $D_x$ at sensor offset $x$ in mm and units of $\mu$m, the basin indices are
+\begin{equation}
+\mathrm{SCI} = D_0 - D_{305}, \qquad \mathrm{BDI} = D_{305} - D_{610}, \qquad \mathrm{BCI} = D_{610} - D_{914},
+\end{equation}
+\begin{equation}
+\mathrm{AREA} = 152.4 \left( 1 + 2\frac{D_{305}}{D_0} + 2\frac{D_{610}}{D_0} + \frac{D_{914}}{D_0} \right)\ \mathrm{mm}.
+\end{equation}
+The structural target is $\ln(D_0^{t_1}/D_0^{t_0})$, where $t_0$ and $t_1$ are consecutive matched observations one or two years apart. A positive value means stiffness loss. The acoustic target is the overall OBSI level at $t_1$ after calibration. As a second acoustic target we use the increment $\Delta\mathrm{OBSI}=L^{t_1}-L^{t_0}$, both levels at the reference temperature, so that the rate of change can be compared directly with the level. Persistence predicts zero change for the increment.
+
+\subsection{Covariates}
+Structural covariates are the basin indices at $t_0$, the horizon and the age of the section. They also include the logarithm of the cumulative traffic and of the traffic added between the two visits. The five-day air temperature at $t_0$ and its change by $t_1$ enter too, with the season as a sine and cosine of the day of the year. Temperature enters as a covariate and deflections are not temperature corrected. Spectral covariates are the calibrated overall and band-group levels at $t_0$, the macrotexture depth, the horizon, the age and the traffic. The traffic added between the visits and the temperature at $t_1$ are exogenous, so the forecast is conditional on the planned test conditions.
+
+\subsection{Train-only temperature calibration}
+Within the training sections only, the OBSI level $L$ at air temperature $T$ is modeled as
+\begin{equation}
+L = a_c + \beta_t (T - T_{\mathrm{ref}}) + \varepsilon_{c,i},
+\end{equation}
+where $a_c$ is the intercept of section $c$, $T_{\mathrm{ref}}=20\,^{\circ}$C, and $\varepsilon_{c,i}$ is the error of observation $i$. The slope is estimated both within section and pooled, with cluster bootstrap intervals over sections, and the pooled fit is used when its interval overlaps the within-section interval. The selected slope is frozen, applied as one shift to every band and group level and to the target, and never refit on validation or test data. A speed term is omitted because the protocol fixes the test speed. Inside nested cross-validation the slope is refit in every outer fold with 500 bootstrap draws and in every inner fold with 100.
+
+\subsection{Spectral-structural residual decomposition}
+Let $y^S$ and $y^A$ be the structural and acoustic targets, $x^S$ the structural features, and $x^A$ the spectral features. Each target is a within-domain base prediction plus a cross-domain residual correction,
+\begin{align}
+\hat y^S &= f_S(x^S) + h_S\big(x^A, f_A(x^A)\big),\\
+\hat y^A &= f_A(x^A) + h_A\big(x^S, f_S(x^S)\big).
+\end{align}
+The base predictions that train $h_S$ and $h_A$ are out-of-fold over sections, and only features enter at prediction time. The decomposition is a predictive device and carries no causal interpretation, and no physics-informed loss or PDE collocation term is used.
+
+\section{Experimental Setup}
+\subsection{Implementation}
+All code is written in Python with NumPy, pandas, SciPy, scikit-learn, and LightGBM, and the matching integer program is solved with the HiGHS solver through SciPy. Random seeds, search grids, and thresholds are stored in configuration files, and the full pipeline runs on a single workstation without a GPU. Code and configuration are available in the repository named in the availability statement.
+
+\subsection{Datasets and splits}
+The \nModelPairs{} clean pairs from 39 sections of the Mainline and Low Volume Road loops form the development set. Every split is grouped by section identifier, so no section contributes to both training and evaluation. That holds for the calibration, the scalers and the hyperparameter search as well. The main estimate is a nested cross-validation with five outer folds and three inner folds. Three transfer splits train on one class and test on another: Mainline to Low Volume Road, flexible to rigid, and rigid to flexible. The reverse split from Low Volume Road to Mainline is removed, because the Low Volume Road supplies only five training sections. The 28 sections on US-169, which sit outside both declared loops, are held out as an external in-service highway set that never enters training, tuning or calibration. They passed the same OBSI, FWD and maintenance filters.
+
+\subsection{Baselines and tuning}
+Baselines are persistence, which predicts no change in the log deflection and the current calibrated level, the training mean, ridge \citep{hoerl1970ridge}, elastic net \citep{zou2005elasticnet}, random forest \citep{breiman2001rf}. LightGBM \citep{ke2017lightgbm}. Hyperparameters are tuned only inside nested section-grouped cross-validation \citep{varma2006nestedcv,roberts2017blockcv}, and the search grids are listed in \texttt{config/experiments.yaml}.
+
+\subsection{Ablation design}
+The ablation removes the cross-domain residual coupling, so that each target is predicted from its own base model alone. A second variant feeds the coupling only the deflection basin indices and the horizon, which separates what the basin contributes from what the age, traffic, season and temperature covariates contribute. A third replaces linear band energies by decibel-averaged levels. Two ridge variants use only the structural or only the spectral covariates, and one uses only season, temperature and age. This act as proxies for the shared test campaign. All variants run under identical folds.
+
+\subsection{Metrics and uncertainty}
+Performance is reported as root mean square error, mean absolute error, and $R^2$ for each target, together with skill relative to persistence, one minus the ratio of the RMSE to the persistence RMSE. A temporal holdout uses the last pair of each section, with an embargo on overlapping training pairs. Confidence intervals come from a bootstrap that resamples whole sections.
+
+\FloatBarrier
+\section{Results}
+\subsection{Cohort and gates}
+Table~\ref{tab:gates} gives the gate values. After screening, matching yields \nTriples{} triples in \nSections{} sections inside the declared loops and families, \nMainline{} on the Mainline and \nLVR{} on the Low Volume Road, \nFlexible{} flexible and \nRigid{} rigid, and a further \nExternalTriples{} triples on US-169. Figure~\ref{fig:coverage} shows when each section was tested. Each row is one of the \nSections{} sections, grouped by loop and pavement family. All matched OBSI visits fall between 2011 and 2019 and on only ten campaign days, so campaign day, season and age cannot be separated. Every cross-validated skill figure below should be read with that limit. Pairs are fewer than triples, with 52 one-year and 43 two-year pairs from 39 sections: 25 flexible and 9 rigid sections on the Mainline and 5 flexible sections on the Low Volume Road. The pairs overlap within sections and are not independent. The Low Volume Road has no rigid section in the cohort. The US-169 sections yield only two clean one-year pairs and no two-year pair.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.85\textwidth]{../figures/figure2_cohort_coverage.pdf}
+\caption{Matched cohort coverage. Each point is the OBSI test date of one matched triple.}
+\label{fig:coverage}
+\end{figure}
+
+Figure~\ref{fig:distributions} shows the distributions behind Table~\ref{tab:cohort}. Panels (a) to (c) use one point per matched triple, and panel (d) uses the \nModelPairs{} clean pairs with the horizon marked by symbol. Box plots show the median and quartiles. Panel (a) separates the families sharply, with a median $D_0$ of 346 $\mu$m on flexible and 123 $\mu$m on rigid sections. The Low Volume Road sits at 723 $\mu$m, the highest of the four groups. In panel (b), overall levels overlap across groups, with the rigid sections louder by about 1.5 dBA at the median. Van macrotexture depths in panel (c) run from 0.6 to 2.0 mm and are deeper on flexible sections. Panel (d) plots the two forecast targets against each other for the \nModelPairs{} pairs. The increments in stiffness and in noise show no visible relation, and $\Delta$OBSI spans from $-1.7$ to $3.2$ dBA.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig7_cohort_distributions.pdf}
+\caption{Distributions in the matched cohort by pavement family and loop, with section counts in brackets. (a) Center deflection $D_0$. (b) Overall OBSI level. (c) Van macrotexture depth. (d) Forecast increments for the clean pairs.}
+\label{fig:distributions}
+\end{figure}
+
+Figure~\ref{fig:profiles} gives the mean one-third octave spectra with their interquartile bands. The age cohorts are split at the median section age at the OBSI visit, 4.8 years. Levels rise from 79 to 84 dBA at 250 Hz to a peak near 1000 Hz and fall to between 75 and 80 dBA at 5000 Hz. The rigid sections peak about 2 dBA higher than the flexible ones. Below 500 Hz, tread impact and tire vibration are expected to dominate \citep{sandberg2002tyre}. Above 2000 Hz, air pumping is expected to matter. The data do not separate those mechanisms. On flexible sections the older cohort is louder by about 1 to 2 dBA from 630 to 3150 Hz, but the bands overlap. The age cohorts are not independent of the test campaign. On rigid sections the two cohorts coincide above 500 Hz.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig8_spectral_profiles.pdf}
+\caption{Mean one-third octave OBSI spectra with the 25th to 75th percentile band, by pavement family and age cohort. (a) Flexible sections. (b) Rigid sections.}
+\label{fig:profiles}
+\end{figure}
+
+\subsection{Calibration}
+Table~\ref{tab:calibration} and Figure~\ref{fig:calibration} give the temperature slope. Both estimates use all declared sections for description, with 95 percent cluster bootstrap intervals over sections and 2000 draws. Inside every evaluation the slope is re-estimated on training sections only and frozen. The speed slope is not estimable because the protocol fixes the test speed. The pooled estimate is 0.047 dBA per degree with an interval from 0.0002 to 0.099, and the within-section estimate is $-0.035$ with an interval from $-0.075$ to 0.018. The two have opposite signs, their intervals overlap, and the rule therefore selects the pooled fit in every outer fold, with slopes between 0.032 and 0.065 across folds. The slope is weakly determined. It rests on ten campaign days, so temperature cannot be told apart from anything else that changed between campaigns.
+
+\input{tables/table4_calibration}
+
+Figure~\ref{fig:calibration} plots the two estimates with the slope selected in each outer training fold. The selected slopes lie close to the pooled estimate, and the two intervals overlap.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.7\textwidth]{../figures/figure3_calibration.pdf}
+\caption{Temperature slope of the overall OBSI level, within section and pooled, with 95 percent cluster bootstrap intervals. Points show the slope frozen in each outer training fold.}
+\label{fig:calibration}
+\end{figure}
+
+\subsection{Nested cross-validation}
+Table~\ref{tab:cv} reports the models. The residual decomposition does not improve on ridge regression. Its stiffness RMSE is 0.298, against 0.278 for ridge, and its OBSI-level RMSE is 0.647 dBA, against 0.652 dBA. Skill in the table is one minus the ratio of the model RMSE to the persistence RMSE.
+
+\input{tables/table5_cv}
+
+Persistence is the reference for both targets. For the stiffness-loss target, persistence has an RMSE of 0.411 and the training mean 0.384. Ridge, elastic net, random forest and LightGBM reach 0.278, 0.276, 0.253 and 0.264, and the residual decomposition 0.298. The section-bootstrap intervals overlap, so these models cannot be ranked from this sample. For the OBSI level, persistence has an RMSE of 1.45 dBA and the training mean 1.78 dBA. Ridge and elastic net reach 0.652, the residual decomposition 0.647, and the tree models 0.77 and 0.76 dBA. These numbers should be read together with the temporal holdout in the next subsection, where the same models do not hold their advantage. Figure~\ref{fig:skill} plots the RMSE values with their intervals.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../figures/figure4_model_skill.pdf}
+\caption{Cross-validated root mean square error of each model for the stiffness-loss and acoustic targets, with section-bootstrap intervals.}
+\label{fig:skill}
+\end{figure}
+
+Figure~\ref{fig:skill} shows the same ordering as the text. The learned models sit below persistence and the training mean on both targets, and the section-bootstrap intervals of the learned models overlap on both panels. The stiffness-loss intervals are wide. Figure~\ref{fig:predobs} shows the held-out predictions of the residual decomposition against the observed values. The OBSI level follows the line of equality closely. The stiffness-loss predictions scatter widely around it, a few large observed increases are under-predicted, and one prediction lies far below its observed value. The figure restates the RMSE values for one model and does not show an advantage of the decomposition over the simpler models.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../figures/figure5_pred_vs_obs.pdf}
+\caption{Predicted versus observed values of the stiffness-loss target ($\ln$ ratio) and the OBSI level (dBA) from the residual decomposition on held-out sections in nested cross-validation.}
+\label{fig:predobs}
+\end{figure}
+
+The ablation in Table~\ref{tab:ablation} shows that the coupling carries no basin information. Coupling removed predicts each target from its own base model alone. Basin-only coupling feeds the cross-domain correction with $D_0$, SCI, BDI, BCI, AREA and the horizon only. The dB-averaged variant replaces linear band energies by decibel means. The last row uses only season, air-temperature and age covariates, which act as proxies for the shared test campaign. Removing the coupling raises the acoustic RMSE of the decomposition from 0.647 to 0.875 dBA. Keeping the coupling but feeding it only the deflection basin indices and the horizon gives 0.865 dBA, no better than no coupling at all. The acoustic gain therefore comes from age, traffic, season and temperature. It does not come from the shape of the deflection basin. A ridge model with only season, temperature and age reaches 1.31 dBA, so those proxies explain part of it but not all. A ridge model with those covariates alone is the relevant baseline. For the stiffness target the coupling changes little, from 0.303 without to 0.298 with, and the basin-only coupling is worse at 0.362. Replacing band energies by decibel means moves the acoustic RMSE from 0.647 to 0.637, which is not a meaningful difference for this cohort, where the bands within a group lie close together.
+
+\input{tables/table6_ablation}
+
+\subsection{Descriptive out-of-time and transfer behavior}
+\paragraph{Temporal holdout}
+Table~\ref{tab:temporal} reports the last pair of each of 39 sections as the test set, with an embargo on overlapping training pairs. The holdout has one test pair per section and is not used to rank models. For the stiffness target, persistence has the lowest RMSE in this holdout, at 0.295. Every learned model is worse, from 0.352 for random forest to 0.915 for ridge and 1.858 for the residual decomposition. For the OBSI level, persistence has an RMSE of 1.30 dBA, and ridge and elastic net improve on it with 0.875 and 0.904 dBA. Random forest and LightGBM improve less and the residual decomposition is worse, at 2.60 dBA. The cross-validated figures do not carry over to this holdout.
+
+\input{tables/table7_temporal}
+
+\paragraph{Acoustic increment}
+Table~\ref{tab:delta} repeats the evaluation for $\Delta$OBSI = OBSI$_{t_1}$ $-$ OBSI$_{t_0}$, with both levels at the reference temperature, under the same folds and the same temporal holdout as the level target. A level forecast turns into an increment forecast by subtracting the known level at $t_0$, which leaves the error unchanged. The increment target differs in its baseline, which is zero change. Persistence now predicts no change and has an RMSE of 1.45 dBA, against a target standard deviation of 1.32 dBA in cross-validation and 1.21 dBA in the temporal holdout. In cross-validation, random forest reaches an RMSE of 0.595 dBA with an $R^2$ of 0.80, ridge 0.674, LightGBM 0.673, elastic net 0.693 and the decomposition 0.644. The decomposition again sits within the interval of the simpler models. In the temporal holdout the picture splits. Random forest and LightGBM have skill values of 0.49 and 0.42 relative to persistence. Ridge and elastic net fall to 0.17 and 0.18. The decomposition has an RMSE of 2.49 dBA, worse than persistence by 92 percent. The increment target is reported for comparison. Its holdout results rest on 39 test pairs and are descriptive.
+
+\input{tables/table8_delta_obsi}
+
+\paragraph{Transfer between loops and pavement families, and the external set}
+Table~\ref{tab:generalization} reports the transfer splits. Each model is trained, tuned and calibrated on the first group only and scored on the second. The US-169 sections are an in-service highway holdout that never enters training, tuning or calibration. Training on flexible sections and testing on 24 rigid pairs from 9 sections, ridge has an RMSE 15 and 54 percent below persistence. These are descriptive. The decomposition is 13 and 51 percent below persistence. The opposite direction trains on 24 rigid pairs from 9 sections and tests on 71 flexible pairs. The linear models have RMSE values of 3.7 and 12.9. Only random forest keeps a small advantage on stiffness. Training on the Mainline and testing on the five Low Volume Road pairs gives results worse than persistence for every learned model. Five pairs cannot support a conclusion in either direction. The US-169 set has two pairs from two sections. Its scores are listed for completeness and carry no inference.
+
+\input{tables/table9_generalization}
+
+Figure~\ref{fig:diagnostics} puts the temporal and transfer results on one scale, the RMSE relative to persistence. Stiffness is drawn as circles and the OBSI level as squares. Persistence has the value 1 by construction and is not drawn, and values below the horizontal line have a lower RMSE than persistence. In panel (a) every model has an RMSE ratio below 1 in cross-validation. In the temporal holdout the stiffness ratios rise above 1 and reach 3.1 for ridge and 6.3 for the decomposition. The decomposition also exceeds 1 on the OBSI level, at 2.0. One possible explanation is that a second learned stage adds error out of time. We did not test it. Panel (b) shows the asymmetry between families. Ratios are lower when training on flexible sections and testing on rigid ones, near 0.85 for stiffness and 0.5 for the OBSI level in ridge and the decomposition, though training size differs (71 pairs against 24). Training on 24 rigid pairs yields ratios of 6 to 10 on flexible sections for ridge, elastic net and the decomposition.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig10_temporal_and_transfer_diagnostics.pdf}
+\caption{RMSE relative to persistence (descriptive), on a log scale. (a) Nested cross-validation and temporal holdout. (b) Transfer between pavement families.}
+\label{fig:diagnostics}
+\end{figure}
+
+\subsection{Texture instruments and spectral residuals}
+On 26 paired visits in 14 sections, the two instruments were read within 30 days of each other. The van macrotexture depth and the circular-meter MPD correlate with a Pearson coefficient of 0.85 and a Spearman coefficient of 0.62. The van reads 0.05 mm higher on average. The secondary triple set that uses the circular meter holds 56 triples in 37 sections and only 3 clean one-year and 10 clean two-year pairs. No pair has both instruments at its first visit, so the forecasts cannot be repeated with the circular meter in place of the van. Figure~\ref{fig:texture} shows that this agreement hides a split. The mean difference of 0.05 mm is the net of opposite signs. At circular-meter readings below 1 mm, the van reads 0.62 mm higher on average (8 visits), and above 1 mm it reads 0.20 mm lower (18 visits). The 95 percent limits of agreement run from $-0.86$ to $+0.96$ mm. The correlation is carried by two clusters of readings, and the comparison does not show that the instruments are interchangeable within a cluster.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/fig9_texture_agreement.pdf}
+\caption{Agreement between the two texture instruments on 26 visits in 14 sections. (a) Van macrotexture depth against circular-track-meter MPD. (b) Difference against mean.}
+\label{fig:texture}
+\end{figure}
+
+Figure~\ref{fig:spectral} turns from the texture covariate to the acoustic forecast itself. It shows the residual of the acoustic forecast in each one-third octave band, with band centers marked at every second band. Panel (a) gives the mean residual with its interval, and panel (b) gives the root mean square residual. The mean residual lies between $-0.09$ and 0.05 dBA and its interval contains zero in every band, so no band is biased. The spread is largest at 250 and 315 Hz, with RMSE values of 1.7 and 1.4 dBA, and smallest at 1250 Hz with 0.65 dBA.
+
+\begin{figure}[H]
+\centering
+\includegraphics[width=\textwidth]{../figures/figure6_spectral_residuals.pdf}
+\caption{Acoustic forecast residual (observed minus predicted) in each one-third octave band under section-grouped cross-validation. (a) Mean with 95 percent intervals. (b) Root mean square.}
+\label{fig:spectral}
+\end{figure}
+
+\FloatBarrier
+\section{Discussion}
+The residual decomposition did not improve on ridge regression. In nested cross-validation its OBSI-level RMSE is 0.647 dBA, against 0.652 dBA for ridge and elastic net. Removing the coupling raises the RMSE to 0.875 dBA, and coupling through the deflection basin alone gives 0.865 dBA. The apparent acoustic gain is therefore carried by age, traffic, season and temperature. In this sample the basin indices carry no detectable information about the future noise level beyond those covariates. For stiffness the coupling changes the RMSE from 0.303 to 0.298, which is not a meaningful difference. The increment target gives the same picture. These are null results for this cohort. They do not show that no stiffness-to-noise association exists, and the data cannot rule one out.
+
+Three structural limits of the cohort bound every result. The sample is small, with \nModelPairs{} pairs from 39 sections. The pairs overlap, because a section can contribute several of them, so they are not independent. All OBSI visits fall on ten campaign days, so season, temperature and age partly stand in for the campaign. The temperature calibration rests on those same ten days, and its pooled and within-section slopes differ in sign.
+
+Cross-validation and the temporal holdout disagree. In cross-validation the learned models have lower RMSE than persistence on both targets. In the temporal holdout, persistence has the lowest RMSE for stiffness, and the decomposition has a higher RMSE than persistence on both targets. The cross-validated figures do not carry over to a later visit. We do not rank models on the holdout, because it uses one test pair per section. One untested explanation is that a second learned stage trained on out-of-fold residuals adds error when the test sections lie later in time. The transfer results are descriptive. The gap between the flexible-to-rigid and rigid-to-flexible directions coincides with training size, 71 pairs against 24, and we cannot separate the two. The Low Volume Road and US-169 sets have 5 and 2 pairs and carry no inference.
+
+The limitations are these.
+\begin{itemize}
+\item \emph{FWD column mapping.} The FWD view does not match its data dictionary. We inferred the remap from physical checks of sensor offsets, plate radius, stress and basin shape. The data owner has not confirmed it. An error would affect every stiffness result.
+\item \emph{Temperature.} FWD temperature is missing. Temperature comes from a MERRA-2 reanalysis grid cell and not from the site, so structural change is confounded with season.
+\item \emph{Gate G4.} The pair thresholds were lowered from 100 and 75 to 45 and 35 after a first run found 52 and 43 pairs. G4 is a feasibility screen, not a pre-specified test.
+\item \emph{Maintenance rules.} The list of events that do not break a pair is our choice. Public records may be incomplete, and an unrecorded treatment would contaminate a pair that the rules count as clean.
+\item \emph{OBSI protocol.} Test speed and A-weighting are set by the protocol and are not stored as fields, so they cannot be checked record by record.
+\item \emph{Macrotexture.} The van value is defined in the dictionary only as macrotexture in millimeters.
+\item \emph{Inference.} The study is predictive only and offers no causal identification. Any association between the two targets reflects shared history, not an effect of one on the other.
+\end{itemize}
+
+For future joint FWD and OBSI studies, the practical implications are specific. They need many more paired visits and OBSI campaigns on many more days, so that campaign can be separated from age. They need FWD temperature at the site and a stored OBSI speed and weighting. They need a verified FWD column mapping. A residual-coupling design should be tested against a ridge baseline with age, traffic, season and temperature before it is tested against persistence.
+
+\section{Conclusion}
+Settling whether FWD and OBSI records carry information about each other needs more paired visits on more campaign days, FWD temperature, a stored OBSI speed and weighting, and a verified FWD column mapping. The public MnROAD cohort cannot settle it. It does support two things. The first is a careful benchmarking protocol for paired FWD, OBSI and texture records, built from fail-fast gates, train-only calibration, section-grouped nested cross-validation and leakage controls. The second is a negative finding. Across \nSections{} sections and \nModelPairs{} clean pairs, a spectral-structural residual decomposition does not improve on ridge regression once age, traffic, season and temperature are present, and coupling through the deflection basin alone adds nothing. The temporal holdout and the transfer splits are descriptive and rank no model.
+
+\section*{Data and Code Availability}
+Code, configuration, tests, and provenance manifests are in the public repository \url{https://github.com/faysalchowdhoury/pavement-spectral-structural}. The raw data are obtained by readers from MnROAD InfoPave, and the repository redistributes none of them. The exported checks of the FWD column mapping are in \texttt{reports/fwd\_remap\_validation.json}.
+
+\section*{Declaration of Generative AI Use}
+Anthropic's Claude, used through Claude Code, assisted with writing and running the analysis code and with drafting this manuscript. The author set the study design and made the decisions on scope, thresholds and splits, including the revision of gate G4.
+
+\bibliographystyle{unsrtnat}
+\bibliography{references}
+
+\end{document}

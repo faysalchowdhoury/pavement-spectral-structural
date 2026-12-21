@@ -1,0 +1,9 @@
+band_group,estimator,slope_db_per_c,ci_lo,ci_hi,visits,note
+overall,within_cell,-0.034746027580520235,-0.07547717689948996,0.011132856015989212,127,"all declared sections, descriptive only"
+overall,pooled,0.047220279600055926,0.0022138608854629332,0.10030649747098476,127,"all declared sections, descriptive only"
+below 630 Hz,within_cell,-0.0344328879185689,-0.07523606273962836,0.013206079055332741,127,"all declared sections, descriptive only"
+below 630 Hz,pooled,0.06241809722949337,0.003226505566543971,0.11872494407145116,127,"all declared sections, descriptive only"
+630 to 2000 Hz,within_cell,-0.047669710259086034,-0.0944804054238378,0.0019053122838019766,127,"all declared sections, descriptive only"
+630 to 2000 Hz,pooled,0.034393909106969094,-0.015903485304029782,0.0902358231912676,127,"all declared sections, descriptive only"
+2000 Hz and above,within_cell,0.02395449476471806,-0.024818655074556096,0.08443526530623091,127,"all declared sections, descriptive only"
+2000 Hz and above,pooled,0.10302469879029721,0.06624489601845154,0.1454097927119634,127,"all declared sections, descriptive only"

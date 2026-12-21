@@ -1,0 +1,1770 @@
+{
+  "experiment_1": {
+    "design": "section-independent nested cross-validation",
+    "pairs": 95,
+    "sections": 39,
+    "outer_splits": 5,
+    "inner_splits": 3,
+    "outer_folds": [
+      {
+        "outer_fold": 0,
+        "train_pairs": 77,
+        "test_pairs": 18,
+        "train_sections": 31,
+        "test_sections": 8,
+        "section_overlap": 0,
+        "shared_visit_overlap": 0,
+        "inner": [
+          {
+            "inner_fold": 0,
+            "train_pairs": 58,
+            "validation_pairs": 19,
+            "train_sections": 20,
+            "validation_sections": 11,
+            "section_overlap": 0,
+            "shared_visit_overlap": 0
+          },
+          {
+            "inner_fold": 1,
+            "train_pairs": 46,
+            "validation_pairs": 31,
+            "train_sections": 21,
+            "validation_sections": 10,
+            "section_overlap": 0,
+            "shared_visit_overlap": 0
+          },
+          {
+            "inner_fold": 2,
+            "train_pairs": 50,
+            "validation_pairs": 27,
+            "train_sections": 21,
+            "validation_sections": 10,
+            "section_overlap": 0,
+            "shared_visit_overlap": 0
+          }
+        ]
+      },
+      {
+        "outer_fold": 1,
+        "train_pairs": 76,
+        "test_pairs": 19,
+        "train_sections": 31,
+        "test_sections": 8,
+        "section_overlap": 0,
+        "shared_visit_overlap": 0,
+        "inner": [
+          {
+            "inner_fold": 0,
+            "train_pairs": 47,
+            "validation_pairs": 29,
+            "train_sections": 20,
+            "validation_sections": 11,
+            "section_overlap": 0,
+            "shared_visit_overlap": 0
+          },
+          {
+            "inner_fold": 1,
+            "train_pairs": 51,
+            "validation_pairs": 25,
+            "train_sections": 21,
+            "validation_sections": 10,
+            "section_overlap": 0,
+            "shared_visit_overlap": 0
+          },
+          {
+            "inner_fold": 2,
+            "train_pairs": 54,
+            "validation_pairs": 22,
+            "train_sections": 21,
+            "validation_sections": 10,
+            "section_overlap": 0,
+            "shared_visit_overlap": 0
+          }
+        ]
+      },
+      {
+        "outer_fold": 2,
+        "train_pairs": 73,
+        "test_pairs": 22,
+        "train_sections": 31,
+        "test_sections": 8,
+        "section_overlap": 0,
+        "shared_visit_overlap": 0,
+        "inner": [
+          {
+            "inner_fold": 0,
+            "train_pairs": 43,
+            "validation_pairs": 30,
+            "train_sections": 20,
+            "validation_sections": 11,
+            "section_overlap": 0,
+            "shared_visit_overlap": 0
+          },
+          {
+            "inner_fold": 1,
+            "train_pairs": 51,
+            "validation_pairs": 22,
+            "train_sections": 21,
+            "validation_sections": 10,
+            "section_overlap": 0,
+            "shared_visit_overlap": 0
+          },
+          {
+            "inner_fold": 2,
+            "train_pairs": 52,
+            "validation_pairs": 21,
+            "train_sections": 21,
+            "validation_sections": 10,
+            "section_overlap": 0,
+            "shared_visit_overlap": 0
+          }
+        ]
+      },
+      {
+        "outer_fold": 3,
+        "train_pairs": 76,
+        "test_pairs": 19,
+        "train_sections": 31,
+        "test_sections": 8,
+        "section_overlap": 0,
+        "shared_visit_overlap": 0,
+        "inner": [
+          {
+            "inner_fold": 0,
+            "train_pairs": 42,
+            "validation_pairs": 34,
+            "train_sections": 20,
+            "validation_sections": 11,
+            "section_overlap": 0,
+            "shared_visit_overlap": 0
+          },
+          {
+            "inner_fold": 1,
+            "train_pairs": 53,
+            "validation_pairs": 23,
+            "train_sections": 21,
+            "validation_sections": 10,
+            "section_overlap": 0,
+            "shared_visit_overlap": 0
+          },
+          {
+            "inner_fold": 2,
+            "train_pairs": 57,
+            "validation_pairs": 19,
+            "train_sections": 21,
+            "validation_sections": 10,
+            "section_overlap": 0,
+            "shared_visit_overlap": 0
+          }
+        ]
+      },
+      {
+        "outer_fold": 4,
+        "train_pairs": 78,
+        "test_pairs": 17,
+        "train_sections": 32,
+        "test_sections": 7,
+        "section_overlap": 0,
+        "shared_visit_overlap": 0,
+        "inner": [
+          {
+            "inner_fold": 0,
+            "train_pairs": 52,
+            "validation_pairs": 26,
+            "train_sections": 21,
+            "validation_sections": 11,
+            "section_overlap": 0,
+            "shared_visit_overlap": 0
+          },
+          {
+            "inner_fold": 1,
+            "train_pairs": 55,
+            "validation_pairs": 23,
+            "train_sections": 21,
+            "validation_sections": 11,
+            "section_overlap": 0,
+            "shared_visit_overlap": 0
+          },
+          {
+            "inner_fold": 2,
+            "train_pairs": 49,
+            "validation_pairs": 29,
+            "train_sections": 22,
+            "validation_sections": 10,
+            "section_overlap": 0,
+            "shared_visit_overlap": 0
+          }
+        ]
+      }
+    ],
+    "every_pair_tested_exactly_once": true
+  },
+  "experiment_2": {
+    "design": "within-section chronological temporal holdout with a data-derived embargo",
+    "thresholds": {
+      "min_inner_folds": 2,
+      "min_inner_train_pairs": 10,
+      "min_oof_pairs": 20
+    },
+    "eligible_pairs_total": 95,
+    "test_pairs": 39,
+    "test_sections": 39,
+    "non_final_pairs_available_for_training": 56,
+    "sections_in_both_train_pool_and_test": 23,
+    "feasible_test_pairs": 0,
+    "blocked_test_pairs": 39,
+    "status": "BLOCKED",
+    "per_test_pair": [
+      {
+        "section": "15-D-2008",
+        "test_t0": "2014-03-26",
+        "test_t1": "2015-05-11",
+        "boundary_earliest_component_visit_of_t0": "2014-03-26",
+        "latest_component_visit_of_t0": "2014-04-22",
+        "eligible_training_pairs": 12,
+        "eligible_training_sections": 12,
+        "same_section_eligible_pairs": 0,
+        "excluded_by_reason": {
+          "final_held_out_pair_of_a_section": 38,
+          "interval_crosses_the_boundary": 27,
+          "interval_starts_on_or_after_the_boundary": 17,
+          "is_the_test_pair": 1
+        },
+        "latest_eligible_component_visit": "2013-04-26",
+        "chronological_inner_blocks": [
+          {
+            "validation_end_date": "2013-04-03",
+            "validation_pairs": 12,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          }
+        ],
+        "oof_residual_pairs": 0,
+        "status": "BLOCKED",
+        "blocked_reasons": [
+          "0 usable chronological inner folds, 2 required",
+          "0 out-of-fold residual pairs, 20 required"
+        ]
+      },
+      {
+        "section": "15-P-2008",
+        "test_t0": "2014-03-26",
+        "test_t1": "2015-05-11",
+        "boundary_earliest_component_visit_of_t0": "2014-03-26",
+        "latest_component_visit_of_t0": "2014-04-22",
+        "eligible_training_pairs": 12,
+        "eligible_training_sections": 12,
+        "same_section_eligible_pairs": 0,
+        "excluded_by_reason": {
+          "final_held_out_pair_of_a_section": 38,
+          "interval_crosses_the_boundary": 27,
+          "interval_starts_on_or_after_the_boundary": 17,
+          "is_the_test_pair": 1
+        },
+        "latest_eligible_component_visit": "2013-04-26",
+        "chronological_inner_blocks": [
+          {
+            "validation_end_date": "2013-04-03",
+            "validation_pairs": 12,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          }
+        ],
+        "oof_residual_pairs": 0,
+        "status": "BLOCKED",
+        "blocked_reasons": [
+          "0 usable chronological inner folds, 2 required",
+          "0 out-of-fold residual pairs, 20 required"
+        ]
+      },
+      {
+        "section": "16-D-2008",
+        "test_t0": "2014-03-26",
+        "test_t1": "2015-05-11",
+        "boundary_earliest_component_visit_of_t0": "2014-03-26",
+        "latest_component_visit_of_t0": "2014-04-22",
+        "eligible_training_pairs": 12,
+        "eligible_training_sections": 12,
+        "same_section_eligible_pairs": 1,
+        "excluded_by_reason": {
+          "final_held_out_pair_of_a_section": 38,
+          "interval_crosses_the_boundary": 26,
+          "interval_starts_on_or_after_the_boundary": 17,
+          "shares_a_visit_with_the_test_pair": 1,
+          "is_the_test_pair": 1
+        },
+        "latest_eligible_component_visit": "2013-04-26",
+        "chronological_inner_blocks": [
+          {
+            "validation_end_date": "2013-04-03",
+            "validation_pairs": 12,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          }
+        ],
+        "oof_residual_pairs": 0,
+        "status": "BLOCKED",
+        "blocked_reasons": [
+          "0 usable chronological inner folds, 2 required",
+          "0 out-of-fold residual pairs, 20 required"
+        ]
+      },
+      {
+        "section": "16-D-2016",
+        "test_t0": "2016-10-27",
+        "test_t1": "2017-11-16",
+        "boundary_earliest_component_visit_of_t0": "2016-10-20",
+        "latest_component_visit_of_t0": "2016-11-16",
+        "eligible_training_pairs": 45,
+        "eligible_training_sections": 23,
+        "same_section_eligible_pairs": 0,
+        "excluded_by_reason": {
+          "final_held_out_pair_of_a_section": 38,
+          "interval_crosses_the_boundary": 7,
+          "interval_starts_on_or_after_the_boundary": 4,
+          "is_the_test_pair": 1
+        },
+        "latest_eligible_component_visit": "2015-05-12",
+        "chronological_inner_blocks": [
+          {
+            "validation_end_date": "2013-04-03",
+            "validation_pairs": 12,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          },
+          {
+            "validation_end_date": "2014-03-26",
+            "validation_pairs": 12,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          },
+          {
+            "validation_end_date": "2015-05-11",
+            "validation_pairs": 21,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          }
+        ],
+        "oof_residual_pairs": 0,
+        "status": "BLOCKED",
+        "blocked_reasons": [
+          "0 usable chronological inner folds, 2 required",
+          "0 out-of-fold residual pairs, 20 required"
+        ]
+      },
+      {
+        "section": "16-P-2008",
+        "test_t0": "2014-03-26",
+        "test_t1": "2015-05-11",
+        "boundary_earliest_component_visit_of_t0": "2014-03-26",
+        "latest_component_visit_of_t0": "2014-04-22",
+        "eligible_training_pairs": 12,
+        "eligible_training_sections": 12,
+        "same_section_eligible_pairs": 0,
+        "excluded_by_reason": {
+          "final_held_out_pair_of_a_section": 38,
+          "interval_crosses_the_boundary": 26,
+          "interval_starts_on_or_after_the_boundary": 17,
+          "shares_a_visit_with_the_test_pair": 1,
+          "is_the_test_pair": 1
+        },
+        "latest_eligible_component_visit": "2013-04-26",
+        "chronological_inner_blocks": [
+          {
+            "validation_end_date": "2013-04-03",
+            "validation_pairs": 12,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          }
+        ],
+        "oof_residual_pairs": 0,
+        "status": "BLOCKED",
+        "blocked_reasons": [
+          "0 usable chronological inner folds, 2 required",
+          "0 out-of-fold residual pairs, 20 required"
+        ]
+      },
+      {
+        "section": "160-D-2013",
+        "test_t0": "2017-11-20",
+        "test_t1": "2018-10-30",
+        "boundary_earliest_component_visit_of_t0": "2017-11-05",
+        "latest_component_visit_of_t0": "2017-11-30",
+        "eligible_training_pairs": 48,
+        "eligible_training_sections": 23,
+        "same_section_eligible_pairs": 2,
+        "excluded_by_reason": {
+          "final_held_out_pair_of_a_section": 38,
+          "interval_crosses_the_boundary": 7,
+          "shares_a_visit_with_the_test_pair": 1,
+          "is_the_test_pair": 1
+        },
+        "latest_eligible_component_visit": "2016-11-16",
+        "chronological_inner_blocks": [
+          {
+            "validation_end_date": "2013-04-03",
+            "validation_pairs": 12,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          },
+          {
+            "validation_end_date": "2014-03-26",
+            "validation_pairs": 12,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          },
+          {
+            "validation_end_date": "2015-05-11",
+            "validation_pairs": 21,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          },
+          {
+            "validation_end_date": "2016-10-27",
+            "validation_pairs": 3,
+            "training_pairs": 24,
+            "training_sections": 18,
+            "usable": true
+          }
+        ],
+        "oof_residual_pairs": 3,
+        "status": "BLOCKED",
+        "blocked_reasons": [
+          "1 usable chronological inner folds, 2 required",
+          "3 out-of-fold residual pairs, 20 required"
+        ]
+      },
+      {
+        "section": "162-D-2013",
+        "test_t0": "2017-11-20",
+        "test_t1": "2018-10-30",
+        "boundary_earliest_component_visit_of_t0": "2017-11-05",
+        "latest_component_visit_of_t0": "2017-11-30",
+        "eligible_training_pairs": 48,
+        "eligible_training_sections": 23,
+        "same_section_eligible_pairs": 1,
+        "excluded_by_reason": {
+          "final_held_out_pair_of_a_section": 38,
+          "interval_crosses_the_boundary": 7,
+          "shares_a_visit_with_the_test_pair": 1,
+          "is_the_test_pair": 1
+        },
+        "latest_eligible_component_visit": "2016-11-16",
+        "chronological_inner_blocks": [
+          {
+            "validation_end_date": "2013-04-03",
+            "validation_pairs": 12,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          },
+          {
+            "validation_end_date": "2014-03-26",
+            "validation_pairs": 12,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          },
+          {
+            "validation_end_date": "2015-05-11",
+            "validation_pairs": 21,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          },
+          {
+            "validation_end_date": "2016-10-27",
+            "validation_pairs": 3,
+            "training_pairs": 24,
+            "training_sections": 18,
+            "usable": true
+          }
+        ],
+        "oof_residual_pairs": 3,
+        "status": "BLOCKED",
+        "blocked_reasons": [
+          "1 usable chronological inner folds, 2 required",
+          "3 out-of-fold residual pairs, 20 required"
+        ]
+      },
+      {
+        "section": "162-P-2013",
+        "test_t0": "2017-11-20",
+        "test_t1": "2018-10-30",
+        "boundary_earliest_component_visit_of_t0": "2017-11-05",
+        "latest_component_visit_of_t0": "2017-11-30",
+        "eligible_training_pairs": 48,
+        "eligible_training_sections": 23,
+        "same_section_eligible_pairs": 2,
+        "excluded_by_reason": {
+          "final_held_out_pair_of_a_section": 38,
+          "interval_crosses_the_boundary": 7,
+          "shares_a_visit_with_the_test_pair": 1,
+          "is_the_test_pair": 1
+        },
+        "latest_eligible_component_visit": "2016-11-16",
+        "chronological_inner_blocks": [
+          {
+            "validation_end_date": "2013-04-03",
+            "validation_pairs": 12,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          },
+          {
+            "validation_end_date": "2014-03-26",
+            "validation_pairs": 12,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          },
+          {
+            "validation_end_date": "2015-05-11",
+            "validation_pairs": 21,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          },
+          {
+            "validation_end_date": "2016-10-27",
+            "validation_pairs": 3,
+            "training_pairs": 24,
+            "training_sections": 18,
+            "usable": true
+          }
+        ],
+        "oof_residual_pairs": 3,
+        "status": "BLOCKED",
+        "blocked_reasons": [
+          "1 usable chronological inner folds, 2 required",
+          "3 out-of-fold residual pairs, 20 required"
+        ]
+      },
+      {
+        "section": "17-D-2008",
+        "test_t0": "2014-03-26",
+        "test_t1": "2015-05-11",
+        "boundary_earliest_component_visit_of_t0": "2014-03-26",
+        "latest_component_visit_of_t0": "2014-04-22",
+        "eligible_training_pairs": 12,
+        "eligible_training_sections": 12,
+        "same_section_eligible_pairs": 1,
+        "excluded_by_reason": {
+          "final_held_out_pair_of_a_section": 38,
+          "interval_crosses_the_boundary": 26,
+          "interval_starts_on_or_after_the_boundary": 17,
+          "shares_a_visit_with_the_test_pair": 1,
+          "is_the_test_pair": 1
+        },
+        "latest_eligible_component_visit": "2013-04-26",
+        "chronological_inner_blocks": [
+          {
+            "validation_end_date": "2013-04-03",
+            "validation_pairs": 12,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          }
+        ],
+        "oof_residual_pairs": 0,
+        "status": "BLOCKED",
+        "blocked_reasons": [
+          "0 usable chronological inner folds, 2 required",
+          "0 out-of-fold residual pairs, 20 required"
+        ]
+      },
+      {
+        "section": "17-P-2008",
+        "test_t0": "2014-03-26",
+        "test_t1": "2015-05-11",
+        "boundary_earliest_component_visit_of_t0": "2014-03-26",
+        "latest_component_visit_of_t0": "2014-04-22",
+        "eligible_training_pairs": 12,
+        "eligible_training_sections": 12,
+        "same_section_eligible_pairs": 0,
+        "excluded_by_reason": {
+          "final_held_out_pair_of_a_section": 38,
+          "interval_crosses_the_boundary": 26,
+          "interval_starts_on_or_after_the_boundary": 17,
+          "shares_a_visit_with_the_test_pair": 1,
+          "is_the_test_pair": 1
+        },
+        "latest_eligible_component_visit": "2013-04-26",
+        "chronological_inner_blocks": [
+          {
+            "validation_end_date": "2013-04-03",
+            "validation_pairs": 12,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          }
+        ],
+        "oof_residual_pairs": 0,
+        "status": "BLOCKED",
+        "blocked_reasons": [
+          "0 usable chronological inner folds, 2 required",
+          "0 out-of-fold residual pairs, 20 required"
+        ]
+      },
+      {
+        "section": "18-D-2016",
+        "test_t0": "2016-10-27",
+        "test_t1": "2017-11-16",
+        "boundary_earliest_component_visit_of_t0": "2016-10-27",
+        "latest_component_visit_of_t0": "2016-11-16",
+        "eligible_training_pairs": 45,
+        "eligible_training_sections": 23,
+        "same_section_eligible_pairs": 0,
+        "excluded_by_reason": {
+          "final_held_out_pair_of_a_section": 38,
+          "interval_crosses_the_boundary": 11,
+          "is_the_test_pair": 1
+        },
+        "latest_eligible_component_visit": "2015-05-12",
+        "chronological_inner_blocks": [
+          {
+            "validation_end_date": "2013-04-03",
+            "validation_pairs": 12,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          },
+          {
+            "validation_end_date": "2014-03-26",
+            "validation_pairs": 12,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          },
+          {
+            "validation_end_date": "2015-05-11",
+            "validation_pairs": 21,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          }
+        ],
+        "oof_residual_pairs": 0,
+        "status": "BLOCKED",
+        "blocked_reasons": [
+          "0 usable chronological inner folds, 2 required",
+          "0 out-of-fold residual pairs, 20 required"
+        ]
+      },
+      {
+        "section": "19-D-2008",
+        "test_t0": "2013-04-03",
+        "test_t1": "2014-03-26",
+        "boundary_earliest_component_visit_of_t0": "2013-04-01",
+        "latest_component_visit_of_t0": "2013-04-26",
+        "eligible_training_pairs": 0,
+        "eligible_training_sections": 0,
+        "same_section_eligible_pairs": 0,
+        "excluded_by_reason": {
+          "interval_starts_on_or_after_the_boundary": 44,
+          "final_held_out_pair_of_a_section": 38,
+          "interval_crosses_the_boundary": 11,
+          "is_the_test_pair": 1,
+          "shares_a_visit_with_the_test_pair": 1
+        },
+        "latest_eligible_component_visit": null,
+        "chronological_inner_blocks": [],
+        "oof_residual_pairs": 0,
+        "status": "BLOCKED",
+        "blocked_reasons": [
+          "no eligible training pair after the embargo",
+          "0 usable chronological inner folds, 2 required",
+          "0 out-of-fold residual pairs, 20 required"
+        ]
+      },
+      {
+        "section": "19-P-2008",
+        "test_t0": "2013-04-03",
+        "test_t1": "2014-03-26",
+        "boundary_earliest_component_visit_of_t0": "2013-04-01",
+        "latest_component_visit_of_t0": "2013-04-26",
+        "eligible_training_pairs": 0,
+        "eligible_training_sections": 0,
+        "same_section_eligible_pairs": 0,
+        "excluded_by_reason": {
+          "interval_starts_on_or_after_the_boundary": 44,
+          "final_held_out_pair_of_a_section": 38,
+          "interval_crosses_the_boundary": 12,
+          "is_the_test_pair": 1
+        },
+        "latest_eligible_component_visit": null,
+        "chronological_inner_blocks": [],
+        "oof_residual_pairs": 0,
+        "status": "BLOCKED",
+        "blocked_reasons": [
+          "no eligible training pair after the embargo",
+          "0 usable chronological inner folds, 2 required",
+          "0 out-of-fold residual pairs, 20 required"
+        ]
+      },
+      {
+        "section": "2-P-2008",
+        "test_t0": "2016-10-27",
+        "test_t1": "2017-11-20",
+        "boundary_earliest_component_visit_of_t0": "2016-10-26",
+        "latest_component_visit_of_t0": "2016-11-16",
+        "eligible_training_pairs": 45,
+        "eligible_training_sections": 23,
+        "same_section_eligible_pairs": 1,
+        "excluded_by_reason": {
+          "final_held_out_pair_of_a_section": 38,
+          "interval_crosses_the_boundary": 11,
+          "is_the_test_pair": 1
+        },
+        "latest_eligible_component_visit": "2015-05-12",
+        "chronological_inner_blocks": [
+          {
+            "validation_end_date": "2013-04-03",
+            "validation_pairs": 12,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          },
+          {
+            "validation_end_date": "2014-03-26",
+            "validation_pairs": 12,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          },
+          {
+            "validation_end_date": "2015-05-11",
+            "validation_pairs": 21,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          }
+        ],
+        "oof_residual_pairs": 0,
+        "status": "BLOCKED",
+        "blocked_reasons": [
+          "0 usable chronological inner folds, 2 required",
+          "0 out-of-fold residual pairs, 20 required"
+        ]
+      },
+      {
+        "section": "20-D-2008",
+        "test_t0": "2014-03-26",
+        "test_t1": "2015-05-11",
+        "boundary_earliest_component_visit_of_t0": "2014-03-26",
+        "latest_component_visit_of_t0": "2014-04-22",
+        "eligible_training_pairs": 12,
+        "eligible_training_sections": 12,
+        "same_section_eligible_pairs": 1,
+        "excluded_by_reason": {
+          "final_held_out_pair_of_a_section": 38,
+          "interval_crosses_the_boundary": 26,
+          "interval_starts_on_or_after_the_boundary": 17,
+          "shares_a_visit_with_the_test_pair": 1,
+          "is_the_test_pair": 1
+        },
+        "latest_eligible_component_visit": "2013-04-26",
+        "chronological_inner_blocks": [
+          {
+            "validation_end_date": "2013-04-03",
+            "validation_pairs": 12,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          }
+        ],
+        "oof_residual_pairs": 0,
+        "status": "BLOCKED",
+        "blocked_reasons": [
+          "0 usable chronological inner folds, 2 required",
+          "0 out-of-fold residual pairs, 20 required"
+        ]
+      },
+      {
+        "section": "20-P-2008",
+        "test_t0": "2014-03-26",
+        "test_t1": "2015-05-11",
+        "boundary_earliest_component_visit_of_t0": "2014-03-26",
+        "latest_component_visit_of_t0": "2014-04-22",
+        "eligible_training_pairs": 12,
+        "eligible_training_sections": 12,
+        "same_section_eligible_pairs": 0,
+        "excluded_by_reason": {
+          "final_held_out_pair_of_a_section": 38,
+          "interval_crosses_the_boundary": 26,
+          "interval_starts_on_or_after_the_boundary": 17,
+          "shares_a_visit_with_the_test_pair": 1,
+          "is_the_test_pair": 1
+        },
+        "latest_eligible_component_visit": "2013-04-26",
+        "chronological_inner_blocks": [
+          {
+            "validation_end_date": "2013-04-03",
+            "validation_pairs": 12,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          }
+        ],
+        "oof_residual_pairs": 0,
+        "status": "BLOCKED",
+        "blocked_reasons": [
+          "0 usable chronological inner folds, 2 required",
+          "0 out-of-fold residual pairs, 20 required"
+        ]
+      },
+      {
+        "section": "21-D-2008",
+        "test_t0": "2014-03-26",
+        "test_t1": "2015-05-11",
+        "boundary_earliest_component_visit_of_t0": "2014-03-26",
+        "latest_component_visit_of_t0": "2014-04-22",
+        "eligible_training_pairs": 12,
+        "eligible_training_sections": 12,
+        "same_section_eligible_pairs": 1,
+        "excluded_by_reason": {
+          "final_held_out_pair_of_a_section": 38,
+          "interval_crosses_the_boundary": 26,
+          "interval_starts_on_or_after_the_boundary": 17,
+          "shares_a_visit_with_the_test_pair": 1,
+          "is_the_test_pair": 1
+        },
+        "latest_eligible_component_visit": "2013-04-26",
+        "chronological_inner_blocks": [
+          {
+            "validation_end_date": "2013-04-03",
+            "validation_pairs": 12,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          }
+        ],
+        "oof_residual_pairs": 0,
+        "status": "BLOCKED",
+        "blocked_reasons": [
+          "0 usable chronological inner folds, 2 required",
+          "0 out-of-fold residual pairs, 20 required"
+        ]
+      },
+      {
+        "section": "21-P-2008",
+        "test_t0": "2014-03-26",
+        "test_t1": "2015-05-11",
+        "boundary_earliest_component_visit_of_t0": "2014-03-26",
+        "latest_component_visit_of_t0": "2014-04-22",
+        "eligible_training_pairs": 12,
+        "eligible_training_sections": 12,
+        "same_section_eligible_pairs": 0,
+        "excluded_by_reason": {
+          "final_held_out_pair_of_a_section": 38,
+          "interval_crosses_the_boundary": 26,
+          "interval_starts_on_or_after_the_boundary": 17,
+          "shares_a_visit_with_the_test_pair": 1,
+          "is_the_test_pair": 1
+        },
+        "latest_eligible_component_visit": "2013-04-26",
+        "chronological_inner_blocks": [
+          {
+            "validation_end_date": "2013-04-03",
+            "validation_pairs": 12,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          }
+        ],
+        "oof_residual_pairs": 0,
+        "status": "BLOCKED",
+        "blocked_reasons": [
+          "0 usable chronological inner folds, 2 required",
+          "0 out-of-fold residual pairs, 20 required"
+        ]
+      },
+      {
+        "section": "21-P-2016",
+        "test_t0": "2016-10-27",
+        "test_t1": "2017-11-16",
+        "boundary_earliest_component_visit_of_t0": "2016-10-27",
+        "latest_component_visit_of_t0": "2016-11-16",
+        "eligible_training_pairs": 45,
+        "eligible_training_sections": 23,
+        "same_section_eligible_pairs": 0,
+        "excluded_by_reason": {
+          "final_held_out_pair_of_a_section": 38,
+          "interval_crosses_the_boundary": 11,
+          "is_the_test_pair": 1
+        },
+        "latest_eligible_component_visit": "2015-05-12",
+        "chronological_inner_blocks": [
+          {
+            "validation_end_date": "2013-04-03",
+            "validation_pairs": 12,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          },
+          {
+            "validation_end_date": "2014-03-26",
+            "validation_pairs": 12,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          },
+          {
+            "validation_end_date": "2015-05-11",
+            "validation_pairs": 21,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          }
+        ],
+        "oof_residual_pairs": 0,
+        "status": "BLOCKED",
+        "blocked_reasons": [
+          "0 usable chronological inner folds, 2 required",
+          "0 out-of-fold residual pairs, 20 required"
+        ]
+      },
+      {
+        "section": "22-D-2008",
+        "test_t0": "2014-03-26",
+        "test_t1": "2015-05-11",
+        "boundary_earliest_component_visit_of_t0": "2014-03-26",
+        "latest_component_visit_of_t0": "2014-04-22",
+        "eligible_training_pairs": 12,
+        "eligible_training_sections": 12,
+        "same_section_eligible_pairs": 1,
+        "excluded_by_reason": {
+          "final_held_out_pair_of_a_section": 38,
+          "interval_crosses_the_boundary": 26,
+          "interval_starts_on_or_after_the_boundary": 17,
+          "shares_a_visit_with_the_test_pair": 1,
+          "is_the_test_pair": 1
+        },
+        "latest_eligible_component_visit": "2013-04-26",
+        "chronological_inner_blocks": [
+          {
+            "validation_end_date": "2013-04-03",
+            "validation_pairs": 12,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          }
+        ],
+        "oof_residual_pairs": 0,
+        "status": "BLOCKED",
+        "blocked_reasons": [
+          "0 usable chronological inner folds, 2 required",
+          "0 out-of-fold residual pairs, 20 required"
+        ]
+      },
+      {
+        "section": "22-P-2008",
+        "test_t0": "2014-03-26",
+        "test_t1": "2015-05-11",
+        "boundary_earliest_component_visit_of_t0": "2014-03-26",
+        "latest_component_visit_of_t0": "2014-04-22",
+        "eligible_training_pairs": 12,
+        "eligible_training_sections": 12,
+        "same_section_eligible_pairs": 0,
+        "excluded_by_reason": {
+          "final_held_out_pair_of_a_section": 38,
+          "interval_crosses_the_boundary": 26,
+          "interval_starts_on_or_after_the_boundary": 17,
+          "shares_a_visit_with_the_test_pair": 1,
+          "is_the_test_pair": 1
+        },
+        "latest_eligible_component_visit": "2013-04-26",
+        "chronological_inner_blocks": [
+          {
+            "validation_end_date": "2013-04-03",
+            "validation_pairs": 12,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          }
+        ],
+        "oof_residual_pairs": 0,
+        "status": "BLOCKED",
+        "blocked_reasons": [
+          "0 usable chronological inner folds, 2 required",
+          "0 out-of-fold residual pairs, 20 required"
+        ]
+      },
+      {
+        "section": "23-D-2008",
+        "test_t0": "2013-04-03",
+        "test_t1": "2014-03-26",
+        "boundary_earliest_component_visit_of_t0": "2013-04-01",
+        "latest_component_visit_of_t0": "2013-04-26",
+        "eligible_training_pairs": 0,
+        "eligible_training_sections": 0,
+        "same_section_eligible_pairs": 0,
+        "excluded_by_reason": {
+          "interval_starts_on_or_after_the_boundary": 44,
+          "final_held_out_pair_of_a_section": 38,
+          "interval_crosses_the_boundary": 11,
+          "is_the_test_pair": 1,
+          "shares_a_visit_with_the_test_pair": 1
+        },
+        "latest_eligible_component_visit": null,
+        "chronological_inner_blocks": [],
+        "oof_residual_pairs": 0,
+        "status": "BLOCKED",
+        "blocked_reasons": [
+          "no eligible training pair after the embargo",
+          "0 usable chronological inner folds, 2 required",
+          "0 out-of-fold residual pairs, 20 required"
+        ]
+      },
+      {
+        "section": "23-P-2008",
+        "test_t0": "2013-04-03",
+        "test_t1": "2014-03-26",
+        "boundary_earliest_component_visit_of_t0": "2013-04-01",
+        "latest_component_visit_of_t0": "2013-04-26",
+        "eligible_training_pairs": 0,
+        "eligible_training_sections": 0,
+        "same_section_eligible_pairs": 0,
+        "excluded_by_reason": {
+          "interval_starts_on_or_after_the_boundary": 44,
+          "final_held_out_pair_of_a_section": 38,
+          "interval_crosses_the_boundary": 12,
+          "is_the_test_pair": 1
+        },
+        "latest_eligible_component_visit": null,
+        "chronological_inner_blocks": [],
+        "oof_residual_pairs": 0,
+        "status": "BLOCKED",
+        "blocked_reasons": [
+          "no eligible training pair after the embargo",
+          "0 usable chronological inner folds, 2 required",
+          "0 out-of-fold residual pairs, 20 required"
+        ]
+      },
+      {
+        "section": "31-I-2004",
+        "test_t0": "2013-04-03",
+        "test_t1": "2014-03-26",
+        "boundary_earliest_component_visit_of_t0": "2013-03-28",
+        "latest_component_visit_of_t0": "2013-04-26",
+        "eligible_training_pairs": 0,
+        "eligible_training_sections": 0,
+        "same_section_eligible_pairs": 0,
+        "excluded_by_reason": {
+          "interval_starts_on_or_after_the_boundary": 44,
+          "final_held_out_pair_of_a_section": 38,
+          "interval_crosses_the_boundary": 12,
+          "is_the_test_pair": 1
+        },
+        "latest_eligible_component_visit": null,
+        "chronological_inner_blocks": [],
+        "oof_residual_pairs": 0,
+        "status": "BLOCKED",
+        "blocked_reasons": [
+          "no eligible training pair after the embargo",
+          "0 usable chronological inner folds, 2 required",
+          "0 out-of-fold residual pairs, 20 required"
+        ]
+      },
+      {
+        "section": "31-O-2004",
+        "test_t0": "2013-04-03",
+        "test_t1": "2014-03-26",
+        "boundary_earliest_component_visit_of_t0": "2013-03-28",
+        "latest_component_visit_of_t0": "2013-04-26",
+        "eligible_training_pairs": 0,
+        "eligible_training_sections": 0,
+        "same_section_eligible_pairs": 0,
+        "excluded_by_reason": {
+          "interval_starts_on_or_after_the_boundary": 44,
+          "final_held_out_pair_of_a_section": 38,
+          "interval_crosses_the_boundary": 12,
+          "is_the_test_pair": 1
+        },
+        "latest_eligible_component_visit": null,
+        "chronological_inner_blocks": [],
+        "oof_residual_pairs": 0,
+        "status": "BLOCKED",
+        "blocked_reasons": [
+          "no eligible training pair after the embargo",
+          "0 usable chronological inner folds, 2 required",
+          "0 out-of-fold residual pairs, 20 required"
+        ]
+      },
+      {
+        "section": "33-O-2007",
+        "test_t0": "2013-04-03",
+        "test_t1": "2014-03-26",
+        "boundary_earliest_component_visit_of_t0": "2013-04-02",
+        "latest_component_visit_of_t0": "2013-04-26",
+        "eligible_training_pairs": 0,
+        "eligible_training_sections": 0,
+        "same_section_eligible_pairs": 0,
+        "excluded_by_reason": {
+          "final_held_out_pair_of_a_section": 38,
+          "interval_crosses_the_boundary": 28,
+          "interval_starts_on_or_after_the_boundary": 28,
+          "is_the_test_pair": 1
+        },
+        "latest_eligible_component_visit": null,
+        "chronological_inner_blocks": [],
+        "oof_residual_pairs": 0,
+        "status": "BLOCKED",
+        "blocked_reasons": [
+          "no eligible training pair after the embargo",
+          "0 usable chronological inner folds, 2 required",
+          "0 out-of-fold residual pairs, 20 required"
+        ]
+      },
+      {
+        "section": "34-I-2007",
+        "test_t0": "2013-04-03",
+        "test_t1": "2014-03-26",
+        "boundary_earliest_component_visit_of_t0": "2013-04-02",
+        "latest_component_visit_of_t0": "2013-04-26",
+        "eligible_training_pairs": 0,
+        "eligible_training_sections": 0,
+        "same_section_eligible_pairs": 0,
+        "excluded_by_reason": {
+          "final_held_out_pair_of_a_section": 38,
+          "interval_crosses_the_boundary": 28,
+          "interval_starts_on_or_after_the_boundary": 28,
+          "is_the_test_pair": 1
+        },
+        "latest_eligible_component_visit": null,
+        "chronological_inner_blocks": [],
+        "oof_residual_pairs": 0,
+        "status": "BLOCKED",
+        "blocked_reasons": [
+          "no eligible training pair after the embargo",
+          "0 usable chronological inner folds, 2 required",
+          "0 out-of-fold residual pairs, 20 required"
+        ]
+      },
+      {
+        "section": "35-O-2007",
+        "test_t0": "2013-04-03",
+        "test_t1": "2014-03-26",
+        "boundary_earliest_component_visit_of_t0": "2013-04-02",
+        "latest_component_visit_of_t0": "2013-04-26",
+        "eligible_training_pairs": 0,
+        "eligible_training_sections": 0,
+        "same_section_eligible_pairs": 0,
+        "excluded_by_reason": {
+          "final_held_out_pair_of_a_section": 38,
+          "interval_crosses_the_boundary": 28,
+          "interval_starts_on_or_after_the_boundary": 28,
+          "is_the_test_pair": 1
+        },
+        "latest_eligible_component_visit": null,
+        "chronological_inner_blocks": [],
+        "oof_residual_pairs": 0,
+        "status": "BLOCKED",
+        "blocked_reasons": [
+          "no eligible training pair after the embargo",
+          "0 usable chronological inner folds, 2 required",
+          "0 out-of-fold residual pairs, 20 required"
+        ]
+      },
+      {
+        "section": "4-D-2008",
+        "test_t0": "2017-11-20",
+        "test_t1": "2018-10-30",
+        "boundary_earliest_component_visit_of_t0": "2017-11-06",
+        "latest_component_visit_of_t0": "2017-11-30",
+        "eligible_training_pairs": 48,
+        "eligible_training_sections": 23,
+        "same_section_eligible_pairs": 4,
+        "excluded_by_reason": {
+          "final_held_out_pair_of_a_section": 38,
+          "interval_crosses_the_boundary": 7,
+          "shares_a_visit_with_the_test_pair": 1,
+          "is_the_test_pair": 1
+        },
+        "latest_eligible_component_visit": "2016-11-16",
+        "chronological_inner_blocks": [
+          {
+            "validation_end_date": "2013-04-03",
+            "validation_pairs": 12,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          },
+          {
+            "validation_end_date": "2014-03-26",
+            "validation_pairs": 12,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          },
+          {
+            "validation_end_date": "2015-05-11",
+            "validation_pairs": 21,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          },
+          {
+            "validation_end_date": "2016-10-27",
+            "validation_pairs": 3,
+            "training_pairs": 24,
+            "training_sections": 18,
+            "usable": true
+          }
+        ],
+        "oof_residual_pairs": 3,
+        "status": "BLOCKED",
+        "blocked_reasons": [
+          "1 usable chronological inner folds, 2 required",
+          "3 out-of-fold residual pairs, 20 required"
+        ]
+      },
+      {
+        "section": "4-P-2008",
+        "test_t0": "2016-10-27",
+        "test_t1": "2017-11-20",
+        "boundary_earliest_component_visit_of_t0": "2016-10-26",
+        "latest_component_visit_of_t0": "2016-11-16",
+        "eligible_training_pairs": 45,
+        "eligible_training_sections": 23,
+        "same_section_eligible_pairs": 3,
+        "excluded_by_reason": {
+          "final_held_out_pair_of_a_section": 38,
+          "interval_crosses_the_boundary": 11,
+          "is_the_test_pair": 1
+        },
+        "latest_eligible_component_visit": "2015-05-12",
+        "chronological_inner_blocks": [
+          {
+            "validation_end_date": "2013-04-03",
+            "validation_pairs": 12,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          },
+          {
+            "validation_end_date": "2014-03-26",
+            "validation_pairs": 12,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          },
+          {
+            "validation_end_date": "2015-05-11",
+            "validation_pairs": 21,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          }
+        ],
+        "oof_residual_pairs": 0,
+        "status": "BLOCKED",
+        "blocked_reasons": [
+          "0 usable chronological inner folds, 2 required",
+          "0 out-of-fold residual pairs, 20 required"
+        ]
+      },
+      {
+        "section": "160-P-2013",
+        "test_t0": "2016-10-27",
+        "test_t1": "2018-10-30",
+        "boundary_earliest_component_visit_of_t0": "2016-10-19",
+        "latest_component_visit_of_t0": "2016-11-16",
+        "eligible_training_pairs": 45,
+        "eligible_training_sections": 23,
+        "same_section_eligible_pairs": 1,
+        "excluded_by_reason": {
+          "final_held_out_pair_of_a_section": 38,
+          "interval_starts_on_or_after_the_boundary": 6,
+          "interval_crosses_the_boundary": 4,
+          "shares_a_visit_with_the_test_pair": 1,
+          "is_the_test_pair": 1
+        },
+        "latest_eligible_component_visit": "2015-05-12",
+        "chronological_inner_blocks": [
+          {
+            "validation_end_date": "2013-04-03",
+            "validation_pairs": 12,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          },
+          {
+            "validation_end_date": "2014-03-26",
+            "validation_pairs": 12,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          },
+          {
+            "validation_end_date": "2015-05-11",
+            "validation_pairs": 21,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          }
+        ],
+        "oof_residual_pairs": 0,
+        "status": "BLOCKED",
+        "blocked_reasons": [
+          "0 usable chronological inner folds, 2 required",
+          "0 out-of-fold residual pairs, 20 required"
+        ]
+      },
+      {
+        "section": "2-D-2008",
+        "test_t0": "2016-10-27",
+        "test_t1": "2018-10-30",
+        "boundary_earliest_component_visit_of_t0": "2016-10-18",
+        "latest_component_visit_of_t0": "2016-11-16",
+        "eligible_training_pairs": 45,
+        "eligible_training_sections": 23,
+        "same_section_eligible_pairs": 2,
+        "excluded_by_reason": {
+          "final_held_out_pair_of_a_section": 38,
+          "interval_starts_on_or_after_the_boundary": 8,
+          "interval_crosses_the_boundary": 3,
+          "is_the_test_pair": 1
+        },
+        "latest_eligible_component_visit": "2015-05-12",
+        "chronological_inner_blocks": [
+          {
+            "validation_end_date": "2013-04-03",
+            "validation_pairs": 12,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          },
+          {
+            "validation_end_date": "2014-03-26",
+            "validation_pairs": 12,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          },
+          {
+            "validation_end_date": "2015-05-11",
+            "validation_pairs": 21,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          }
+        ],
+        "oof_residual_pairs": 0,
+        "status": "BLOCKED",
+        "blocked_reasons": [
+          "0 usable chronological inner folds, 2 required",
+          "0 out-of-fold residual pairs, 20 required"
+        ]
+      },
+      {
+        "section": "3-D-2008",
+        "test_t0": "2016-10-27",
+        "test_t1": "2018-10-30",
+        "boundary_earliest_component_visit_of_t0": "2016-10-18",
+        "latest_component_visit_of_t0": "2016-11-16",
+        "eligible_training_pairs": 45,
+        "eligible_training_sections": 23,
+        "same_section_eligible_pairs": 2,
+        "excluded_by_reason": {
+          "final_held_out_pair_of_a_section": 38,
+          "interval_starts_on_or_after_the_boundary": 8,
+          "interval_crosses_the_boundary": 3,
+          "is_the_test_pair": 1
+        },
+        "latest_eligible_component_visit": "2015-05-12",
+        "chronological_inner_blocks": [
+          {
+            "validation_end_date": "2013-04-03",
+            "validation_pairs": 12,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          },
+          {
+            "validation_end_date": "2014-03-26",
+            "validation_pairs": 12,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          },
+          {
+            "validation_end_date": "2015-05-11",
+            "validation_pairs": 21,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          }
+        ],
+        "oof_residual_pairs": 0,
+        "status": "BLOCKED",
+        "blocked_reasons": [
+          "0 usable chronological inner folds, 2 required",
+          "0 out-of-fold residual pairs, 20 required"
+        ]
+      },
+      {
+        "section": "3-P-2008",
+        "test_t0": "2013-04-03",
+        "test_t1": "2015-05-11",
+        "boundary_earliest_component_visit_of_t0": "2013-04-03",
+        "latest_component_visit_of_t0": "2013-04-26",
+        "eligible_training_pairs": 0,
+        "eligible_training_sections": 0,
+        "same_section_eligible_pairs": 0,
+        "excluded_by_reason": {
+          "final_held_out_pair_of_a_section": 38,
+          "interval_crosses_the_boundary": 28,
+          "interval_starts_on_or_after_the_boundary": 28,
+          "is_the_test_pair": 1
+        },
+        "latest_eligible_component_visit": null,
+        "chronological_inner_blocks": [],
+        "oof_residual_pairs": 0,
+        "status": "BLOCKED",
+        "blocked_reasons": [
+          "no eligible training pair after the embargo",
+          "0 usable chronological inner folds, 2 required",
+          "0 out-of-fold residual pairs, 20 required"
+        ]
+      },
+      {
+        "section": "71-D-2010",
+        "test_t0": "2013-04-03",
+        "test_t1": "2015-05-11",
+        "boundary_earliest_component_visit_of_t0": "2013-04-03",
+        "latest_component_visit_of_t0": "2013-04-26",
+        "eligible_training_pairs": 0,
+        "eligible_training_sections": 0,
+        "same_section_eligible_pairs": 0,
+        "excluded_by_reason": {
+          "final_held_out_pair_of_a_section": 38,
+          "interval_starts_on_or_after_the_boundary": 28,
+          "interval_crosses_the_boundary": 27,
+          "shares_a_visit_with_the_test_pair": 1,
+          "is_the_test_pair": 1
+        },
+        "latest_eligible_component_visit": null,
+        "chronological_inner_blocks": [],
+        "oof_residual_pairs": 0,
+        "status": "BLOCKED",
+        "blocked_reasons": [
+          "no eligible training pair after the embargo",
+          "0 usable chronological inner folds, 2 required",
+          "0 out-of-fold residual pairs, 20 required"
+        ]
+      },
+      {
+        "section": "71-P-2010",
+        "test_t0": "2013-04-03",
+        "test_t1": "2015-05-11",
+        "boundary_earliest_component_visit_of_t0": "2013-04-03",
+        "latest_component_visit_of_t0": "2013-04-26",
+        "eligible_training_pairs": 0,
+        "eligible_training_sections": 0,
+        "same_section_eligible_pairs": 0,
+        "excluded_by_reason": {
+          "final_held_out_pair_of_a_section": 38,
+          "interval_crosses_the_boundary": 28,
+          "interval_starts_on_or_after_the_boundary": 28,
+          "is_the_test_pair": 1
+        },
+        "latest_eligible_component_visit": null,
+        "chronological_inner_blocks": [],
+        "oof_residual_pairs": 0,
+        "status": "BLOCKED",
+        "blocked_reasons": [
+          "no eligible training pair after the embargo",
+          "0 usable chronological inner folds, 2 required",
+          "0 out-of-fold residual pairs, 20 required"
+        ]
+      },
+      {
+        "section": "72-D-2010",
+        "test_t0": "2013-04-03",
+        "test_t1": "2015-05-11",
+        "boundary_earliest_component_visit_of_t0": "2013-04-03",
+        "latest_component_visit_of_t0": "2013-04-26",
+        "eligible_training_pairs": 0,
+        "eligible_training_sections": 0,
+        "same_section_eligible_pairs": 0,
+        "excluded_by_reason": {
+          "final_held_out_pair_of_a_section": 38,
+          "interval_starts_on_or_after_the_boundary": 28,
+          "interval_crosses_the_boundary": 27,
+          "shares_a_visit_with_the_test_pair": 1,
+          "is_the_test_pair": 1
+        },
+        "latest_eligible_component_visit": null,
+        "chronological_inner_blocks": [],
+        "oof_residual_pairs": 0,
+        "status": "BLOCKED",
+        "blocked_reasons": [
+          "no eligible training pair after the embargo",
+          "0 usable chronological inner folds, 2 required",
+          "0 out-of-fold residual pairs, 20 required"
+        ]
+      },
+      {
+        "section": "8-D-2007",
+        "test_t0": "2016-10-27",
+        "test_t1": "2018-10-30",
+        "boundary_earliest_component_visit_of_t0": "2016-09-28",
+        "latest_component_visit_of_t0": "2016-11-16",
+        "eligible_training_pairs": 45,
+        "eligible_training_sections": 23,
+        "same_section_eligible_pairs": 0,
+        "excluded_by_reason": {
+          "final_held_out_pair_of_a_section": 38,
+          "interval_starts_on_or_after_the_boundary": 8,
+          "interval_crosses_the_boundary": 3,
+          "is_the_test_pair": 1
+        },
+        "latest_eligible_component_visit": "2015-05-12",
+        "chronological_inner_blocks": [
+          {
+            "validation_end_date": "2013-04-03",
+            "validation_pairs": 12,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          },
+          {
+            "validation_end_date": "2014-03-26",
+            "validation_pairs": 12,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          },
+          {
+            "validation_end_date": "2015-05-11",
+            "validation_pairs": 21,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          }
+        ],
+        "oof_residual_pairs": 0,
+        "status": "BLOCKED",
+        "blocked_reasons": [
+          "0 usable chronological inner folds, 2 required",
+          "0 out-of-fold residual pairs, 20 required"
+        ]
+      },
+      {
+        "section": "8-P-2007",
+        "test_t0": "2016-10-27",
+        "test_t1": "2018-10-30",
+        "boundary_earliest_component_visit_of_t0": "2016-09-28",
+        "latest_component_visit_of_t0": "2016-11-16",
+        "eligible_training_pairs": 45,
+        "eligible_training_sections": 23,
+        "same_section_eligible_pairs": 0,
+        "excluded_by_reason": {
+          "final_held_out_pair_of_a_section": 38,
+          "interval_starts_on_or_after_the_boundary": 8,
+          "interval_crosses_the_boundary": 3,
+          "is_the_test_pair": 1
+        },
+        "latest_eligible_component_visit": "2015-05-12",
+        "chronological_inner_blocks": [
+          {
+            "validation_end_date": "2013-04-03",
+            "validation_pairs": 12,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          },
+          {
+            "validation_end_date": "2014-03-26",
+            "validation_pairs": 12,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          },
+          {
+            "validation_end_date": "2015-05-11",
+            "validation_pairs": 21,
+            "training_pairs": 0,
+            "training_sections": 0,
+            "usable": false
+          }
+        ],
+        "oof_residual_pairs": 0,
+        "status": "BLOCKED",
+        "blocked_reasons": [
+          "0 usable chronological inner folds, 2 required",
+          "0 out-of-fold residual pairs, 20 required"
+        ]
+      }
+    ],
+    "per_section_cutoff": {
+      "15-D-2008": {
+        "cutoff": "2014-03-26",
+        "status": "BLOCKED"
+      },
+      "15-P-2008": {
+        "cutoff": "2014-03-26",
+        "status": "BLOCKED"
+      },
+      "16-D-2008": {
+        "cutoff": "2014-03-26",
+        "status": "BLOCKED"
+      },
+      "16-D-2016": {
+        "cutoff": "2016-10-20",
+        "status": "BLOCKED"
+      },
+      "16-P-2008": {
+        "cutoff": "2014-03-26",
+        "status": "BLOCKED"
+      },
+      "160-D-2013": {
+        "cutoff": "2017-11-05",
+        "status": "BLOCKED"
+      },
+      "162-D-2013": {
+        "cutoff": "2017-11-05",
+        "status": "BLOCKED"
+      },
+      "162-P-2013": {
+        "cutoff": "2017-11-05",
+        "status": "BLOCKED"
+      },
+      "17-D-2008": {
+        "cutoff": "2014-03-26",
+        "status": "BLOCKED"
+      },
+      "17-P-2008": {
+        "cutoff": "2014-03-26",
+        "status": "BLOCKED"
+      },
+      "18-D-2016": {
+        "cutoff": "2016-10-27",
+        "status": "BLOCKED"
+      },
+      "19-D-2008": {
+        "cutoff": "2013-04-01",
+        "status": "BLOCKED"
+      },
+      "19-P-2008": {
+        "cutoff": "2013-04-01",
+        "status": "BLOCKED"
+      },
+      "2-P-2008": {
+        "cutoff": "2016-10-26",
+        "status": "BLOCKED"
+      },
+      "20-D-2008": {
+        "cutoff": "2014-03-26",
+        "status": "BLOCKED"
+      },
+      "20-P-2008": {
+        "cutoff": "2014-03-26",
+        "status": "BLOCKED"
+      },
+      "21-D-2008": {
+        "cutoff": "2014-03-26",
+        "status": "BLOCKED"
+      },
+      "21-P-2008": {
+        "cutoff": "2014-03-26",
+        "status": "BLOCKED"
+      },
+      "21-P-2016": {
+        "cutoff": "2016-10-27",
+        "status": "BLOCKED"
+      },
+      "22-D-2008": {
+        "cutoff": "2014-03-26",
+        "status": "BLOCKED"
+      },
+      "22-P-2008": {
+        "cutoff": "2014-03-26",
+        "status": "BLOCKED"
+      },
+      "23-D-2008": {
+        "cutoff": "2013-04-01",
+        "status": "BLOCKED"
+      },
+      "23-P-2008": {
+        "cutoff": "2013-04-01",
+        "status": "BLOCKED"
+      },
+      "31-I-2004": {
+        "cutoff": "2013-03-28",
+        "status": "BLOCKED"
+      },
+      "31-O-2004": {
+        "cutoff": "2013-03-28",
+        "status": "BLOCKED"
+      },
+      "33-O-2007": {
+        "cutoff": "2013-04-02",
+        "status": "BLOCKED"
+      },
+      "34-I-2007": {
+        "cutoff": "2013-04-02",
+        "status": "BLOCKED"
+      },
+      "35-O-2007": {
+        "cutoff": "2013-04-02",
+        "status": "BLOCKED"
+      },
+      "4-D-2008": {
+        "cutoff": "2017-11-06",
+        "status": "BLOCKED"
+      },
+      "4-P-2008": {
+        "cutoff": "2016-10-26",
+        "status": "BLOCKED"
+      },
+      "160-P-2013": {
+        "cutoff": "2016-10-19",
+        "status": "BLOCKED"
+      },
+      "2-D-2008": {
+        "cutoff": "2016-10-18",
+        "status": "BLOCKED"
+      },
+      "3-D-2008": {
+        "cutoff": "2016-10-18",
+        "status": "BLOCKED"
+      },
+      "3-P-2008": {
+        "cutoff": "2013-04-03",
+        "status": "BLOCKED"
+      },
+      "71-D-2010": {
+        "cutoff": "2013-04-03",
+        "status": "BLOCKED"
+      },
+      "71-P-2010": {
+        "cutoff": "2013-04-03",
+        "status": "BLOCKED"
+      },
+      "72-D-2010": {
+        "cutoff": "2013-04-03",
+        "status": "BLOCKED"
+      },
+      "8-D-2007": {
+        "cutoff": "2016-09-28",
+        "status": "BLOCKED"
+      },
+      "8-P-2007": {
+        "cutoff": "2016-09-28",
+        "status": "BLOCKED"
+      }
+    }
+  }
+}

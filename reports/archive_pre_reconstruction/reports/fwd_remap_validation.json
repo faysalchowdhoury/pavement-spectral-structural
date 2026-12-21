@@ -1,0 +1,88 @@
+{
+  "mapping": {
+    "STRESS_KPA": "SENSOR_OFFSET_X4_MM",
+    "D1": "SENSOR_OFFSET_X5_MM",
+    "D2": "SENSOR_OFFSET_X6_MM",
+    "D3": "SENSOR_OFFSET_X7_MM",
+    "D4": "SENSOR_OFFSET_X8_MM",
+    "D5": "SENSOR_OFFSET_X9_MM",
+    "D6": "SENSOR_OFFSET_X10_MM",
+    "D7": "SURFACE_INFRARED_TEMP_C",
+    "D8": "AIR_TEMP_C",
+    "PLATE_RADIUS_MM": "DEFLECTION_2_MICRONS",
+    "OFF1": "DEFLECTION_3_MICRONS",
+    "OFF2": "DEFLECTION_4_MICRONS",
+    "OFF3": "DEFLECTION_5_MICRONS",
+    "OFF4": "DEFLECTION_6_MICRONS",
+    "OFF5": "DEFLECTION_7_MICRONS",
+    "OFF6": "DEFLECTION_8_MICRONS",
+    "OFF7": "DEFLECTION_9_MICRONS",
+    "OFF8": "DEFLECTION_10_MICRONS"
+  },
+  "groups": {
+    "asphalt_OWP_early": {
+      "rows": 40000,
+      "stress_median_kpa": 570.0,
+      "stress_p05_p95_kpa": [
+        359.0,
+        972.0
+      ],
+      "plate_radius_median_mm": 150.0,
+      "share_first_offset_zero_and_increasing": 1.0,
+      "share_basin_non_increasing_D1_to_D6": 0.995625,
+      "d1_median_um_at_reference_load_not_applied": 284.0,
+      "top_offset_vectors": {
+        "0,203,305,457,610,914": 37515,
+        "0,184,289,451,597,902": 1629,
+        "0,203,305,457,610,762": 660
+      }
+    },
+    "asphalt_OWP_recent": {
+      "rows": 40000,
+      "stress_median_kpa": 577.114,
+      "stress_p05_p95_kpa": [
+        362.6786,
+        785.3439
+      ],
+      "plate_radius_median_mm": 149.987,
+      "share_first_offset_zero_and_increasing": 1.0,
+      "share_basin_non_increasing_D1_to_D6": 0.98315,
+      "d1_median_um_at_reference_load_not_applied": 328.676,
+      "top_offset_vectors": {
+        "0,203,305,457,610,914": 40000
+      }
+    },
+    "concrete_center_recent": {
+      "rows": 25117,
+      "stress_median_kpa": 581.9406,
+      "stress_p05_p95_kpa": [
+        371.6421,
+        802.5815
+      ],
+      "plate_radius_median_mm": 149.987,
+      "share_first_offset_zero_and_increasing": 1.0,
+      "share_basin_non_increasing_D1_to_D6": 0.9671537205876498,
+      "d1_median_um_at_reference_load_not_applied": 152.4,
+      "top_offset_vectors": {
+        "0,203,305,457,610,914": 25117
+      }
+    },
+    "concrete_center_early": {
+      "rows": 40000,
+      "stress_median_kpa": 582.0,
+      "stress_p05_p95_kpa": [
+        374.0,
+        990.0
+      ],
+      "plate_radius_median_mm": 150.0,
+      "share_first_offset_zero_and_increasing": 0.996625,
+      "share_basin_non_increasing_D1_to_D6": 0.94785,
+      "d1_median_um_at_reference_load_not_applied": 130.0,
+      "top_offset_vectors": {
+        "0,203,305,457,610,914": 39277,
+        "0,200,300,450,600,900": 372,
+        "0,203,305,457,610,762": 216
+      }
+    }
+  }
+}

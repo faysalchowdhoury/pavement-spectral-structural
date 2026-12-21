@@ -1,0 +1,27 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Temperature calibration sensitivity in Experiment 1 (S stiffness, A OBSI level). Order lists the learned models by RMSE, best first (R ridge, E elastic net, D decomposition).}
+\label{tab:temperature}
+\begin{tabular}{llccccc}
+\toprule
+Regime & Target & Persist. & Ridge & Decomp. & $\Delta$ D$-$R [95\% CI] & Order \\
+\midrule
+Fixed 0 & S & 0.411 & 0.276 & 0.295 & 0.019 [0.003, 0.036] & E>R>D \\
+ & A & 1.367 & 0.696 & 0.667 & -0.029 [-0.095, 0.037] & D>R>E \\
+Fixed $-0.035$ & S & 0.411 & 0.275 & 0.295 & 0.020 [0.003, 0.038] & E>R>D \\
+ & A & 1.355 & 0.744 & 0.712 & -0.032 [-0.097, 0.033] & D>R>E \\
+Fixed $+0.047$ & S & 0.411 & 0.278 & 0.295 & 0.017 [0.002, 0.034] & E>R>D \\
+ & A & 1.439 & 0.657 & 0.655 & -0.003 [-0.067, 0.069] & D>R>E \\
+Training only, none & S & 0.411 & 0.276 & 0.295 & 0.019 [0.003, 0.036] & E>R>D \\
+ & A & 1.367 & 0.696 & 0.667 & -0.029 [-0.095, 0.037] & D>R>E \\
+Training only, pooled & S & 0.411 & 0.278 & 0.295 & 0.017 [0.001, 0.034] & E>R>D \\
+ & A & 1.451 & 0.652 & 0.657 & 0.005 [-0.059, 0.073] & R>E>D \\
+Training only, within section & S & 0.411 & 0.275 & 0.294 & 0.019 [0.003, 0.038] & E>R>D \\
+ & A & 1.376 & 0.729 & 0.702 & -0.027 [-0.093, 0.040] & D>R>E \\
+Training only, band groups & S & 0.411 & 0.279 & 0.295 & 0.016 [0.001, 0.032] & E>R>D \\
+ & A & 1.451 & 0.648 & 0.661 & 0.013 [-0.046, 0.080] & E>R>D \\
+\bottomrule
+\end{tabular}
+\end{table}

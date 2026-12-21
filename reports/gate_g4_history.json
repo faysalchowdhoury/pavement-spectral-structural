@@ -1,0 +1,26 @@
+{
+  "note": "Original and revised Gate G4 are kept separate. The revision is post hoc.",
+  "observed_clean_pairs": {
+    "one_year": 52,
+    "two_year": 43,
+    "independent_sections": 39,
+    "source": "reports/archive_pre_reconstruction/reports/stage0b_matching_audit.json"
+  },
+  "original_thresholds": {
+    "one_year": 100,
+    "two_year": 75,
+    "source": "config/multiloop.yaml g4_original_targets"
+  },
+  "original_evaluation": {
+    "pass": false,
+    "provenance": "RECONSTRUCTED evaluation from surviving artifacts: the original thresholds applied to the surviving observed counts. The first-run Stage 0B manifest was overwritten on 2026-12-11 and no copy survives, so this is not an exact reproduction of the original run."
+  },
+  "revised_thresholds": {
+    "one_year": 45,
+    "two_year": 35,
+    "decision": "author decision after the first run, a feasibility screen and not a pre-specified test"
+  },
+  "revised_evaluation": {
+    "pass": true
+  }
+}

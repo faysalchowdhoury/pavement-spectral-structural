@@ -1,0 +1,18 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{MnROAD tables used, raw record counts, and the visit counts that remain after the admissibility filters.}
+\label{tab:sources}
+\begin{tabular}{>{\raggedright\arraybackslash}p{0.30\linewidth}>{\raggedright\arraybackslash}p{0.16\linewidth}>{\raggedright\arraybackslash}p{0.44\linewidth}}
+\toprule
+Table & Raw records & After filters \\
+\midrule
+FIELD\_\allowbreak{}NOISE\_\allowbreak{}OBSI\_\allowbreak{}DATA\_\allowbreak{}MV & 165,492 band rows & 2,287 visits, SRTT, 14 bands, no composite or grinding rows \\
+FIELD\_\allowbreak{}STIFFNESS\_\allowbreak{}FWD\_\allowbreak{}MV & 53,537 session rows & 18,265 visits, surface layer at the OBSI wheelpath, 40 kN normalized \\
+FIELD\_\allowbreak{}TEXTURE\_\allowbreak{}VAN\_\allowbreak{}MV & 21,032 runs & 8,439 section visits, macrotexture depth (mm) \\
+FIELD\_\allowbreak{}TEXTURE\_\allowbreak{}CIRCULAR\_\allowbreak{}METR\_\allowbreak{}MV & 3,351 readings & 631 section visits, circular-meter MPD (mm) \\
+SECTION\_\allowbreak{}TIMELINE\_\allowbreak{}MV & 1,681 events & 629 events that break a pair \\
+\bottomrule
+\end{tabular}
+\end{table}

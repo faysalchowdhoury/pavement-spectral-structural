@@ -1,0 +1,75 @@
+{
+  "files": [
+    {
+      "path": "data/raw/mnroad/concreteTSD-main.zip",
+      "bytes": 40684203,
+      "sha256": "97ca694e7c7922c95229c7262e1de8af04d0464d8b443e6a87228c4169ea2024",
+      "kind": "archive",
+      "records": {
+        "entries": 47
+      }
+    },
+    {
+      "path": "data/raw/mnroad/dot_30797_DS1.pdf",
+      "bytes": 1321439,
+      "sha256": "7d73a7d842ecc5b09b8cd59622b66171429bc54c63bb7b6c25aa059d4a703c47",
+      "kind": "pdf",
+      "records": {
+        "pages": 51
+      }
+    },
+    {
+      "path": "data/raw/mnroad/fwd/MnROAD_All_FWD_Drops_Apr2023.xlsx",
+      "bytes": 4622410,
+      "sha256": "4b5849baeab8debf13c85f4090bffd6e7094f8e655b68af147fee85dca910f20",
+      "kind": "workbook",
+      "records": {
+        "Export Worksheet": 18848,
+        "SQL": 1
+      }
+    },
+    {
+      "path": "data/raw/mnroad/obsi/MnROAD_Noise_OBSI_UTBWC_export.xlsx",
+      "bytes": 77805,
+      "sha256": "fd423639558e0f2402d732621afbcf6a86a9215de994e002b6653ab2e08464e4",
+      "kind": "workbook",
+      "records": {
+        "Export Worksheet": 1108,
+        "SQL": 1
+      }
+    },
+    {
+      "path": "data/raw/caltrans/f0016644-2008-02-task-1200a-5of5-pavement.pdf",
+      "bytes": 5284230,
+      "sha256": "30dd0efe1cd48af58716bf5bd485b9c75d818fd14443cdd6ce949555d8ca115f",
+      "kind": "pdf",
+      "records": {
+        "pages": 352
+      }
+    },
+    {
+      "path": "data/raw/ncat/dot_61927_DS1.pdf",
+      "bytes": 5439539,
+      "sha256": "6510026d95e4e2fde45176985b8f1bd9c254f2736586568d4df998c5ee9081fb",
+      "kind": "pdf",
+      "records": {
+        "pages": 197
+      }
+    },
+    {
+      "path": "data/raw/italy_tuscany/Del_2.1_last.xlsx",
+      "bytes": 936505,
+      "sha256": "da0e6c244bcaa0e237043eb3d487f942e162a1b01e9ad30db066cbc2df2d4f4e",
+      "kind": "workbook",
+      "records": {
+        "info": 27,
+        "context": 78,
+        "mixture": 78,
+        "safety": 127,
+        "costs": 69,
+        "noise": 609,
+        "coding": 31
+      }
+    }
+  ]
+}

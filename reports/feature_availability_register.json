@@ -1,0 +1,209 @@
+{
+  "origin_definition": "latest component visit date (OBSI, FWD, texture) of the t0 triple",
+  "origin_minus_obsi_t0_days": {
+    "min": 0,
+    "max": 27
+  },
+  "predictors": [
+    {
+      "feature": "D0_um_t0",
+      "class": "known_at_origin",
+      "availability": "known at the forecast origin (latest component visit date of the t0 triple)",
+      "timestamp": {
+        "measured_at": "FWD visit date at t0 (fwd_t0)",
+        "min_days_after_obsi_t0": -29,
+        "max_days_after_obsi_t0": 5
+      }
+    },
+    {
+      "feature": "SCI_um_t0",
+      "class": "known_at_origin",
+      "availability": "known at the forecast origin (latest component visit date of the t0 triple)",
+      "timestamp": {
+        "measured_at": "FWD visit date at t0 (fwd_t0)",
+        "min_days_after_obsi_t0": -29,
+        "max_days_after_obsi_t0": 5
+      }
+    },
+    {
+      "feature": "BDI_um_t0",
+      "class": "known_at_origin",
+      "availability": "known at the forecast origin (latest component visit date of the t0 triple)",
+      "timestamp": {
+        "measured_at": "FWD visit date at t0 (fwd_t0)",
+        "min_days_after_obsi_t0": -29,
+        "max_days_after_obsi_t0": 5
+      }
+    },
+    {
+      "feature": "BCI_um_t0",
+      "class": "known_at_origin",
+      "availability": "known at the forecast origin (latest component visit date of the t0 triple)",
+      "timestamp": {
+        "measured_at": "FWD visit date at t0 (fwd_t0)",
+        "min_days_after_obsi_t0": -29,
+        "max_days_after_obsi_t0": 5
+      }
+    },
+    {
+      "feature": "AREA_mm_t0",
+      "class": "known_at_origin",
+      "availability": "known at the forecast origin (latest component visit date of the t0 triple)",
+      "timestamp": {
+        "measured_at": "FWD visit date at t0 (fwd_t0)",
+        "min_days_after_obsi_t0": -29,
+        "max_days_after_obsi_t0": 5
+      }
+    },
+    {
+      "feature": "fwd_air5d_c_t0",
+      "class": "known_at_origin",
+      "availability": "known at the forecast origin (latest component visit date of the t0 triple)",
+      "timestamp": {
+        "measured_at": "FWD visit date at t0 (fwd_t0)",
+        "min_days_after_obsi_t0": -29,
+        "max_days_after_obsi_t0": 5
+      }
+    },
+    {
+      "feature": "season_sin_t0",
+      "class": "known_at_origin",
+      "availability": "known at the forecast origin (latest component visit date of the t0 triple)",
+      "timestamp": {
+        "measured_at": "FWD visit date at t0 (fwd_t0)",
+        "min_days_after_obsi_t0": -29,
+        "max_days_after_obsi_t0": 5
+      }
+    },
+    {
+      "feature": "season_cos_t0",
+      "class": "known_at_origin",
+      "availability": "known at the forecast origin (latest component visit date of the t0 triple)",
+      "timestamp": {
+        "measured_at": "FWD visit date at t0 (fwd_t0)",
+        "min_days_after_obsi_t0": -29,
+        "max_days_after_obsi_t0": 5
+      }
+    },
+    {
+      "feature": "macrotexture_mm_t0",
+      "class": "known_at_origin",
+      "availability": "known at the forecast origin (latest component visit date of the t0 triple)",
+      "timestamp": {
+        "measured_at": "van texture visit date at t0 (mpd_t0)",
+        "min_days_after_obsi_t0": -13,
+        "max_days_after_obsi_t0": 27
+      }
+    },
+    {
+      "feature": "L_overall_t0",
+      "class": "known_at_origin",
+      "availability": "known at the forecast origin (latest component visit date of the t0 triple)",
+      "timestamp": {
+        "measured_at": "OBSI test date at t0",
+        "min_days_after_obsi_t0": 0,
+        "max_days_after_obsi_t0": 0
+      }
+    },
+    {
+      "feature": "L_low_t0",
+      "class": "known_at_origin",
+      "availability": "known at the forecast origin (latest component visit date of the t0 triple)",
+      "timestamp": {
+        "measured_at": "OBSI test date at t0",
+        "min_days_after_obsi_t0": 0,
+        "max_days_after_obsi_t0": 0
+      }
+    },
+    {
+      "feature": "L_mid_t0",
+      "class": "known_at_origin",
+      "availability": "known at the forecast origin (latest component visit date of the t0 triple)",
+      "timestamp": {
+        "measured_at": "OBSI test date at t0",
+        "min_days_after_obsi_t0": 0,
+        "max_days_after_obsi_t0": 0
+      }
+    },
+    {
+      "feature": "L_high_t0",
+      "class": "known_at_origin",
+      "availability": "known at the forecast origin (latest component visit date of the t0 triple)",
+      "timestamp": {
+        "measured_at": "OBSI test date at t0",
+        "min_days_after_obsi_t0": 0,
+        "max_days_after_obsi_t0": 0
+      }
+    },
+    {
+      "feature": "age_yr_t0",
+      "class": "known_at_origin",
+      "availability": "known at the forecast origin (latest component visit date of the t0 triple)",
+      "timestamp": {
+        "measured_at": "OBSI test date at t0",
+        "min_days_after_obsi_t0": 0,
+        "max_days_after_obsi_t0": 0
+      }
+    },
+    {
+      "feature": "log_esal_t0",
+      "class": "known_at_origin",
+      "availability": "known at the forecast origin (latest component visit date of the t0 triple)",
+      "timestamp": {
+        "measured_at": "OBSI test date at t0",
+        "min_days_after_obsi_t0": 0,
+        "max_days_after_obsi_t0": 0
+      }
+    },
+    {
+      "feature": "horizon_years",
+      "class": "planned_design_variable",
+      "availability": "known at the origin only if the revisit is scheduled; it is the planned interval",
+      "timestamp": {
+        "measured_at": "OBSI test date at t0",
+        "min_days_after_obsi_t0": 0,
+        "max_days_after_obsi_t0": 0
+      }
+    },
+    {
+      "feature": "d_fwd_air5d_c",
+      "class": "realized_over_interval",
+      "availability": "uses the MERRA-2 5-day air temperature at the t1 FWD visit, not known at the origin",
+      "timestamp": {
+        "measured_at": "FWD visit date at t1 (fwd_t1)",
+        "after_origin": true
+      }
+    },
+    {
+      "feature": "dlog_esal",
+      "class": "realized_over_interval",
+      "availability": "uses the ESAL accrued between the two OBSI tests, not known at the origin",
+      "timestamp": {
+        "measured_at": "OBSI test date at t1",
+        "after_origin": true
+      }
+    }
+  ],
+  "targets": {
+    "structural": {
+      "definition": "ln(D0 at t1 / D0 at t0)",
+      "after_origin": true
+    },
+    "acoustic": {
+      "definition": "OBSI level at t1 shifted to 20 C with the frozen slope and the air temperature at the t1 test",
+      "after_origin": true,
+      "note": "the shift uses the realized t1 air temperature, so the target is the level at the reference temperature"
+    }
+  },
+  "ex_ante_replacements": {
+    "dlog_esal": "ESAL accrual rate to t0 times the planned horizon",
+    "d_fwd_air5d_c": "climatological 5-day mean at the planned FWD date from MERRA-2 dated no later than the origin, minus the t0 value"
+  },
+  "ex_ante_run": {
+    "pairs_in": 95,
+    "pairs_used": 95,
+    "pairs_dropped_for_missing_proxy": 0,
+    "corr_dlog_esal_realized_vs_proxy": 0.642669722301932,
+    "corr_d_fwd_air_realized_vs_proxy": 0.8972580997781974
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "status": "BLOCKED",
+  "feasible_test_pairs": 0,
+  "blocked_test_pairs": 39,
+  "test_pairs": 39,
+  "thresholds": {
+    "min_inner_folds": 2,
+    "min_inner_train_pairs": 10,
+    "min_oof_pairs": 20
+  }
+}

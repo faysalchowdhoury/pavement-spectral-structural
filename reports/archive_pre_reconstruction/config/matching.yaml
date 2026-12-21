@@ -1,0 +1,36 @@
+# Stage 0B matching and gate configuration.
+# These thresholds are pre-specified defaults. They must be fixed and committed
+# before any matched output is inspected. Changing them after seeing results
+# must be reported in the manuscript.
+
+identifier_policy:
+  read_dtype: str
+  strip_leading_zeros: false
+  strip_subcell_suffix: false
+  lane_crosswalk_verified: false
+  lane_crosswalk: {}             # {raw_code: raw_code}, only with a verified source
+
+windows_days:
+  fwd_obsi: 30
+  obsi_mpd: 30
+  fwd_mpd: 60
+
+solver:
+  method: milp                   # exact: maximize triple count, then minimize total weight
+  max_candidates_per_cell: 20000
+
+maintenance:
+  post_event_exclusion_days: 90  # observation within this many days after an event is excluded
+  unknown_date_policy: exclude_cell
+
+gates:
+  # G1 relational yield
+  g1_min_matched_triples: 150
+  # G2 longitudinal depth
+  g2_min_repeats_per_cell: 3
+  g2_min_cells: 10
+  # G3 temporal span among G2 cells
+  g3_min_median_span_years: 3.0
+  # G4 maintenance-clean consecutive pairs usable for forecasting
+  g4_min_clean_pairs: 100
+  g4_min_cells: 8

@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "pavement-spectral-structural: Multi-Loop, Cross-Pavement-Class Spectral-Structural Residual Decomposition for Joint Forecasting of Pavement Condition Deterioration and Tire-Pavement Acoustic Evolution"
+type: software
+authors:
+  - family-names: "Chowdhoury"
+    given-names: "S M Tanvir Faysal Alam"
+    affiliation: "Department of Civil Engineering Technology, Environmental Management and Safety, Rochester Institute of Technology, Rochester, NY"
+repository-code: "https://github.com/faysalchowdhoury/pavement-spectral-structural"
+license: MIT
+version: 0.1.0
+date-released: 2026-12-09

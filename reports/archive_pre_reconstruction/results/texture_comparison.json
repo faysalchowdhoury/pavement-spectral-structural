@@ -1,0 +1,12 @@
+{
+  "window_days": 30,
+  "paired_visits": 26,
+  "sections": 14,
+  "pearson_r": 0.8474686291138219,
+  "spearman_rho": 0.6189092242959939,
+  "mean_difference_van_minus_cm_mm": 0.05097435897435899,
+  "van_median_mm": 1.645,
+  "cm_median_mm": 1.8539999999999999,
+  "pairs_with_both_textures_at_t0": 0,
+  "sections_with_both_textures_at_t0": 0
+}

@@ -1,0 +1,20 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Ablation of the coupling under the same folds.}
+\label{tab:ablation}
+\begin{tabular}{lcccc}
+\toprule
+Variant & RMSE (S) & Skill (S) & RMSE (A) & Skill (A) \\
+\midrule
+Residual decomposition & 0.295 & 0.28 & 0.657 & 0.55 \\
+Residual, coupling removed & 0.303 & 0.26 & 0.875 & 0.40 \\
+Residual, basin-only structural coupling & 0.362 & 0.12 & 0.865 & 0.40 \\
+Residual, dB-averaged bands & 0.296 & 0.28 & 0.643 & 0.56 \\
+Ridge, structural features only & 0.303 & 0.26 & 1.083 & 0.25 \\
+Ridge, spectral features only & 0.311 & 0.24 & 0.917 & 0.37 \\
+Ridge, season, temperature and age only & 0.336 & 0.18 & 1.312 & 0.10 \\
+\bottomrule
+\end{tabular}
+\end{table}

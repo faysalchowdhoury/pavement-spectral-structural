@@ -1,0 +1,15 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Stage 1 base learner and combined model in Experiment 1. Delta is combined minus base RMSE.}
+\label{tab:stage}
+\begin{tabular}{lcccccc}
+\toprule
+Target & Base RMSE & Base MAE & Combined RMSE & Combined MAE & $\Delta$RMSE [95\% CI] & $p_{\mathrm{Holm}}$ \\
+\midrule
+$\ln(D_0^{t_1}/D_0^{t_0})$ & 0.303 & 0.221 & 0.295 & 0.222 & -0.008 [-0.020, 0.008] & 0.044 \\
+OBSI level (dBA) & 0.950 & 0.768 & 0.657 & 0.527 & -0.293 [-0.406, -0.175] & 0.012 \\
+\bottomrule
+\end{tabular}
+\end{table}

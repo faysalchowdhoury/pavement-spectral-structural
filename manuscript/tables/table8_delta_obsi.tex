@@ -1,0 +1,20 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Predicting the acoustic increment $\Delta$OBSI (dBA) under the Experiment 1 folds. Intervals are 95 percent section-bootstrap intervals on RMSE.}
+\label{tab:delta}
+\begin{tabular}{lccc}
+\toprule
+Model & RMSE & $R^2$ & Skill \\
+\midrule
+Persistence & 1.451 [1.279, 1.617] & -0.21 & 0 \\
+Training mean & 1.345 [1.221, 1.475] & -0.04 & 0.07 \\
+Ridge & 0.674 [0.570, 0.774] & 0.74 & 0.54 \\
+Elastic net & 0.693 [0.589, 0.802] & 0.72 & 0.52 \\
+Random forest & 0.598 [0.482, 0.721] & 0.79 & 0.59 \\
+LightGBM & 0.673 [0.524, 0.829] & 0.74 & 0.54 \\
+Residual decomposition & 0.652 [0.571, 0.736] & 0.76 & 0.55 \\
+\bottomrule
+\end{tabular}
+\end{table}

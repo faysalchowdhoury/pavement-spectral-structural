@@ -1,0 +1,29 @@
+# Raw and processed public data are never redistributed
+data/raw/*
+!data/raw/**/
+data/raw/**/*
+!data/raw/**/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+*.egg-info/
+
+# LaTeX build artifacts
+manuscript/*.aux
+manuscript/*.log
+manuscript/*.out
+manuscript/*.bbl
+manuscript/*.blg
+manuscript/*.toc
+
+# Local
+.DS_Store
+Thumbs.db
+
+# Derived public-source tables are not redistributed either
+data/interim/

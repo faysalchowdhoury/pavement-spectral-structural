@@ -1,0 +1,61 @@
+# Experiment definitions. Feature and target column lists are filled after
+# Stage 0B passes and the model table columns are verified.
+
+seed: 20260101
+
+cv:
+  outer_splits: 5
+  inner_splits: 3
+  group_key: section_id            # SECTION_ID: lane and construction era; never split across train and test
+  generalization: [Mainline_to_LowVolumeRoad, Flexible_to_Rigid, Rigid_to_Flexible]
+
+# Equal tuning budget: every tuned model is searched over at most max_configs configurations, drawn without
+# replacement with a seed derived from the model name when its full grid is larger. Same inner folds and objective.
+tuning:
+  max_configs: 12
+
+# Experiment 2: each section's final eligible pair is the test pair. The embargo is derived from the visit dates
+# (see src/splits.py). The thresholds below define when the chronological tuning and cross-fitting protocol can run.
+temporal_holdout:
+  design: strict_chronological
+  last_n_pairs_per_cell: 1
+  min_inner_folds: 2
+  min_inner_train_pairs: 10
+  min_oof_pairs: 20
+
+bootstrap:
+  n_boot: 2000
+  ci_level: 0.95
+  unit: cell
+
+targets:
+  structural: null                 # name of stiffness-loss target column
+  acoustic: null                   # name of acoustic target column
+
+features:
+  structural: []
+  spectral: []
+  current_levels: []               # columns used by the persistence baseline, same order as targets
+
+models:
+  persistence: {}
+  ridge:
+    alpha: [0.01, 0.1, 1.0, 10.0, 100.0]
+  elastic_net:
+    alpha: [0.001, 0.01, 0.1, 1.0]
+    l1_ratio: [0.1, 0.5, 0.9]
+  random_forest:
+    n_estimators: [200, 500]
+    min_samples_leaf: [2, 5, 10]
+    max_features: [0.33, 0.6, 1.0]
+  lightgbm:
+    n_estimators: [200, 500]
+    learning_rate: [0.03, 0.1]
+    num_leaves: [7, 15]
+    min_child_samples: [10, 30]
+  residual_decomposition:
+    base_alpha: [0.1, 1.0, 10.0]
+    coupling_alpha: [0.001, 0.01, 0.1]
+    coupling_l1_ratio: [0.1, 0.5]
+  residual_transfer:
+    enabled: false                 # optional, needs a verified compatible source domain

@@ -1,0 +1,27 @@
+\begin{table}[H]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\caption{Paired section-level comparisons in Experiment 1 across 39 sections and 95 pairs. Delta is the RMSE of the first model minus that of the second, so negative favors the first.}
+\label{tab:paired}
+\begin{tabular}{>{\centering\arraybackslash}p{0.15\linewidth}>{\raggedright\arraybackslash}p{0.2\linewidth}>{\centering\arraybackslash}p{0.16\linewidth}>{\centering\arraybackslash}p{0.16\linewidth}cc}
+\toprule
+Target & Comparison & $\Delta$ pair-weighted & $\Delta$ section-balanced & $p_{\mathrm{Holm}}$ MSE & $p_{\mathrm{Holm}}$ MAE \\
+\midrule
+$\ln(D_0^{t_1}/D_0^{t_0})$ & Residual decomposition vs Ridge & 0.017 [0.001, 0.034] & 0.026 [-0.006, 0.056] & 0.494 & 0.308 \\
+$\ln(D_0^{t_1}/D_0^{t_0})$ & Residual decomposition vs Persistence & -0.116 [-0.174, -0.040] & -0.067 [-0.158, 0.048] & 0.013 & 0.043 \\
+$\ln(D_0^{t_1}/D_0^{t_0})$ & Ridge vs Persistence & -0.133 [-0.187, -0.066] & -0.093 [-0.170, 0.001] & 0.007 & 0.030 \\
+$\ln(D_0^{t_1}/D_0^{t_0})$ & Elastic net vs Persistence & -0.135 [-0.183, -0.076] & -0.104 [-0.167, -0.023] & 0.001 & 0.004 \\
+$\ln(D_0^{t_1}/D_0^{t_0})$ & Random forest vs Persistence & -0.161 [-0.192, -0.128] & -0.144 [-0.188, -0.095] & <0.001 & <0.001 \\
+$\ln(D_0^{t_1}/D_0^{t_0})$ & LightGBM vs Persistence & -0.147 [-0.186, -0.103] & -0.147 [-0.201, -0.092] & <0.001 & <0.001 \\
+$\ln(D_0^{t_1}/D_0^{t_0})$ & Training mean vs Persistence & -0.027 [-0.045, -0.005] & -0.005 [-0.038, 0.031] & 0.512 & 0.694 \\
+OBSI level (dBA) & Residual decomposition vs Ridge & 0.005 [-0.059, 0.068] & 0.029 [-0.073, 0.144] & 0.505 & 0.631 \\
+OBSI level (dBA) & Residual decomposition vs Persistence & -0.794 [-0.942, -0.635] & -0.799 [-1.034, -0.543] & <0.001 & <0.001 \\
+OBSI level (dBA) & Ridge vs Persistence & -0.799 [-0.960, -0.631] & -0.828 [-1.104, -0.542] & <0.001 & <0.001 \\
+OBSI level (dBA) & Elastic net vs Persistence & -0.799 [-0.961, -0.630] & -0.827 [-1.100, -0.549] & <0.001 & <0.001 \\
+OBSI level (dBA) & Random forest vs Persistence & -0.684 [-0.877, -0.485] & -0.667 [-0.972, -0.350] & <0.001 & <0.001 \\
+OBSI level (dBA) & LightGBM vs Persistence & -0.695 [-0.900, -0.493] & -0.696 [-1.023, -0.370] & <0.001 & <0.001 \\
+OBSI level (dBA) & Training mean vs Persistence & 0.327 [-0.064, 0.696] & 0.254 [-0.156, 0.683] & 0.505 & 0.631 \\
+\bottomrule
+\end{tabular}
+\end{table}

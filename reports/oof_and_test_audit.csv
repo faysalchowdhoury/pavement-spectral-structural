@@ -1,0 +1,476 @@
+outer_fold,role,pair_row,section,t0,t1,oof_fold,base_model_training_pairs,base_model_training_sections,oof_prediction_from_model_trained_on_own_section,residual_model_training_pairs,coupler_base_input,test_prediction_source
+0,train,0,15-D-2008,2014-03-26,2015-05-11,0,56,24,False,77,cross-fitted OOF prediction,
+0,train,1,15-P-2008,2014-03-26,2015-05-11,4,63,25,False,77,cross-fitted OOF prediction,
+0,train,2,16-D-2008,2013-04-03,2014-03-26,0,56,24,False,77,cross-fitted OOF prediction,
+0,train,3,16-D-2008,2014-03-26,2015-05-11,0,56,24,False,77,cross-fitted OOF prediction,
+0,train,4,16-D-2016,2016-10-27,2017-11-16,2,63,25,False,77,cross-fitted OOF prediction,
+0,train,7,160-D-2013,2014-03-26,2015-05-11,0,56,24,False,77,cross-fitted OOF prediction,
+0,train,8,160-D-2013,2016-10-27,2017-11-20,0,56,24,False,77,cross-fitted OOF prediction,
+0,train,9,160-D-2013,2017-11-20,2018-10-30,0,56,24,False,77,cross-fitted OOF prediction,
+0,train,11,162-D-2013,2014-03-26,2015-05-11,1,64,25,False,77,cross-fitted OOF prediction,
+0,train,12,162-D-2013,2016-10-27,2017-11-20,1,64,25,False,77,cross-fitted OOF prediction,
+0,train,13,162-D-2013,2017-11-20,2018-10-30,1,64,25,False,77,cross-fitted OOF prediction,
+0,train,14,162-P-2013,2014-03-26,2015-05-11,4,63,25,False,77,cross-fitted OOF prediction,
+0,train,15,162-P-2013,2016-10-27,2017-11-20,4,63,25,False,77,cross-fitted OOF prediction,
+0,train,16,162-P-2013,2017-11-20,2018-10-30,4,63,25,False,77,cross-fitted OOF prediction,
+0,train,17,17-D-2008,2013-04-03,2014-03-26,0,56,24,False,77,cross-fitted OOF prediction,
+0,train,18,17-D-2008,2014-03-26,2015-05-11,0,56,24,False,77,cross-fitted OOF prediction,
+0,train,21,18-D-2016,2016-10-27,2017-11-16,4,63,25,False,77,cross-fitted OOF prediction,
+0,train,23,19-P-2008,2013-04-03,2014-03-26,1,64,25,False,77,cross-fitted OOF prediction,
+0,train,25,20-D-2008,2013-04-03,2014-03-26,1,64,25,False,77,cross-fitted OOF prediction,
+0,train,26,20-D-2008,2014-03-26,2015-05-11,1,64,25,False,77,cross-fitted OOF prediction,
+0,train,29,21-D-2008,2013-04-03,2014-03-26,2,63,25,False,77,cross-fitted OOF prediction,
+0,train,30,21-D-2008,2014-03-26,2015-05-11,2,63,25,False,77,cross-fitted OOF prediction,
+0,train,31,21-P-2008,2013-04-03,2014-03-26,4,63,25,False,77,cross-fitted OOF prediction,
+0,train,32,21-P-2008,2014-03-26,2015-05-11,4,63,25,False,77,cross-fitted OOF prediction,
+0,train,34,22-D-2008,2013-04-03,2014-03-26,3,62,25,False,77,cross-fitted OOF prediction,
+0,train,35,22-D-2008,2014-03-26,2015-05-11,3,62,25,False,77,cross-fitted OOF prediction,
+0,train,36,22-P-2008,2013-04-03,2014-03-26,0,56,24,False,77,cross-fitted OOF prediction,
+0,train,37,22-P-2008,2014-03-26,2015-05-11,0,56,24,False,77,cross-fitted OOF prediction,
+0,train,38,23-D-2008,2013-04-03,2014-03-26,2,63,25,False,77,cross-fitted OOF prediction,
+0,train,39,23-P-2008,2013-04-03,2014-03-26,2,63,25,False,77,cross-fitted OOF prediction,
+0,train,41,31-O-2004,2013-04-03,2014-03-26,3,62,25,False,77,cross-fitted OOF prediction,
+0,train,42,33-O-2007,2013-04-03,2014-03-26,3,62,25,False,77,cross-fitted OOF prediction,
+0,train,43,34-I-2007,2013-04-03,2014-03-26,0,56,24,False,77,cross-fitted OOF prediction,
+0,train,44,35-O-2007,2013-04-03,2014-03-26,3,62,25,False,77,cross-fitted OOF prediction,
+0,train,45,4-D-2008,2013-04-03,2014-03-26,3,62,25,False,77,cross-fitted OOF prediction,
+0,train,46,4-D-2008,2014-03-26,2015-05-11,3,62,25,False,77,cross-fitted OOF prediction,
+0,train,47,4-D-2008,2016-10-27,2017-11-20,3,62,25,False,77,cross-fitted OOF prediction,
+0,train,48,4-D-2008,2017-11-20,2018-10-30,3,62,25,False,77,cross-fitted OOF prediction,
+0,train,49,4-P-2008,2013-04-03,2014-03-26,2,63,25,False,77,cross-fitted OOF prediction,
+0,train,50,4-P-2008,2014-03-26,2015-05-11,2,63,25,False,77,cross-fitted OOF prediction,
+0,train,51,4-P-2008,2016-10-27,2017-11-20,2,63,25,False,77,cross-fitted OOF prediction,
+0,train,52,16-D-2008,2011-04-18,2013-04-03,0,56,24,False,77,cross-fitted OOF prediction,
+0,train,53,16-D-2008,2013-04-03,2015-05-11,0,56,24,False,77,cross-fitted OOF prediction,
+0,train,55,160-D-2013,2014-10-23,2016-10-27,0,56,24,False,77,cross-fitted OOF prediction,
+0,train,56,160-D-2013,2016-10-27,2018-10-30,0,56,24,False,77,cross-fitted OOF prediction,
+0,train,59,162-D-2013,2016-10-27,2018-10-30,1,64,25,False,77,cross-fitted OOF prediction,
+0,train,60,162-P-2013,2014-10-23,2016-10-27,4,63,25,False,77,cross-fitted OOF prediction,
+0,train,61,162-P-2013,2016-10-27,2018-10-30,4,63,25,False,77,cross-fitted OOF prediction,
+0,train,62,17-D-2008,2011-04-18,2013-04-03,0,56,24,False,77,cross-fitted OOF prediction,
+0,train,63,17-D-2008,2013-04-03,2015-05-11,0,56,24,False,77,cross-fitted OOF prediction,
+0,train,66,2-D-2008,2011-04-18,2013-04-03,4,63,25,False,77,cross-fitted OOF prediction,
+0,train,67,2-D-2008,2013-04-03,2015-05-11,4,63,25,False,77,cross-fitted OOF prediction,
+0,train,68,2-D-2008,2016-10-27,2018-10-30,4,63,25,False,77,cross-fitted OOF prediction,
+0,train,70,20-D-2008,2011-04-18,2013-04-03,1,64,25,False,77,cross-fitted OOF prediction,
+0,train,71,20-D-2008,2013-04-03,2015-05-11,1,64,25,False,77,cross-fitted OOF prediction,
+0,train,73,21-D-2008,2011-04-18,2013-04-03,2,63,25,False,77,cross-fitted OOF prediction,
+0,train,74,21-D-2008,2013-04-03,2015-05-11,2,63,25,False,77,cross-fitted OOF prediction,
+0,train,75,21-P-2008,2013-04-03,2015-05-11,4,63,25,False,77,cross-fitted OOF prediction,
+0,train,76,22-D-2008,2011-04-18,2013-04-03,3,62,25,False,77,cross-fitted OOF prediction,
+0,train,77,22-D-2008,2013-04-03,2015-05-11,3,62,25,False,77,cross-fitted OOF prediction,
+0,train,78,22-P-2008,2013-04-03,2015-05-11,0,56,24,False,77,cross-fitted OOF prediction,
+0,train,79,23-D-2008,2011-04-18,2013-04-03,2,63,25,False,77,cross-fitted OOF prediction,
+0,train,80,3-D-2008,2011-04-18,2013-04-03,0,56,24,False,77,cross-fitted OOF prediction,
+0,train,81,3-D-2008,2013-04-03,2015-05-11,0,56,24,False,77,cross-fitted OOF prediction,
+0,train,82,3-D-2008,2016-10-27,2018-10-30,0,56,24,False,77,cross-fitted OOF prediction,
+0,train,83,3-P-2008,2013-04-03,2015-05-11,1,64,25,False,77,cross-fitted OOF prediction,
+0,train,84,4-D-2008,2011-04-18,2013-04-03,3,62,25,False,77,cross-fitted OOF prediction,
+0,train,85,4-D-2008,2013-04-03,2015-05-11,3,62,25,False,77,cross-fitted OOF prediction,
+0,train,86,4-D-2008,2016-10-27,2018-10-30,3,62,25,False,77,cross-fitted OOF prediction,
+0,train,87,4-P-2008,2013-04-03,2015-05-11,2,63,25,False,77,cross-fitted OOF prediction,
+0,train,88,71-D-2010,2011-04-18,2013-04-03,1,64,25,False,77,cross-fitted OOF prediction,
+0,train,89,71-D-2010,2013-04-03,2015-05-11,1,64,25,False,77,cross-fitted OOF prediction,
+0,train,90,71-P-2010,2013-04-03,2015-05-11,4,63,25,False,77,cross-fitted OOF prediction,
+0,train,91,72-D-2010,2011-04-18,2013-04-03,2,63,25,False,77,cross-fitted OOF prediction,
+0,train,92,72-D-2010,2013-04-03,2015-05-11,2,63,25,False,77,cross-fitted OOF prediction,
+0,train,93,8-D-2007,2016-10-27,2018-10-30,1,64,25,False,77,cross-fitted OOF prediction,
+0,train,94,8-P-2007,2016-10-27,2018-10-30,3,62,25,False,77,cross-fitted OOF prediction,
+0,test,5,16-P-2008,2013-04-03,2014-03-26,-1,77,31,False,77,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+0,test,6,16-P-2008,2014-03-26,2015-05-11,-1,77,31,False,77,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+0,test,10,160-P-2013,2014-03-26,2015-05-11,-1,77,31,False,77,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+0,test,19,17-P-2008,2013-04-03,2014-03-26,-1,77,31,False,77,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+0,test,20,17-P-2008,2014-03-26,2015-05-11,-1,77,31,False,77,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+0,test,22,19-D-2008,2013-04-03,2014-03-26,-1,77,31,False,77,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+0,test,24,2-P-2008,2016-10-27,2017-11-20,-1,77,31,False,77,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+0,test,27,20-P-2008,2013-04-03,2014-03-26,-1,77,31,False,77,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+0,test,28,20-P-2008,2014-03-26,2015-05-11,-1,77,31,False,77,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+0,test,33,21-P-2016,2016-10-27,2017-11-16,-1,77,31,False,77,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+0,test,40,31-I-2004,2013-04-03,2014-03-26,-1,77,31,False,77,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+0,test,54,16-P-2008,2013-04-03,2015-05-11,-1,77,31,False,77,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+0,test,57,160-P-2013,2014-10-23,2016-10-27,-1,77,31,False,77,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+0,test,58,160-P-2013,2016-10-27,2018-10-30,-1,77,31,False,77,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+0,test,64,17-P-2008,2013-04-03,2015-05-11,-1,77,31,False,77,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+0,test,65,19-D-2008,2011-04-18,2013-04-03,-1,77,31,False,77,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+0,test,69,2-P-2008,2013-04-03,2015-05-11,-1,77,31,False,77,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+0,test,72,20-P-2008,2013-04-03,2015-05-11,-1,77,31,False,77,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+1,train,0,15-D-2008,2014-03-26,2015-05-11,0,57,24,False,76,cross-fitted OOF prediction,
+1,train,2,16-D-2008,2013-04-03,2014-03-26,4,57,25,False,76,cross-fitted OOF prediction,
+1,train,3,16-D-2008,2014-03-26,2015-05-11,4,57,25,False,76,cross-fitted OOF prediction,
+1,train,4,16-D-2016,2016-10-27,2017-11-16,0,57,24,False,76,cross-fitted OOF prediction,
+1,train,5,16-P-2008,2013-04-03,2014-03-26,2,60,25,False,76,cross-fitted OOF prediction,
+1,train,6,16-P-2008,2014-03-26,2015-05-11,2,60,25,False,76,cross-fitted OOF prediction,
+1,train,7,160-D-2013,2014-03-26,2015-05-11,0,57,24,False,76,cross-fitted OOF prediction,
+1,train,8,160-D-2013,2016-10-27,2017-11-20,0,57,24,False,76,cross-fitted OOF prediction,
+1,train,9,160-D-2013,2017-11-20,2018-10-30,0,57,24,False,76,cross-fitted OOF prediction,
+1,train,10,160-P-2013,2014-03-26,2015-05-11,1,62,25,False,76,cross-fitted OOF prediction,
+1,train,11,162-D-2013,2014-03-26,2015-05-11,4,57,25,False,76,cross-fitted OOF prediction,
+1,train,12,162-D-2013,2016-10-27,2017-11-20,4,57,25,False,76,cross-fitted OOF prediction,
+1,train,13,162-D-2013,2017-11-20,2018-10-30,4,57,25,False,76,cross-fitted OOF prediction,
+1,train,14,162-P-2013,2014-03-26,2015-05-11,0,57,24,False,76,cross-fitted OOF prediction,
+1,train,15,162-P-2013,2016-10-27,2017-11-20,0,57,24,False,76,cross-fitted OOF prediction,
+1,train,16,162-P-2013,2017-11-20,2018-10-30,0,57,24,False,76,cross-fitted OOF prediction,
+1,train,17,17-D-2008,2013-04-03,2014-03-26,4,57,25,False,76,cross-fitted OOF prediction,
+1,train,18,17-D-2008,2014-03-26,2015-05-11,4,57,25,False,76,cross-fitted OOF prediction,
+1,train,19,17-P-2008,2013-04-03,2014-03-26,1,62,25,False,76,cross-fitted OOF prediction,
+1,train,20,17-P-2008,2014-03-26,2015-05-11,1,62,25,False,76,cross-fitted OOF prediction,
+1,train,22,19-D-2008,2013-04-03,2014-03-26,4,57,25,False,76,cross-fitted OOF prediction,
+1,train,24,2-P-2008,2016-10-27,2017-11-20,2,60,25,False,76,cross-fitted OOF prediction,
+1,train,25,20-D-2008,2013-04-03,2014-03-26,4,57,25,False,76,cross-fitted OOF prediction,
+1,train,26,20-D-2008,2014-03-26,2015-05-11,4,57,25,False,76,cross-fitted OOF prediction,
+1,train,27,20-P-2008,2013-04-03,2014-03-26,3,68,25,False,76,cross-fitted OOF prediction,
+1,train,28,20-P-2008,2014-03-26,2015-05-11,3,68,25,False,76,cross-fitted OOF prediction,
+1,train,31,21-P-2008,2013-04-03,2014-03-26,0,57,24,False,76,cross-fitted OOF prediction,
+1,train,32,21-P-2008,2014-03-26,2015-05-11,0,57,24,False,76,cross-fitted OOF prediction,
+1,train,33,21-P-2016,2016-10-27,2017-11-16,2,60,25,False,76,cross-fitted OOF prediction,
+1,train,34,22-D-2008,2013-04-03,2014-03-26,2,60,25,False,76,cross-fitted OOF prediction,
+1,train,35,22-D-2008,2014-03-26,2015-05-11,2,60,25,False,76,cross-fitted OOF prediction,
+1,train,36,22-P-2008,2013-04-03,2014-03-26,0,57,24,False,76,cross-fitted OOF prediction,
+1,train,37,22-P-2008,2014-03-26,2015-05-11,0,57,24,False,76,cross-fitted OOF prediction,
+1,train,38,23-D-2008,2013-04-03,2014-03-26,1,62,25,False,76,cross-fitted OOF prediction,
+1,train,39,23-P-2008,2013-04-03,2014-03-26,3,68,25,False,76,cross-fitted OOF prediction,
+1,train,40,31-I-2004,2013-04-03,2014-03-26,3,68,25,False,76,cross-fitted OOF prediction,
+1,train,41,31-O-2004,2013-04-03,2014-03-26,0,57,24,False,76,cross-fitted OOF prediction,
+1,train,43,34-I-2007,2013-04-03,2014-03-26,3,68,25,False,76,cross-fitted OOF prediction,
+1,train,44,35-O-2007,2013-04-03,2014-03-26,3,68,25,False,76,cross-fitted OOF prediction,
+1,train,49,4-P-2008,2013-04-03,2014-03-26,2,60,25,False,76,cross-fitted OOF prediction,
+1,train,50,4-P-2008,2014-03-26,2015-05-11,2,60,25,False,76,cross-fitted OOF prediction,
+1,train,51,4-P-2008,2016-10-27,2017-11-20,2,60,25,False,76,cross-fitted OOF prediction,
+1,train,52,16-D-2008,2011-04-18,2013-04-03,4,57,25,False,76,cross-fitted OOF prediction,
+1,train,53,16-D-2008,2013-04-03,2015-05-11,4,57,25,False,76,cross-fitted OOF prediction,
+1,train,54,16-P-2008,2013-04-03,2015-05-11,2,60,25,False,76,cross-fitted OOF prediction,
+1,train,55,160-D-2013,2014-10-23,2016-10-27,0,57,24,False,76,cross-fitted OOF prediction,
+1,train,56,160-D-2013,2016-10-27,2018-10-30,0,57,24,False,76,cross-fitted OOF prediction,
+1,train,57,160-P-2013,2014-10-23,2016-10-27,1,62,25,False,76,cross-fitted OOF prediction,
+1,train,58,160-P-2013,2016-10-27,2018-10-30,1,62,25,False,76,cross-fitted OOF prediction,
+1,train,59,162-D-2013,2016-10-27,2018-10-30,4,57,25,False,76,cross-fitted OOF prediction,
+1,train,60,162-P-2013,2014-10-23,2016-10-27,0,57,24,False,76,cross-fitted OOF prediction,
+1,train,61,162-P-2013,2016-10-27,2018-10-30,0,57,24,False,76,cross-fitted OOF prediction,
+1,train,62,17-D-2008,2011-04-18,2013-04-03,4,57,25,False,76,cross-fitted OOF prediction,
+1,train,63,17-D-2008,2013-04-03,2015-05-11,4,57,25,False,76,cross-fitted OOF prediction,
+1,train,64,17-P-2008,2013-04-03,2015-05-11,1,62,25,False,76,cross-fitted OOF prediction,
+1,train,65,19-D-2008,2011-04-18,2013-04-03,4,57,25,False,76,cross-fitted OOF prediction,
+1,train,66,2-D-2008,2011-04-18,2013-04-03,1,62,25,False,76,cross-fitted OOF prediction,
+1,train,67,2-D-2008,2013-04-03,2015-05-11,1,62,25,False,76,cross-fitted OOF prediction,
+1,train,68,2-D-2008,2016-10-27,2018-10-30,1,62,25,False,76,cross-fitted OOF prediction,
+1,train,69,2-P-2008,2013-04-03,2015-05-11,2,60,25,False,76,cross-fitted OOF prediction,
+1,train,70,20-D-2008,2011-04-18,2013-04-03,4,57,25,False,76,cross-fitted OOF prediction,
+1,train,71,20-D-2008,2013-04-03,2015-05-11,4,57,25,False,76,cross-fitted OOF prediction,
+1,train,72,20-P-2008,2013-04-03,2015-05-11,3,68,25,False,76,cross-fitted OOF prediction,
+1,train,75,21-P-2008,2013-04-03,2015-05-11,0,57,24,False,76,cross-fitted OOF prediction,
+1,train,76,22-D-2008,2011-04-18,2013-04-03,2,60,25,False,76,cross-fitted OOF prediction,
+1,train,77,22-D-2008,2013-04-03,2015-05-11,2,60,25,False,76,cross-fitted OOF prediction,
+1,train,78,22-P-2008,2013-04-03,2015-05-11,0,57,24,False,76,cross-fitted OOF prediction,
+1,train,79,23-D-2008,2011-04-18,2013-04-03,1,62,25,False,76,cross-fitted OOF prediction,
+1,train,87,4-P-2008,2013-04-03,2015-05-11,2,60,25,False,76,cross-fitted OOF prediction,
+1,train,88,71-D-2010,2011-04-18,2013-04-03,1,62,25,False,76,cross-fitted OOF prediction,
+1,train,89,71-D-2010,2013-04-03,2015-05-11,1,62,25,False,76,cross-fitted OOF prediction,
+1,train,90,71-P-2010,2013-04-03,2015-05-11,4,57,25,False,76,cross-fitted OOF prediction,
+1,train,91,72-D-2010,2011-04-18,2013-04-03,2,60,25,False,76,cross-fitted OOF prediction,
+1,train,92,72-D-2010,2013-04-03,2015-05-11,2,60,25,False,76,cross-fitted OOF prediction,
+1,train,93,8-D-2007,2016-10-27,2018-10-30,1,62,25,False,76,cross-fitted OOF prediction,
+1,train,94,8-P-2007,2016-10-27,2018-10-30,3,68,25,False,76,cross-fitted OOF prediction,
+1,test,1,15-P-2008,2014-03-26,2015-05-11,-1,76,31,False,76,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+1,test,21,18-D-2016,2016-10-27,2017-11-16,-1,76,31,False,76,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+1,test,23,19-P-2008,2013-04-03,2014-03-26,-1,76,31,False,76,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+1,test,29,21-D-2008,2013-04-03,2014-03-26,-1,76,31,False,76,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+1,test,30,21-D-2008,2014-03-26,2015-05-11,-1,76,31,False,76,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+1,test,42,33-O-2007,2013-04-03,2014-03-26,-1,76,31,False,76,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+1,test,45,4-D-2008,2013-04-03,2014-03-26,-1,76,31,False,76,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+1,test,46,4-D-2008,2014-03-26,2015-05-11,-1,76,31,False,76,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+1,test,47,4-D-2008,2016-10-27,2017-11-20,-1,76,31,False,76,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+1,test,48,4-D-2008,2017-11-20,2018-10-30,-1,76,31,False,76,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+1,test,73,21-D-2008,2011-04-18,2013-04-03,-1,76,31,False,76,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+1,test,74,21-D-2008,2013-04-03,2015-05-11,-1,76,31,False,76,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+1,test,80,3-D-2008,2011-04-18,2013-04-03,-1,76,31,False,76,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+1,test,81,3-D-2008,2013-04-03,2015-05-11,-1,76,31,False,76,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+1,test,82,3-D-2008,2016-10-27,2018-10-30,-1,76,31,False,76,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+1,test,83,3-P-2008,2013-04-03,2015-05-11,-1,76,31,False,76,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+1,test,84,4-D-2008,2011-04-18,2013-04-03,-1,76,31,False,76,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+1,test,85,4-D-2008,2013-04-03,2015-05-11,-1,76,31,False,76,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+1,test,86,4-D-2008,2016-10-27,2018-10-30,-1,76,31,False,76,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+2,train,1,15-P-2008,2014-03-26,2015-05-11,0,57,24,False,73,cross-fitted OOF prediction,
+2,train,2,16-D-2008,2013-04-03,2014-03-26,4,56,25,False,73,cross-fitted OOF prediction,
+2,train,3,16-D-2008,2014-03-26,2015-05-11,4,56,25,False,73,cross-fitted OOF prediction,
+2,train,5,16-P-2008,2013-04-03,2014-03-26,0,57,24,False,73,cross-fitted OOF prediction,
+2,train,6,16-P-2008,2014-03-26,2015-05-11,0,57,24,False,73,cross-fitted OOF prediction,
+2,train,10,160-P-2013,2014-03-26,2015-05-11,2,58,25,False,73,cross-fitted OOF prediction,
+2,train,17,17-D-2008,2013-04-03,2014-03-26,0,57,24,False,73,cross-fitted OOF prediction,
+2,train,18,17-D-2008,2014-03-26,2015-05-11,0,57,24,False,73,cross-fitted OOF prediction,
+2,train,19,17-P-2008,2013-04-03,2014-03-26,1,54,25,False,73,cross-fitted OOF prediction,
+2,train,20,17-P-2008,2014-03-26,2015-05-11,1,54,25,False,73,cross-fitted OOF prediction,
+2,train,21,18-D-2016,2016-10-27,2017-11-16,4,56,25,False,73,cross-fitted OOF prediction,
+2,train,22,19-D-2008,2013-04-03,2014-03-26,0,57,24,False,73,cross-fitted OOF prediction,
+2,train,23,19-P-2008,2013-04-03,2014-03-26,4,56,25,False,73,cross-fitted OOF prediction,
+2,train,24,2-P-2008,2016-10-27,2017-11-20,1,54,25,False,73,cross-fitted OOF prediction,
+2,train,25,20-D-2008,2013-04-03,2014-03-26,4,56,25,False,73,cross-fitted OOF prediction,
+2,train,26,20-D-2008,2014-03-26,2015-05-11,4,56,25,False,73,cross-fitted OOF prediction,
+2,train,27,20-P-2008,2013-04-03,2014-03-26,1,54,25,False,73,cross-fitted OOF prediction,
+2,train,28,20-P-2008,2014-03-26,2015-05-11,1,54,25,False,73,cross-fitted OOF prediction,
+2,train,29,21-D-2008,2013-04-03,2014-03-26,2,58,25,False,73,cross-fitted OOF prediction,
+2,train,30,21-D-2008,2014-03-26,2015-05-11,2,58,25,False,73,cross-fitted OOF prediction,
+2,train,31,21-P-2008,2013-04-03,2014-03-26,4,56,25,False,73,cross-fitted OOF prediction,
+2,train,32,21-P-2008,2014-03-26,2015-05-11,4,56,25,False,73,cross-fitted OOF prediction,
+2,train,33,21-P-2016,2016-10-27,2017-11-16,3,67,25,False,73,cross-fitted OOF prediction,
+2,train,34,22-D-2008,2013-04-03,2014-03-26,0,57,24,False,73,cross-fitted OOF prediction,
+2,train,35,22-D-2008,2014-03-26,2015-05-11,0,57,24,False,73,cross-fitted OOF prediction,
+2,train,36,22-P-2008,2013-04-03,2014-03-26,2,58,25,False,73,cross-fitted OOF prediction,
+2,train,37,22-P-2008,2014-03-26,2015-05-11,2,58,25,False,73,cross-fitted OOF prediction,
+2,train,38,23-D-2008,2013-04-03,2014-03-26,2,58,25,False,73,cross-fitted OOF prediction,
+2,train,39,23-P-2008,2013-04-03,2014-03-26,0,57,24,False,73,cross-fitted OOF prediction,
+2,train,40,31-I-2004,2013-04-03,2014-03-26,3,67,25,False,73,cross-fitted OOF prediction,
+2,train,41,31-O-2004,2013-04-03,2014-03-26,0,57,24,False,73,cross-fitted OOF prediction,
+2,train,42,33-O-2007,2013-04-03,2014-03-26,3,67,25,False,73,cross-fitted OOF prediction,
+2,train,43,34-I-2007,2013-04-03,2014-03-26,3,67,25,False,73,cross-fitted OOF prediction,
+2,train,44,35-O-2007,2013-04-03,2014-03-26,2,58,25,False,73,cross-fitted OOF prediction,
+2,train,45,4-D-2008,2013-04-03,2014-03-26,1,54,25,False,73,cross-fitted OOF prediction,
+2,train,46,4-D-2008,2014-03-26,2015-05-11,1,54,25,False,73,cross-fitted OOF prediction,
+2,train,47,4-D-2008,2016-10-27,2017-11-20,1,54,25,False,73,cross-fitted OOF prediction,
+2,train,48,4-D-2008,2017-11-20,2018-10-30,1,54,25,False,73,cross-fitted OOF prediction,
+2,train,49,4-P-2008,2013-04-03,2014-03-26,4,56,25,False,73,cross-fitted OOF prediction,
+2,train,50,4-P-2008,2014-03-26,2015-05-11,4,56,25,False,73,cross-fitted OOF prediction,
+2,train,51,4-P-2008,2016-10-27,2017-11-20,4,56,25,False,73,cross-fitted OOF prediction,
+2,train,52,16-D-2008,2011-04-18,2013-04-03,4,56,25,False,73,cross-fitted OOF prediction,
+2,train,53,16-D-2008,2013-04-03,2015-05-11,4,56,25,False,73,cross-fitted OOF prediction,
+2,train,54,16-P-2008,2013-04-03,2015-05-11,0,57,24,False,73,cross-fitted OOF prediction,
+2,train,57,160-P-2013,2014-10-23,2016-10-27,2,58,25,False,73,cross-fitted OOF prediction,
+2,train,58,160-P-2013,2016-10-27,2018-10-30,2,58,25,False,73,cross-fitted OOF prediction,
+2,train,62,17-D-2008,2011-04-18,2013-04-03,0,57,24,False,73,cross-fitted OOF prediction,
+2,train,63,17-D-2008,2013-04-03,2015-05-11,0,57,24,False,73,cross-fitted OOF prediction,
+2,train,64,17-P-2008,2013-04-03,2015-05-11,1,54,25,False,73,cross-fitted OOF prediction,
+2,train,65,19-D-2008,2011-04-18,2013-04-03,0,57,24,False,73,cross-fitted OOF prediction,
+2,train,69,2-P-2008,2013-04-03,2015-05-11,1,54,25,False,73,cross-fitted OOF prediction,
+2,train,70,20-D-2008,2011-04-18,2013-04-03,4,56,25,False,73,cross-fitted OOF prediction,
+2,train,71,20-D-2008,2013-04-03,2015-05-11,4,56,25,False,73,cross-fitted OOF prediction,
+2,train,72,20-P-2008,2013-04-03,2015-05-11,1,54,25,False,73,cross-fitted OOF prediction,
+2,train,73,21-D-2008,2011-04-18,2013-04-03,2,58,25,False,73,cross-fitted OOF prediction,
+2,train,74,21-D-2008,2013-04-03,2015-05-11,2,58,25,False,73,cross-fitted OOF prediction,
+2,train,75,21-P-2008,2013-04-03,2015-05-11,4,56,25,False,73,cross-fitted OOF prediction,
+2,train,76,22-D-2008,2011-04-18,2013-04-03,0,57,24,False,73,cross-fitted OOF prediction,
+2,train,77,22-D-2008,2013-04-03,2015-05-11,0,57,24,False,73,cross-fitted OOF prediction,
+2,train,78,22-P-2008,2013-04-03,2015-05-11,2,58,25,False,73,cross-fitted OOF prediction,
+2,train,79,23-D-2008,2011-04-18,2013-04-03,2,58,25,False,73,cross-fitted OOF prediction,
+2,train,80,3-D-2008,2011-04-18,2013-04-03,1,54,25,False,73,cross-fitted OOF prediction,
+2,train,81,3-D-2008,2013-04-03,2015-05-11,1,54,25,False,73,cross-fitted OOF prediction,
+2,train,82,3-D-2008,2016-10-27,2018-10-30,1,54,25,False,73,cross-fitted OOF prediction,
+2,train,83,3-P-2008,2013-04-03,2015-05-11,3,67,25,False,73,cross-fitted OOF prediction,
+2,train,84,4-D-2008,2011-04-18,2013-04-03,1,54,25,False,73,cross-fitted OOF prediction,
+2,train,85,4-D-2008,2013-04-03,2015-05-11,1,54,25,False,73,cross-fitted OOF prediction,
+2,train,86,4-D-2008,2016-10-27,2018-10-30,1,54,25,False,73,cross-fitted OOF prediction,
+2,train,87,4-P-2008,2013-04-03,2015-05-11,4,56,25,False,73,cross-fitted OOF prediction,
+2,train,88,71-D-2010,2011-04-18,2013-04-03,2,58,25,False,73,cross-fitted OOF prediction,
+2,train,89,71-D-2010,2013-04-03,2015-05-11,2,58,25,False,73,cross-fitted OOF prediction,
+2,train,90,71-P-2010,2013-04-03,2015-05-11,1,54,25,False,73,cross-fitted OOF prediction,
+2,train,94,8-P-2007,2016-10-27,2018-10-30,3,67,25,False,73,cross-fitted OOF prediction,
+2,test,0,15-D-2008,2014-03-26,2015-05-11,-1,73,31,False,73,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+2,test,4,16-D-2016,2016-10-27,2017-11-16,-1,73,31,False,73,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+2,test,7,160-D-2013,2014-03-26,2015-05-11,-1,73,31,False,73,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+2,test,8,160-D-2013,2016-10-27,2017-11-20,-1,73,31,False,73,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+2,test,9,160-D-2013,2017-11-20,2018-10-30,-1,73,31,False,73,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+2,test,11,162-D-2013,2014-03-26,2015-05-11,-1,73,31,False,73,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+2,test,12,162-D-2013,2016-10-27,2017-11-20,-1,73,31,False,73,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+2,test,13,162-D-2013,2017-11-20,2018-10-30,-1,73,31,False,73,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+2,test,14,162-P-2013,2014-03-26,2015-05-11,-1,73,31,False,73,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+2,test,15,162-P-2013,2016-10-27,2017-11-20,-1,73,31,False,73,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+2,test,16,162-P-2013,2017-11-20,2018-10-30,-1,73,31,False,73,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+2,test,55,160-D-2013,2014-10-23,2016-10-27,-1,73,31,False,73,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+2,test,56,160-D-2013,2016-10-27,2018-10-30,-1,73,31,False,73,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+2,test,59,162-D-2013,2016-10-27,2018-10-30,-1,73,31,False,73,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+2,test,60,162-P-2013,2014-10-23,2016-10-27,-1,73,31,False,73,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+2,test,61,162-P-2013,2016-10-27,2018-10-30,-1,73,31,False,73,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+2,test,66,2-D-2008,2011-04-18,2013-04-03,-1,73,31,False,73,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+2,test,67,2-D-2008,2013-04-03,2015-05-11,-1,73,31,False,73,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+2,test,68,2-D-2008,2016-10-27,2018-10-30,-1,73,31,False,73,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+2,test,91,72-D-2010,2011-04-18,2013-04-03,-1,73,31,False,73,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+2,test,92,72-D-2010,2013-04-03,2015-05-11,-1,73,31,False,73,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+2,test,93,8-D-2007,2016-10-27,2018-10-30,-1,73,31,False,73,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+3,train,0,15-D-2008,2014-03-26,2015-05-11,0,58,24,False,76,cross-fitted OOF prediction,
+3,train,1,15-P-2008,2014-03-26,2015-05-11,4,59,25,False,76,cross-fitted OOF prediction,
+3,train,2,16-D-2008,2013-04-03,2014-03-26,0,58,24,False,76,cross-fitted OOF prediction,
+3,train,3,16-D-2008,2014-03-26,2015-05-11,0,58,24,False,76,cross-fitted OOF prediction,
+3,train,4,16-D-2016,2016-10-27,2017-11-16,2,65,25,False,76,cross-fitted OOF prediction,
+3,train,5,16-P-2008,2013-04-03,2014-03-26,0,58,24,False,76,cross-fitted OOF prediction,
+3,train,6,16-P-2008,2014-03-26,2015-05-11,0,58,24,False,76,cross-fitted OOF prediction,
+3,train,7,160-D-2013,2014-03-26,2015-05-11,1,55,25,False,76,cross-fitted OOF prediction,
+3,train,8,160-D-2013,2016-10-27,2017-11-20,1,55,25,False,76,cross-fitted OOF prediction,
+3,train,9,160-D-2013,2017-11-20,2018-10-30,1,55,25,False,76,cross-fitted OOF prediction,
+3,train,10,160-P-2013,2014-03-26,2015-05-11,4,59,25,False,76,cross-fitted OOF prediction,
+3,train,11,162-D-2013,2014-03-26,2015-05-11,0,58,24,False,76,cross-fitted OOF prediction,
+3,train,12,162-D-2013,2016-10-27,2017-11-20,0,58,24,False,76,cross-fitted OOF prediction,
+3,train,13,162-D-2013,2017-11-20,2018-10-30,0,58,24,False,76,cross-fitted OOF prediction,
+3,train,14,162-P-2013,2014-03-26,2015-05-11,4,59,25,False,76,cross-fitted OOF prediction,
+3,train,15,162-P-2013,2016-10-27,2017-11-20,4,59,25,False,76,cross-fitted OOF prediction,
+3,train,16,162-P-2013,2017-11-20,2018-10-30,4,59,25,False,76,cross-fitted OOF prediction,
+3,train,19,17-P-2008,2013-04-03,2014-03-26,1,55,25,False,76,cross-fitted OOF prediction,
+3,train,20,17-P-2008,2014-03-26,2015-05-11,1,55,25,False,76,cross-fitted OOF prediction,
+3,train,21,18-D-2016,2016-10-27,2017-11-16,4,59,25,False,76,cross-fitted OOF prediction,
+3,train,22,19-D-2008,2013-04-03,2014-03-26,1,55,25,False,76,cross-fitted OOF prediction,
+3,train,23,19-P-2008,2013-04-03,2014-03-26,2,65,25,False,76,cross-fitted OOF prediction,
+3,train,24,2-P-2008,2016-10-27,2017-11-20,3,67,25,False,76,cross-fitted OOF prediction,
+3,train,25,20-D-2008,2013-04-03,2014-03-26,0,58,24,False,76,cross-fitted OOF prediction,
+3,train,26,20-D-2008,2014-03-26,2015-05-11,0,58,24,False,76,cross-fitted OOF prediction,
+3,train,27,20-P-2008,2013-04-03,2014-03-26,2,65,25,False,76,cross-fitted OOF prediction,
+3,train,28,20-P-2008,2014-03-26,2015-05-11,2,65,25,False,76,cross-fitted OOF prediction,
+3,train,29,21-D-2008,2013-04-03,2014-03-26,2,65,25,False,76,cross-fitted OOF prediction,
+3,train,30,21-D-2008,2014-03-26,2015-05-11,2,65,25,False,76,cross-fitted OOF prediction,
+3,train,33,21-P-2016,2016-10-27,2017-11-16,0,58,24,False,76,cross-fitted OOF prediction,
+3,train,38,23-D-2008,2013-04-03,2014-03-26,1,55,25,False,76,cross-fitted OOF prediction,
+3,train,39,23-P-2008,2013-04-03,2014-03-26,3,67,25,False,76,cross-fitted OOF prediction,
+3,train,40,31-I-2004,2013-04-03,2014-03-26,3,67,25,False,76,cross-fitted OOF prediction,
+3,train,42,33-O-2007,2013-04-03,2014-03-26,3,67,25,False,76,cross-fitted OOF prediction,
+3,train,43,34-I-2007,2013-04-03,2014-03-26,2,65,25,False,76,cross-fitted OOF prediction,
+3,train,45,4-D-2008,2013-04-03,2014-03-26,1,55,25,False,76,cross-fitted OOF prediction,
+3,train,46,4-D-2008,2014-03-26,2015-05-11,1,55,25,False,76,cross-fitted OOF prediction,
+3,train,47,4-D-2008,2016-10-27,2017-11-20,1,55,25,False,76,cross-fitted OOF prediction,
+3,train,48,4-D-2008,2017-11-20,2018-10-30,1,55,25,False,76,cross-fitted OOF prediction,
+3,train,49,4-P-2008,2013-04-03,2014-03-26,4,59,25,False,76,cross-fitted OOF prediction,
+3,train,50,4-P-2008,2014-03-26,2015-05-11,4,59,25,False,76,cross-fitted OOF prediction,
+3,train,51,4-P-2008,2016-10-27,2017-11-20,4,59,25,False,76,cross-fitted OOF prediction,
+3,train,52,16-D-2008,2011-04-18,2013-04-03,0,58,24,False,76,cross-fitted OOF prediction,
+3,train,53,16-D-2008,2013-04-03,2015-05-11,0,58,24,False,76,cross-fitted OOF prediction,
+3,train,54,16-P-2008,2013-04-03,2015-05-11,0,58,24,False,76,cross-fitted OOF prediction,
+3,train,55,160-D-2013,2014-10-23,2016-10-27,1,55,25,False,76,cross-fitted OOF prediction,
+3,train,56,160-D-2013,2016-10-27,2018-10-30,1,55,25,False,76,cross-fitted OOF prediction,
+3,train,57,160-P-2013,2014-10-23,2016-10-27,4,59,25,False,76,cross-fitted OOF prediction,
+3,train,58,160-P-2013,2016-10-27,2018-10-30,4,59,25,False,76,cross-fitted OOF prediction,
+3,train,59,162-D-2013,2016-10-27,2018-10-30,0,58,24,False,76,cross-fitted OOF prediction,
+3,train,60,162-P-2013,2014-10-23,2016-10-27,4,59,25,False,76,cross-fitted OOF prediction,
+3,train,61,162-P-2013,2016-10-27,2018-10-30,4,59,25,False,76,cross-fitted OOF prediction,
+3,train,64,17-P-2008,2013-04-03,2015-05-11,1,55,25,False,76,cross-fitted OOF prediction,
+3,train,65,19-D-2008,2011-04-18,2013-04-03,1,55,25,False,76,cross-fitted OOF prediction,
+3,train,66,2-D-2008,2011-04-18,2013-04-03,4,59,25,False,76,cross-fitted OOF prediction,
+3,train,67,2-D-2008,2013-04-03,2015-05-11,4,59,25,False,76,cross-fitted OOF prediction,
+3,train,68,2-D-2008,2016-10-27,2018-10-30,4,59,25,False,76,cross-fitted OOF prediction,
+3,train,69,2-P-2008,2013-04-03,2015-05-11,3,67,25,False,76,cross-fitted OOF prediction,
+3,train,70,20-D-2008,2011-04-18,2013-04-03,0,58,24,False,76,cross-fitted OOF prediction,
+3,train,71,20-D-2008,2013-04-03,2015-05-11,0,58,24,False,76,cross-fitted OOF prediction,
+3,train,72,20-P-2008,2013-04-03,2015-05-11,2,65,25,False,76,cross-fitted OOF prediction,
+3,train,73,21-D-2008,2011-04-18,2013-04-03,2,65,25,False,76,cross-fitted OOF prediction,
+3,train,74,21-D-2008,2013-04-03,2015-05-11,2,65,25,False,76,cross-fitted OOF prediction,
+3,train,79,23-D-2008,2011-04-18,2013-04-03,1,55,25,False,76,cross-fitted OOF prediction,
+3,train,80,3-D-2008,2011-04-18,2013-04-03,3,67,25,False,76,cross-fitted OOF prediction,
+3,train,81,3-D-2008,2013-04-03,2015-05-11,3,67,25,False,76,cross-fitted OOF prediction,
+3,train,82,3-D-2008,2016-10-27,2018-10-30,3,67,25,False,76,cross-fitted OOF prediction,
+3,train,83,3-P-2008,2013-04-03,2015-05-11,0,58,24,False,76,cross-fitted OOF prediction,
+3,train,84,4-D-2008,2011-04-18,2013-04-03,1,55,25,False,76,cross-fitted OOF prediction,
+3,train,85,4-D-2008,2013-04-03,2015-05-11,1,55,25,False,76,cross-fitted OOF prediction,
+3,train,86,4-D-2008,2016-10-27,2018-10-30,1,55,25,False,76,cross-fitted OOF prediction,
+3,train,87,4-P-2008,2013-04-03,2015-05-11,4,59,25,False,76,cross-fitted OOF prediction,
+3,train,90,71-P-2010,2013-04-03,2015-05-11,2,65,25,False,76,cross-fitted OOF prediction,
+3,train,91,72-D-2010,2011-04-18,2013-04-03,1,55,25,False,76,cross-fitted OOF prediction,
+3,train,92,72-D-2010,2013-04-03,2015-05-11,1,55,25,False,76,cross-fitted OOF prediction,
+3,train,93,8-D-2007,2016-10-27,2018-10-30,3,67,25,False,76,cross-fitted OOF prediction,
+3,test,17,17-D-2008,2013-04-03,2014-03-26,-1,76,31,False,76,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+3,test,18,17-D-2008,2014-03-26,2015-05-11,-1,76,31,False,76,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+3,test,31,21-P-2008,2013-04-03,2014-03-26,-1,76,31,False,76,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+3,test,32,21-P-2008,2014-03-26,2015-05-11,-1,76,31,False,76,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+3,test,34,22-D-2008,2013-04-03,2014-03-26,-1,76,31,False,76,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+3,test,35,22-D-2008,2014-03-26,2015-05-11,-1,76,31,False,76,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+3,test,36,22-P-2008,2013-04-03,2014-03-26,-1,76,31,False,76,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+3,test,37,22-P-2008,2014-03-26,2015-05-11,-1,76,31,False,76,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+3,test,41,31-O-2004,2013-04-03,2014-03-26,-1,76,31,False,76,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+3,test,44,35-O-2007,2013-04-03,2014-03-26,-1,76,31,False,76,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+3,test,62,17-D-2008,2011-04-18,2013-04-03,-1,76,31,False,76,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+3,test,63,17-D-2008,2013-04-03,2015-05-11,-1,76,31,False,76,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+3,test,75,21-P-2008,2013-04-03,2015-05-11,-1,76,31,False,76,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+3,test,76,22-D-2008,2011-04-18,2013-04-03,-1,76,31,False,76,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+3,test,77,22-D-2008,2013-04-03,2015-05-11,-1,76,31,False,76,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+3,test,78,22-P-2008,2013-04-03,2015-05-11,-1,76,31,False,76,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+3,test,88,71-D-2010,2011-04-18,2013-04-03,-1,76,31,False,76,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+3,test,89,71-D-2010,2013-04-03,2015-05-11,-1,76,31,False,76,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+3,test,94,8-P-2007,2016-10-27,2018-10-30,-1,76,31,False,76,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+4,train,0,15-D-2008,2014-03-26,2015-05-11,0,61,25,False,78,cross-fitted OOF prediction,
+4,train,1,15-P-2008,2014-03-26,2015-05-11,4,58,26,False,78,cross-fitted OOF prediction,
+4,train,4,16-D-2016,2016-10-27,2017-11-16,0,61,25,False,78,cross-fitted OOF prediction,
+4,train,5,16-P-2008,2013-04-03,2014-03-26,2,64,26,False,78,cross-fitted OOF prediction,
+4,train,6,16-P-2008,2014-03-26,2015-05-11,2,64,26,False,78,cross-fitted OOF prediction,
+4,train,7,160-D-2013,2014-03-26,2015-05-11,0,61,25,False,78,cross-fitted OOF prediction,
+4,train,8,160-D-2013,2016-10-27,2017-11-20,0,61,25,False,78,cross-fitted OOF prediction,
+4,train,9,160-D-2013,2017-11-20,2018-10-30,0,61,25,False,78,cross-fitted OOF prediction,
+4,train,10,160-P-2013,2014-03-26,2015-05-11,1,62,25,False,78,cross-fitted OOF prediction,
+4,train,11,162-D-2013,2014-03-26,2015-05-11,4,58,26,False,78,cross-fitted OOF prediction,
+4,train,12,162-D-2013,2016-10-27,2017-11-20,4,58,26,False,78,cross-fitted OOF prediction,
+4,train,13,162-D-2013,2017-11-20,2018-10-30,4,58,26,False,78,cross-fitted OOF prediction,
+4,train,14,162-P-2013,2014-03-26,2015-05-11,0,61,25,False,78,cross-fitted OOF prediction,
+4,train,15,162-P-2013,2016-10-27,2017-11-20,0,61,25,False,78,cross-fitted OOF prediction,
+4,train,16,162-P-2013,2017-11-20,2018-10-30,0,61,25,False,78,cross-fitted OOF prediction,
+4,train,17,17-D-2008,2013-04-03,2014-03-26,4,58,26,False,78,cross-fitted OOF prediction,
+4,train,18,17-D-2008,2014-03-26,2015-05-11,4,58,26,False,78,cross-fitted OOF prediction,
+4,train,19,17-P-2008,2013-04-03,2014-03-26,1,62,25,False,78,cross-fitted OOF prediction,
+4,train,20,17-P-2008,2014-03-26,2015-05-11,1,62,25,False,78,cross-fitted OOF prediction,
+4,train,21,18-D-2016,2016-10-27,2017-11-16,4,58,26,False,78,cross-fitted OOF prediction,
+4,train,22,19-D-2008,2013-04-03,2014-03-26,1,62,25,False,78,cross-fitted OOF prediction,
+4,train,23,19-P-2008,2013-04-03,2014-03-26,2,64,26,False,78,cross-fitted OOF prediction,
+4,train,24,2-P-2008,2016-10-27,2017-11-20,3,67,26,False,78,cross-fitted OOF prediction,
+4,train,27,20-P-2008,2013-04-03,2014-03-26,0,61,25,False,78,cross-fitted OOF prediction,
+4,train,28,20-P-2008,2014-03-26,2015-05-11,0,61,25,False,78,cross-fitted OOF prediction,
+4,train,29,21-D-2008,2013-04-03,2014-03-26,2,64,26,False,78,cross-fitted OOF prediction,
+4,train,30,21-D-2008,2014-03-26,2015-05-11,2,64,26,False,78,cross-fitted OOF prediction,
+4,train,31,21-P-2008,2013-04-03,2014-03-26,2,64,26,False,78,cross-fitted OOF prediction,
+4,train,32,21-P-2008,2014-03-26,2015-05-11,2,64,26,False,78,cross-fitted OOF prediction,
+4,train,33,21-P-2016,2016-10-27,2017-11-16,0,61,25,False,78,cross-fitted OOF prediction,
+4,train,34,22-D-2008,2013-04-03,2014-03-26,1,62,25,False,78,cross-fitted OOF prediction,
+4,train,35,22-D-2008,2014-03-26,2015-05-11,1,62,25,False,78,cross-fitted OOF prediction,
+4,train,36,22-P-2008,2013-04-03,2014-03-26,3,67,26,False,78,cross-fitted OOF prediction,
+4,train,37,22-P-2008,2014-03-26,2015-05-11,3,67,26,False,78,cross-fitted OOF prediction,
+4,train,40,31-I-2004,2013-04-03,2014-03-26,3,67,26,False,78,cross-fitted OOF prediction,
+4,train,41,31-O-2004,2013-04-03,2014-03-26,3,67,26,False,78,cross-fitted OOF prediction,
+4,train,42,33-O-2007,2013-04-03,2014-03-26,2,64,26,False,78,cross-fitted OOF prediction,
+4,train,44,35-O-2007,2013-04-03,2014-03-26,1,62,25,False,78,cross-fitted OOF prediction,
+4,train,45,4-D-2008,2013-04-03,2014-03-26,4,58,26,False,78,cross-fitted OOF prediction,
+4,train,46,4-D-2008,2014-03-26,2015-05-11,4,58,26,False,78,cross-fitted OOF prediction,
+4,train,47,4-D-2008,2016-10-27,2017-11-20,4,58,26,False,78,cross-fitted OOF prediction,
+4,train,48,4-D-2008,2017-11-20,2018-10-30,4,58,26,False,78,cross-fitted OOF prediction,
+4,train,54,16-P-2008,2013-04-03,2015-05-11,2,64,26,False,78,cross-fitted OOF prediction,
+4,train,55,160-D-2013,2014-10-23,2016-10-27,0,61,25,False,78,cross-fitted OOF prediction,
+4,train,56,160-D-2013,2016-10-27,2018-10-30,0,61,25,False,78,cross-fitted OOF prediction,
+4,train,57,160-P-2013,2014-10-23,2016-10-27,1,62,25,False,78,cross-fitted OOF prediction,
+4,train,58,160-P-2013,2016-10-27,2018-10-30,1,62,25,False,78,cross-fitted OOF prediction,
+4,train,59,162-D-2013,2016-10-27,2018-10-30,4,58,26,False,78,cross-fitted OOF prediction,
+4,train,60,162-P-2013,2014-10-23,2016-10-27,0,61,25,False,78,cross-fitted OOF prediction,
+4,train,61,162-P-2013,2016-10-27,2018-10-30,0,61,25,False,78,cross-fitted OOF prediction,
+4,train,62,17-D-2008,2011-04-18,2013-04-03,4,58,26,False,78,cross-fitted OOF prediction,
+4,train,63,17-D-2008,2013-04-03,2015-05-11,4,58,26,False,78,cross-fitted OOF prediction,
+4,train,64,17-P-2008,2013-04-03,2015-05-11,1,62,25,False,78,cross-fitted OOF prediction,
+4,train,65,19-D-2008,2011-04-18,2013-04-03,1,62,25,False,78,cross-fitted OOF prediction,
+4,train,66,2-D-2008,2011-04-18,2013-04-03,4,58,26,False,78,cross-fitted OOF prediction,
+4,train,67,2-D-2008,2013-04-03,2015-05-11,4,58,26,False,78,cross-fitted OOF prediction,
+4,train,68,2-D-2008,2016-10-27,2018-10-30,4,58,26,False,78,cross-fitted OOF prediction,
+4,train,69,2-P-2008,2013-04-03,2015-05-11,3,67,26,False,78,cross-fitted OOF prediction,
+4,train,72,20-P-2008,2013-04-03,2015-05-11,0,61,25,False,78,cross-fitted OOF prediction,
+4,train,73,21-D-2008,2011-04-18,2013-04-03,2,64,26,False,78,cross-fitted OOF prediction,
+4,train,74,21-D-2008,2013-04-03,2015-05-11,2,64,26,False,78,cross-fitted OOF prediction,
+4,train,75,21-P-2008,2013-04-03,2015-05-11,2,64,26,False,78,cross-fitted OOF prediction,
+4,train,76,22-D-2008,2011-04-18,2013-04-03,1,62,25,False,78,cross-fitted OOF prediction,
+4,train,77,22-D-2008,2013-04-03,2015-05-11,1,62,25,False,78,cross-fitted OOF prediction,
+4,train,78,22-P-2008,2013-04-03,2015-05-11,3,67,26,False,78,cross-fitted OOF prediction,
+4,train,80,3-D-2008,2011-04-18,2013-04-03,3,67,26,False,78,cross-fitted OOF prediction,
+4,train,81,3-D-2008,2013-04-03,2015-05-11,3,67,26,False,78,cross-fitted OOF prediction,
+4,train,82,3-D-2008,2016-10-27,2018-10-30,3,67,26,False,78,cross-fitted OOF prediction,
+4,train,83,3-P-2008,2013-04-03,2015-05-11,0,61,25,False,78,cross-fitted OOF prediction,
+4,train,84,4-D-2008,2011-04-18,2013-04-03,4,58,26,False,78,cross-fitted OOF prediction,
+4,train,85,4-D-2008,2013-04-03,2015-05-11,4,58,26,False,78,cross-fitted OOF prediction,
+4,train,86,4-D-2008,2016-10-27,2018-10-30,4,58,26,False,78,cross-fitted OOF prediction,
+4,train,88,71-D-2010,2011-04-18,2013-04-03,2,64,26,False,78,cross-fitted OOF prediction,
+4,train,89,71-D-2010,2013-04-03,2015-05-11,2,64,26,False,78,cross-fitted OOF prediction,
+4,train,91,72-D-2010,2011-04-18,2013-04-03,1,62,25,False,78,cross-fitted OOF prediction,
+4,train,92,72-D-2010,2013-04-03,2015-05-11,1,62,25,False,78,cross-fitted OOF prediction,
+4,train,93,8-D-2007,2016-10-27,2018-10-30,3,67,26,False,78,cross-fitted OOF prediction,
+4,train,94,8-P-2007,2016-10-27,2018-10-30,1,62,25,False,78,cross-fitted OOF prediction,
+4,test,2,16-D-2008,2013-04-03,2014-03-26,-1,78,32,False,78,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+4,test,3,16-D-2008,2014-03-26,2015-05-11,-1,78,32,False,78,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+4,test,25,20-D-2008,2013-04-03,2014-03-26,-1,78,32,False,78,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+4,test,26,20-D-2008,2014-03-26,2015-05-11,-1,78,32,False,78,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+4,test,38,23-D-2008,2013-04-03,2014-03-26,-1,78,32,False,78,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+4,test,39,23-P-2008,2013-04-03,2014-03-26,-1,78,32,False,78,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+4,test,43,34-I-2007,2013-04-03,2014-03-26,-1,78,32,False,78,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+4,test,49,4-P-2008,2013-04-03,2014-03-26,-1,78,32,False,78,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+4,test,50,4-P-2008,2014-03-26,2015-05-11,-1,78,32,False,78,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+4,test,51,4-P-2008,2016-10-27,2017-11-20,-1,78,32,False,78,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+4,test,52,16-D-2008,2011-04-18,2013-04-03,-1,78,32,False,78,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+4,test,53,16-D-2008,2013-04-03,2015-05-11,-1,78,32,False,78,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+4,test,70,20-D-2008,2011-04-18,2013-04-03,-1,78,32,False,78,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+4,test,71,20-D-2008,2013-04-03,2015-05-11,-1,78,32,False,78,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+4,test,79,23-D-2008,2011-04-18,2013-04-03,-1,78,32,False,78,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+4,test,87,4-P-2008,2013-04-03,2015-05-11,-1,78,32,False,78,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"
+4,test,90,71-P-2010,2013-04-03,2015-05-11,-1,78,32,False,78,base learner refitted on the whole outer-training partition,"f_train refit, not a training OOF prediction"

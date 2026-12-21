@@ -1,0 +1,1027 @@
+{
+  "purpose": "Per-UNITS-group check of the FWD column remap, with the database's own dictionary rows.",
+  "database": "C:\\Users\\faysac\\AppData\\Local\\Temp\\claude\\s\\714838340110\\scratchpad\\ro\\FIELD_STIFFNESS_FWD_MV.accdb",
+  "database_sha256": "f66d07d7d9b0a668e692c53bdd5a9e9a9db03a01d67688f1e0c8be196592ce64",
+  "total_rows": 1913058,
+  "units_value_counts": {
+    "0": 1095278,
+    "Metric": 604670,
+    "1": 213062,
+    "US": 48
+  },
+  "remap_mapping": {
+    "STRESS_KPA": "SENSOR_OFFSET_X4_MM",
+    "D1": "SENSOR_OFFSET_X5_MM",
+    "D2": "SENSOR_OFFSET_X6_MM",
+    "D3": "SENSOR_OFFSET_X7_MM",
+    "D4": "SENSOR_OFFSET_X8_MM",
+    "D5": "SENSOR_OFFSET_X9_MM",
+    "D6": "SENSOR_OFFSET_X10_MM",
+    "D7": "SURFACE_INFRARED_TEMP_C",
+    "D8": "AIR_TEMP_C",
+    "PLATE_RADIUS_MM": "DEFLECTION_2_MICRONS",
+    "OFF1": "DEFLECTION_3_MICRONS",
+    "OFF2": "DEFLECTION_4_MICRONS",
+    "OFF3": "DEFLECTION_5_MICRONS",
+    "OFF4": "DEFLECTION_6_MICRONS",
+    "OFF5": "DEFLECTION_7_MICRONS",
+    "OFF6": "DEFLECTION_8_MICRONS",
+    "OFF7": "DEFLECTION_9_MICRONS",
+    "OFF8": "DEFLECTION_10_MICRONS"
+  },
+  "remap_is_a_renaming": {
+    "every_target_name_uses_a_distinct_source_column": true,
+    "source_columns_used": 18,
+    "note": "A renaming of distinct columns cannot create or merge rows, so the duplicate counts per group equal the counts before the remap. Invalid-value counts are reported per reading."
+  },
+  "how_to_read": "No pass or fail threshold is applied. Shares are over every row of the group. The stress window share is below 1 because a location is dropped at several load levels, so it is not a test of the layout. The median stress is the check.",
+  "groups": {
+    "0": {
+      "rows": 1095278,
+      "pavement_type_counts": {
+        "Asphalt": 763797,
+        "Concrete": 329465,
+        "Aggregate": 2016
+      },
+      "session_date_min": "1994-03-13",
+      "session_date_max": "2007-11-29",
+      "under_remap": {
+        "rows": 1095278,
+        "stress_median_kpa": 548.0,
+        "stress_p05_p95_kpa": [
+          328.0,
+          971.0
+        ],
+        "share_stress_in_450_700_window": 0.4590688391440347,
+        "plate_radius_median_mm": 150.0,
+        "share_plate_radius_within_1mm_of_150": 0.9996302308637625,
+        "share_offsets_start_at_zero_and_increase": 0.8678837701478529,
+        "share_offsets_match_0_203_305_457_610_914_within_2mm": 0.8267837024024951,
+        "share_basin_non_increasing_over_six_sensors": 0.9113001448034198,
+        "rows_with_a_missing_or_non_numeric_value_in_these_columns": 0,
+        "rows_with_negative_offset_or_deflection_or_non_positive_stress_or_radius": 138163,
+        "top_offset_vectors": {
+          "0,203,305,457,610,914": 905558,
+          "0,-305,305,457,610,914": 138125,
+          "0,184,289,451,597,902": 40741
+        }
+      },
+      "under_dictionary_names": {
+        "rows": 1095278,
+        "stress_median_kpa": 32.0,
+        "stress_p05_p95_kpa": [
+          13.0,
+          87.0
+        ],
+        "share_stress_in_450_700_window": 8.764898044149521e-05,
+        "plate_radius_median_mm": null,
+        "share_plate_radius_within_1mm_of_150": 0.0,
+        "share_offsets_start_at_zero_and_increase": 0.0,
+        "share_offsets_match_0_203_305_457_610_914_within_2mm": 0.0,
+        "share_basin_non_increasing_over_six_sensors": 0.0,
+        "rows_with_a_missing_or_non_numeric_value_in_these_columns": 1095278,
+        "rows_with_negative_offset_or_deflection_or_non_positive_stress_or_radius": 138900,
+        "top_offset_vectors": {
+          "nan,5,76673,396,150,123": 1,
+          "nan,5,76700,389,150,125": 1,
+          "nan,7,76675,601,219,181": 1
+        }
+      },
+      "exact_duplicate_rows_on_all_source_columns": 0,
+      "dictionary_named_columns_not_used_by_the_remap": {
+        "DEFLECTION_1_MICRONS_median": NaN,
+        "SENSOR_OFFSET_X1_to_X3_MM_medians": [
+          NaN,
+          7.0,
+          760701.5
+        ],
+        "RADIUS_PLATE_MM_median": NaN
+      }
+    },
+    "1": {
+      "rows": 213062,
+      "pavement_type_counts": {
+        "Asphalt": 126855,
+        "Concrete": 59625,
+        "Subgrade": 12374,
+        "Base": 11544,
+        "Aggregate": 2664
+      },
+      "session_date_min": "1991-09-23",
+      "session_date_max": "1995-11-29",
+      "under_remap": {
+        "rows": 213062,
+        "stress_median_kpa": 489.0,
+        "stress_p05_p95_kpa": [
+          108.0,
+          960.0
+        ],
+        "share_stress_in_450_700_window": 0.40015112971811023,
+        "plate_radius_median_mm": 150.0,
+        "share_plate_radius_within_1mm_of_150": 0.8919516384902048,
+        "share_offsets_start_at_zero_and_increase": 0.8568867278069294,
+        "share_offsets_match_0_203_305_457_610_914_within_2mm": 0.744628324149778,
+        "share_basin_non_increasing_over_six_sensors": 0.9076653743980625,
+        "rows_with_a_missing_or_non_numeric_value_in_these_columns": 0,
+        "rows_with_negative_offset_or_deflection_or_non_positive_stress_or_radius": 30042,
+        "top_offset_vectors": {
+          "0,203,305,457,610,914": 158652,
+          "0,203,305,-305,610,914": 30042,
+          "0,300,450,600,900,1350": 23697
+        }
+      },
+      "under_dictionary_names": {
+        "rows": 213062,
+        "stress_median_kpa": NaN,
+        "stress_p05_p95_kpa": null,
+        "share_stress_in_450_700_window": 0.0,
+        "plate_radius_median_mm": null,
+        "share_plate_radius_within_1mm_of_150": 0.0,
+        "share_offsets_start_at_zero_and_increase": 0.0,
+        "share_offsets_match_0_203_305_457_610_914_within_2mm": 0.0,
+        "share_basin_non_increasing_over_six_sensors": 0.0,
+        "rows_with_a_missing_or_non_numeric_value_in_these_columns": 213062,
+        "rows_with_negative_offset_or_deflection_or_non_positive_stress_or_radius": 30042,
+        "top_offset_vectors": {
+          "nan,5,46755,98,1162,365": 1,
+          "nan,6,46756,98,1215,386": 1,
+          "nan,1,46725,80,595,214": 1
+        }
+      },
+      "exact_duplicate_rows_on_all_source_columns": 0,
+      "dictionary_named_columns_not_used_by_the_remap": {
+        "DEFLECTION_1_MICRONS_median": NaN,
+        "SENSOR_OFFSET_X1_to_X3_MM_medians": [
+          NaN,
+          7.0,
+          148640.5
+        ],
+        "RADIUS_PLATE_MM_median": NaN
+      }
+    },
+    "Metric": {
+      "rows": 604670,
+      "pavement_type_counts": {
+        "Asphalt": 335926,
+        "Concrete": 263221,
+        "Base": 2142,
+        "Aggregate": 1623,
+        "Subgrade": 1419,
+        "concrete": 210,
+        "PCC": 30,
+        "ASPHALT": 9
+      },
+      "session_date_min": "2004-10-06",
+      "session_date_max": "2025-12-04",
+      "under_remap": {
+        "rows": 604670,
+        "stress_median_kpa": 575.735,
+        "stress_p05_p95_kpa": [
+          361.9891,
+          803.9605
+        ],
+        "share_stress_in_450_700_window": 0.3566259281922371,
+        "plate_radius_median_mm": 149.987,
+        "share_plate_radius_within_1mm_of_150": 0.991228273273025,
+        "share_offsets_start_at_zero_and_increase": 0.9868291795524832,
+        "share_offsets_match_0_203_305_457_610_914_within_2mm": 0.9250103362164487,
+        "share_basin_non_increasing_over_six_sensors": 0.9574214034101245,
+        "rows_with_a_missing_or_non_numeric_value_in_these_columns": 474,
+        "rows_with_negative_offset_or_deflection_or_non_positive_stress_or_radius": 7980,
+        "top_offset_vectors": {
+          "0,203,305,457,610,914": 559326,
+          "0,200,300,450,600,900": 16380,
+          "0,203,305,457,610,762": 16149
+        }
+      },
+      "under_dictionary_names": {
+        "rows": 604670,
+        "stress_median_kpa": 33.782,
+        "stress_p05_p95_kpa": [
+          14.732,
+          82.804
+        ],
+        "share_stress_in_450_700_window": 0.00016703325781004515,
+        "plate_radius_median_mm": 45.262755,
+        "share_plate_radius_within_1mm_of_150": 0.0,
+        "share_offsets_start_at_zero_and_increase": 0.0,
+        "share_offsets_match_0_203_305_457_610_914_within_2mm": 0.0,
+        "share_basin_non_increasing_over_six_sensors": 0.0,
+        "rows_with_a_missing_or_non_numeric_value_in_these_columns": 24236,
+        "rows_with_negative_offset_or_deflection_or_non_positive_stress_or_radius": 577155,
+        "top_offset_vectors": {
+          "-94,4,1385221,563,253,185": 1,
+          "-94,2,1385237,407,160,121": 1,
+          "-94,6,1385223,567,251,184": 1
+        }
+      },
+      "exact_duplicate_rows_on_all_source_columns": 0,
+      "dictionary_named_columns_not_used_by_the_remap": {
+        "DEFLECTION_1_MICRONS_median": 179.578,
+        "SENSOR_OFFSET_X1_to_X3_MM_medians": [
+          -93.708175,
+          2.0,
+          1645908.5
+        ],
+        "RADIUS_PLATE_MM_median": 45.262755
+      }
+    },
+    "US": {
+      "rows": 48,
+      "pavement_type_counts": {
+        "Asphalt": 48
+      },
+      "session_date_min": "2024-03-06",
+      "session_date_max": "2024-03-06",
+      "under_remap": {
+        "rows": 48,
+        "stress_median_kpa": 83.25,
+        "stress_p05_p95_kpa": [
+          56.535000000000004,
+          115.265
+        ],
+        "share_stress_in_450_700_window": 0.0,
+        "plate_radius_median_mm": 5.905,
+        "share_plate_radius_within_1mm_of_150": 0.0,
+        "share_offsets_start_at_zero_and_increase": 1.0,
+        "share_offsets_match_0_203_305_457_610_914_within_2mm": 0.0,
+        "share_basin_non_increasing_over_six_sensors": 1.0,
+        "rows_with_a_missing_or_non_numeric_value_in_these_columns": 0,
+        "rows_with_negative_offset_or_deflection_or_non_positive_stress_or_radius": 0,
+        "top_offset_vectors": {
+          "0,8,12,18,24,36": 48
+        }
+      },
+      "under_dictionary_names": {
+        "rows": 48,
+        "stress_median_kpa": 1.545,
+        "stress_p05_p95_kpa": [
+          0.9535,
+          2.226
+        ],
+        "share_stress_in_450_700_window": 0.0,
+        "plate_radius_median_mm": 45.264931485,
+        "share_plate_radius_within_1mm_of_150": 0.0,
+        "share_offsets_start_at_zero_and_increase": 0.0,
+        "share_offsets_match_0_203_305_457_610_914_within_2mm": 0.0,
+        "share_basin_non_increasing_over_six_sensors": 0.0,
+        "rows_with_a_missing_or_non_numeric_value_in_these_columns": 0,
+        "rows_with_negative_offset_or_deflection_or_non_positive_stress_or_radius": 48,
+        "top_offset_vectors": {
+          "-94,1,1914148,56,9,7": 1,
+          "-94,2,1914149,82,13,11": 1,
+          "-94,3,1914150,112,17,14": 1
+        }
+      },
+      "exact_duplicate_rows_on_all_source_columns": 0,
+      "dictionary_named_columns_not_used_by_the_remap": {
+        "DEFLECTION_1_MICRONS_median": 8.844999999999999,
+        "SENSOR_OFFSET_X1_to_X3_MM_medians": [
+          -93.715056575,
+          2.0,
+          1914147.5
+        ],
+        "RADIUS_PLATE_MM_median": 45.264931485
+      },
+      "customary_unit_conversion_check": {
+        "offsets_median_as_read": [
+          0.0,
+          8.0,
+          12.0,
+          18.0,
+          24.0,
+          36.0
+        ],
+        "offsets_mm_if_inches": [
+          0.0,
+          203.2,
+          304.8,
+          457.2,
+          609.6,
+          914.4
+        ],
+        "plate_radius_mm_if_inches": 150.0,
+        "stress_kpa_if_psi": 574.0,
+        "note": "Read as inches and psi, the remapped US rows match the SI layout of the other groups."
+      }
+    }
+  },
+  "data_dictionary_rows": [
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "SECTION_ID",
+      "FIELD_ALIAS": "Section ID",
+      "FIELD_DESCRIPTION": "SECTION_ID is a unique id composite key to identify each cell construction event by CELL-LANE-YEAR of construction.   From the CELL table.",
+      "UNITS": null,
+      "UNIT_SYSTEM": null
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "CELL",
+      "FIELD_ALIAS": "Cell",
+      "FIELD_DESCRIPTION": "MnROAD Cell Number (test section).   From the testing table.",
+      "UNITS": null,
+      "UNIT_SYSTEM": null
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "LANE",
+      "FIELD_ALIAS": "Lane",
+      "FIELD_DESCRIPTION": "Name of lane (driving, passing, etc.)  From the testing table.",
+      "UNITS": null,
+      "UNIT_SYSTEM": null
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "LANE_SURFACE",
+      "FIELD_ALIAS": "Lane Surface",
+      "FIELD_DESCRIPTION": "Pavement classification for the secton, HmaCell, PccCell, RccCell, CompositeCell,  AggCell.",
+      "UNITS": null,
+      "UNIT_SYSTEM": null
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "BASE_TYPE",
+      "FIELD_ALIAS": "Base Type",
+      "FIELD_DESCRIPTION": "General classification of material lying directly below surface layer",
+      "UNITS": null,
+      "UNIT_SYSTEM": null
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "SUBBASE_TYPE",
+      "FIELD_ALIAS": "Subbase Type",
+      "FIELD_DESCRIPTION": "General classification of material lying directly below base layer",
+      "UNITS": null,
+      "UNIT_SYSTEM": null
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "SUBGRADE_TYPE",
+      "FIELD_ALIAS": "Subgrade Type",
+      "FIELD_DESCRIPTION": "General classification of material supporting subbase/base/surface layers",
+      "UNITS": null,
+      "UNIT_SYSTEM": null
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "SESSION_DATE",
+      "FIELD_ALIAS": "Session Date",
+      "FIELD_DESCRIPTION": "Date testing was conducted",
+      "UNITS": null,
+      "UNIT_SYSTEM": null
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "FACILITY_NAME",
+      "FIELD_ALIAS": "Facility Name",
+      "FIELD_DESCRIPTION": "Location where the test was done.",
+      "UNITS": null,
+      "UNIT_SYSTEM": null
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "UNITS",
+      "FIELD_ALIAS": "Units",
+      "FIELD_DESCRIPTION": "UNITS",
+      "UNITS": null,
+      "UNIT_SYSTEM": null
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "PAVEMENT_TYPE",
+      "FIELD_ALIAS": "Pavement Type",
+      "FIELD_DESCRIPTION": "Surface Type.",
+      "UNITS": null,
+      "UNIT_SYSTEM": null
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "STATION",
+      "FIELD_ALIAS": "Station",
+      "FIELD_DESCRIPTION": "FWD test point",
+      "UNITS": null,
+      "UNIT_SYSTEM": null
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "STATION_ID",
+      "FIELD_ALIAS": "Station ID",
+      "FIELD_DESCRIPTION": "Unique ID assigned to each FWD station (ties to other tables)",
+      "UNITS": null,
+      "UNIT_SYSTEM": null
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "DATE_STATION",
+      "FIELD_ALIAS": "Date Station",
+      "FIELD_DESCRIPTION": "Date of test.  From the testing table.",
+      "UNITS": null,
+      "UNIT_SYSTEM": null
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "TIME_STATION",
+      "FIELD_ALIAS": "Time Station",
+      "FIELD_DESCRIPTION": "Time stationing test was completed.",
+      "UNITS": null,
+      "UNIT_SYSTEM": null
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "COMMENT_STATION",
+      "FIELD_ALIAS": "Comment Station",
+      "FIELD_DESCRIPTION": "General notes and comments",
+      "UNITS": null,
+      "UNIT_SYSTEM": null
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "TEST_SEQUENCE",
+      "FIELD_ALIAS": "Test Sequence",
+      "FIELD_DESCRIPTION": "Order of the testing",
+      "UNITS": null,
+      "UNIT_SYSTEM": null
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "SEQUENCE_NO",
+      "FIELD_ALIAS": "Sequence No",
+      "FIELD_DESCRIPTION": "Number of drop at location",
+      "UNITS": null,
+      "UNIT_SYSTEM": null
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "SLAB_ID",
+      "FIELD_ALIAS": "Slab ID",
+      "FIELD_DESCRIPTION": "Unique ID number given to concrete panels",
+      "UNITS": null,
+      "UNIT_SYSTEM": null
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "TEST_POSITION",
+      "FIELD_ALIAS": "Test Position",
+      "FIELD_DESCRIPTION": "Location within lane",
+      "UNITS": null,
+      "UNIT_SYSTEM": null
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "DROP_ID",
+      "FIELD_ALIAS": "Drop ID",
+      "FIELD_DESCRIPTION": "Drop height (ties to other FWD tables)",
+      "UNITS": null,
+      "UNIT_SYSTEM": null
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "RADIUS_PLATE_MM",
+      "FIELD_ALIAS": "Radius Plate Mm",
+      "FIELD_DESCRIPTION": "Radius of FWD testing plate",
+      "UNITS": "MM",
+      "UNIT_SYSTEM": "SI"
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "SENSOR_OFFSET_X1_MM",
+      "FIELD_ALIAS": "Sensor Offset X1 Mm",
+      "FIELD_DESCRIPTION": "Offset from center of load plate",
+      "UNITS": "MM",
+      "UNIT_SYSTEM": "SI"
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "SENSOR_OFFSET_X2_MM",
+      "FIELD_ALIAS": "Sensor Offset X2 Mm",
+      "FIELD_DESCRIPTION": "Offset from center of load plate",
+      "UNITS": "MM",
+      "UNIT_SYSTEM": "SI"
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "SENSOR_OFFSET_X3_MM",
+      "FIELD_ALIAS": "Sensor Offset X3 Mm",
+      "FIELD_DESCRIPTION": "Offset from center of load plate",
+      "UNITS": "MM",
+      "UNIT_SYSTEM": "SI"
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "SENSOR_OFFSET_X4_MM",
+      "FIELD_ALIAS": "Sensor Offset X4 Mm",
+      "FIELD_DESCRIPTION": "Offset from center of load plate",
+      "UNITS": "MM",
+      "UNIT_SYSTEM": "SI"
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "SENSOR_OFFSET_X5_MM",
+      "FIELD_ALIAS": "Sensor Offset X5 Mm",
+      "FIELD_DESCRIPTION": "Offset from center of load plate",
+      "UNITS": "MM",
+      "UNIT_SYSTEM": "SI"
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "SENSOR_OFFSET_X6_MM",
+      "FIELD_ALIAS": "Sensor Offset X6 Mm",
+      "FIELD_DESCRIPTION": "Offset from center of load plate",
+      "UNITS": "MM",
+      "UNIT_SYSTEM": "SI"
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "SENSOR_OFFSET_X7_MM",
+      "FIELD_ALIAS": "Sensor Offset X7 Mm",
+      "FIELD_DESCRIPTION": "Offset from center of load plate",
+      "UNITS": "MM",
+      "UNIT_SYSTEM": "SI"
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "SENSOR_OFFSET_X8_MM",
+      "FIELD_ALIAS": "Sensor Offset X8 Mm",
+      "FIELD_DESCRIPTION": "Offset from center of load plate",
+      "UNITS": "MM",
+      "UNIT_SYSTEM": "SI"
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "SENSOR_OFFSET_X9_MM",
+      "FIELD_ALIAS": "Sensor Offset X9 Mm",
+      "FIELD_DESCRIPTION": "Offset from center of load plate",
+      "UNITS": "MM",
+      "UNIT_SYSTEM": "SI"
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "SENSOR_OFFSET_X10_MM",
+      "FIELD_ALIAS": "Sensor Offset X10 Mm",
+      "FIELD_DESCRIPTION": "Offset from center of load plate",
+      "UNITS": "MM",
+      "UNIT_SYSTEM": "SI"
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "SURFACE_INFRARED_TEMP_C",
+      "FIELD_ALIAS": "Surface Infrared Temperature C",
+      "FIELD_DESCRIPTION": "Surface infrared temperature in Celsius.",
+      "UNITS": "C",
+      "UNIT_SYSTEM": "SI"
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "AIR_TEMP_C",
+      "FIELD_ALIAS": "Air Temperature C",
+      "FIELD_DESCRIPTION": "Air temp from trailer mounted sensor",
+      "UNITS": "C",
+      "UNIT_SYSTEM": "SI"
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "STRESS_KPA",
+      "FIELD_ALIAS": "Stress Kpa",
+      "FIELD_DESCRIPTION": "Load applied for each sequence",
+      "UNITS": "KPA",
+      "UNIT_SYSTEM": "SI"
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "DEFLECTION_1_MICRONS",
+      "FIELD_ALIAS": "Deflection 1 Microns",
+      "FIELD_DESCRIPTION": "Falling weight deflectometer - Sensor 1 deflection",
+      "UNITS": "MICRON",
+      "UNIT_SYSTEM": "SI"
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "DEFLECTION_2_MICRONS",
+      "FIELD_ALIAS": "Deflection 2 Microns",
+      "FIELD_DESCRIPTION": "Falling weight deflectometer - Sensor 2 deflection",
+      "UNITS": "MICRON",
+      "UNIT_SYSTEM": "SI"
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "DEFLECTION_3_MICRONS",
+      "FIELD_ALIAS": "Deflection 3 Microns",
+      "FIELD_DESCRIPTION": "Falling weight deflectometer - Sensor 3 deflection",
+      "UNITS": "MICRON",
+      "UNIT_SYSTEM": "SI"
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "DEFLECTION_4_MICRONS",
+      "FIELD_ALIAS": "Deflection 4 Microns",
+      "FIELD_DESCRIPTION": "Falling weight deflectometer - Sensor 4 deflection",
+      "UNITS": "MICRON",
+      "UNIT_SYSTEM": "SI"
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "DEFLECTION_5_MICRONS",
+      "FIELD_ALIAS": "Deflection 5 Microns",
+      "FIELD_DESCRIPTION": "Falling weight deflectometer - Sensor 5 deflection",
+      "UNITS": "MICRON",
+      "UNIT_SYSTEM": "SI"
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "DEFLECTION_6_MICRONS",
+      "FIELD_ALIAS": "Deflection 6 Microns",
+      "FIELD_DESCRIPTION": "Falling weight deflectometer - Sensor 6 deflection",
+      "UNITS": "MICRON",
+      "UNIT_SYSTEM": "SI"
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "DEFLECTION_7_MICRONS",
+      "FIELD_ALIAS": "Deflection 7 Microns",
+      "FIELD_DESCRIPTION": "Falling weight deflectometer - Sensor 7 deflection",
+      "UNITS": "MICRON",
+      "UNIT_SYSTEM": "SI"
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "DEFLECTION_8_MICRONS",
+      "FIELD_ALIAS": "Deflection 8 Microns",
+      "FIELD_DESCRIPTION": "Falling weight deflectometer - Sensor 8 deflection",
+      "UNITS": "MICRON",
+      "UNIT_SYSTEM": "SI"
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "DEFLECTION_9_MICRONS",
+      "FIELD_ALIAS": "Deflection 9 Microns",
+      "FIELD_DESCRIPTION": "Falling weight deflectometer - Sensor 9 deflection",
+      "UNITS": "MICRON",
+      "UNIT_SYSTEM": "SI"
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "DEFLECTION_10_MICRONS",
+      "FIELD_ALIAS": "Deflection 10 Microns",
+      "FIELD_DESCRIPTION": "Falling weight deflectometer - Sensor 10 deflection",
+      "UNITS": "MICRON",
+      "UNIT_SYSTEM": "SI"
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "LATITUDE",
+      "FIELD_ALIAS": "Latitude",
+      "FIELD_DESCRIPTION": "Latitude of FWD Station",
+      "UNITS": "DEGREE",
+      "UNIT_SYSTEM": null
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "LONGITUDE",
+      "FIELD_ALIAS": "Longitude",
+      "FIELD_DESCRIPTION": "Longitude of FWD Station",
+      "UNITS": "DEGREE",
+      "UNIT_SYSTEM": null
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "AGE_IN_DAYS",
+      "FIELD_ALIAS": "Age In Days",
+      "FIELD_DESCRIPTION": "Pavement number of days from the Section Start Date to the Test Date.",
+      "UNITS": "DAYS",
+      "UNIT_SYSTEM": null
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "ESALS",
+      "FIELD_ALIAS": "Equivalent Single Axle Load",
+      "FIELD_DESCRIPTION": "Accumulated damage relationship for comparing the effects of axles carrying different loads, from the Section Start Date to the Test Date for this test. Values are Flexible (HmaCell) or Rigid (PccCell, RccCell, CompositeCell) ESALS based on the CELL_TYPE. Daily ESAL, truck and car counts are available in the TRAFFIC_MV.",
+      "UNITS": "ESALS",
+      "UNIT_SYSTEM": null
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "SECTION_START_DATE",
+      "FIELD_ALIAS": "Section Start Date",
+      "FIELD_DESCRIPTION": "Construction Date of the Section.",
+      "UNITS": null,
+      "UNIT_SYSTEM": null
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "SECTION_END_DATE",
+      "FIELD_ALIAS": "Section End Date",
+      "FIELD_DESCRIPTION": "Tear up date of the Section.",
+      "UNITS": null,
+      "UNIT_SYSTEM": null
+    },
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "FIELD_NAME": "ROADWAY_NAME",
+      "FIELD_ALIAS": "Roadway Name",
+      "FIELD_DESCRIPTION": "The Road the section is part of.  Descriptions of the Road and ROAD_ID are in the MNR.ROADS table.",
+      "UNITS": null,
+      "UNIT_SYSTEM": null
+    }
+  ],
+  "table_dictionary_rows": [
+    {
+      "TABLE_NAME": "FIELD_STIFFNESS_FWD_MV",
+      "TABLE_ALIAS": "Falling Weight Deflectometer Data",
+      "DESCRIPTION": "To measure the response of a pavement layer or system to a dynamic load, MnROAD has used a device known as the Falling Weight Deflectometer or \u201cFWD.\u201d Measurements with the FWD have been obtained both routinely (on a monthly or seasonal basis), and also for specific load test studies and sensor response verification.",
+      "SECTION_ID is a unique id composite key to identify each cell c": null,
+      "Field1": null,
+      "Field2": null
+    }
+  ],
+  "dictionary_has_value_legend_for_UNITS": false,
+  "stratified_sample_checks": {
+    "mapping": {
+      "STRESS_KPA": "SENSOR_OFFSET_X4_MM",
+      "D1": "SENSOR_OFFSET_X5_MM",
+      "D2": "SENSOR_OFFSET_X6_MM",
+      "D3": "SENSOR_OFFSET_X7_MM",
+      "D4": "SENSOR_OFFSET_X8_MM",
+      "D5": "SENSOR_OFFSET_X9_MM",
+      "D6": "SENSOR_OFFSET_X10_MM",
+      "D7": "SURFACE_INFRARED_TEMP_C",
+      "D8": "AIR_TEMP_C",
+      "PLATE_RADIUS_MM": "DEFLECTION_2_MICRONS",
+      "OFF1": "DEFLECTION_3_MICRONS",
+      "OFF2": "DEFLECTION_4_MICRONS",
+      "OFF3": "DEFLECTION_5_MICRONS",
+      "OFF4": "DEFLECTION_6_MICRONS",
+      "OFF5": "DEFLECTION_7_MICRONS",
+      "OFF6": "DEFLECTION_8_MICRONS",
+      "OFF7": "DEFLECTION_9_MICRONS",
+      "OFF8": "DEFLECTION_10_MICRONS"
+    },
+    "groups": {
+      "asphalt_OWP_early": {
+        "rows": 40000,
+        "stress_median_kpa": 570.0,
+        "stress_p05_p95_kpa": [
+          359.0,
+          972.0
+        ],
+        "plate_radius_median_mm": 150.0,
+        "share_first_offset_zero_and_increasing": 1.0,
+        "share_basin_non_increasing_D1_to_D6": 0.995625,
+        "d1_median_um_at_reference_load_not_applied": 284.0,
+        "top_offset_vectors": {
+          "0,203,305,457,610,914": 37515,
+          "0,184,289,451,597,902": 1629,
+          "0,203,305,457,610,762": 660
+        }
+      },
+      "asphalt_OWP_recent": {
+        "rows": 40000,
+        "stress_median_kpa": 577.114,
+        "stress_p05_p95_kpa": [
+          362.6786,
+          785.3439
+        ],
+        "plate_radius_median_mm": 149.987,
+        "share_first_offset_zero_and_increasing": 1.0,
+        "share_basin_non_increasing_D1_to_D6": 0.98315,
+        "d1_median_um_at_reference_load_not_applied": 328.676,
+        "top_offset_vectors": {
+          "0,203,305,457,610,914": 40000
+        }
+      },
+      "concrete_center_recent": {
+        "rows": 25117,
+        "stress_median_kpa": 581.9406,
+        "stress_p05_p95_kpa": [
+          371.6421,
+          802.5815
+        ],
+        "plate_radius_median_mm": 149.987,
+        "share_first_offset_zero_and_increasing": 1.0,
+        "share_basin_non_increasing_D1_to_D6": 0.9671537205876498,
+        "d1_median_um_at_reference_load_not_applied": 152.4,
+        "top_offset_vectors": {
+          "0,203,305,457,610,914": 25117
+        }
+      },
+      "concrete_center_early": {
+        "rows": 40000,
+        "stress_median_kpa": 582.0,
+        "stress_p05_p95_kpa": [
+          374.0,
+          990.0
+        ],
+        "plate_radius_median_mm": 150.0,
+        "share_first_offset_zero_and_increasing": 0.996625,
+        "share_basin_non_increasing_D1_to_D6": 0.94785,
+        "d1_median_um_at_reference_load_not_applied": 130.0,
+        "top_offset_vectors": {
+          "0,203,305,457,610,914": 39277,
+          "0,200,300,450,600,900": 372,
+          "0,203,305,457,610,762": 216
+        }
+      }
+    }
+  },
+  "matched_pair_provenance": {
+    "script": "src/fwd_matched_provenance.py",
+    "script_version": "1.0",
+    "timestamp_utc": "2026-12-12T04:30:23Z",
+    "raw_database": "data/raw/mnroad/complete_2026/MnROAD_Complete_Data_2026/FIELD_STIFFNESS_FWD_MV/FIELD_STIFFNESS_FWD_MV.accdb",
+    "opened_with": "pyodbc ReadOnly=1 (never written)",
+    "sha256_before": {
+      "data/processed/model_table.csv": "e41dba6569f5a1761b3944eec10989c08c319dc3544cf1e2f552f95de92ed80a",
+      "data/raw/mnroad/complete_2026/MnROAD_Complete_Data_2026/FIELD_STIFFNESS_FWD_MV/FIELD_STIFFNESS_FWD_MV.accdb": "f66d07d7d9b0a668e692c53bdd5a9e9a9db03a01d67688f1e0c8be196592ce64",
+      "data/raw/mnroad/complete_2026/MnROAD_Complete_Data_2026/MERRA_HUMID_HOUR/MERRA_HUMID_HOUR.accdb": "997bb76b95553d296337a49f29b7ba15886fe7c07189bcb6537346dec47ca308",
+      "data/raw/mnroad/complete_2026/MnROAD_Complete_Data_2026/MERRA_PRECIP_HOUR/MERRA_PRECIP_HOUR.accdb": "761a10b4c9bbe18aea04d3ace90d3a820d343ae1ce2cb92c471bee00a10d0a4c",
+      "data/raw/mnroad/complete_2026/MnROAD_Complete_Data_2026/MERRA_SOLAR_HOUR/MERRA_SOLAR_HOUR.accdb": "02589b8fa6c588863120dee6eab551971cd91ea59d08a5a55beb60a7219fb3fd",
+      "data/raw/mnroad/complete_2026/MnROAD_Complete_Data_2026/MERRA_TEMP_HOUR/MERRA_TEMP_HOUR.accdb": "3851aab53b4a9f88b791c3e4ddc9075ca1e666ad625f119c1d5a0859715f5820",
+      "data/raw/mnroad/complete_2026/MnROAD_Complete_Data_2026/MERRA_WIND_HOUR/MERRA_WIND_HOUR.accdb": "c0b29dc382bc4c36687ac8661ecb7ee672ba7d397964fb643fb040c3236f4335",
+      "data/raw/mnroad/complete_2026/MnROAD_Complete_Data_2026/MnROAD_2026/MnROAD_2026.accdb": "3ddcb650f65da0080503825af5c261a338f474bcea067c0e4fb299479fdea3d9"
+    },
+    "sha256_after": {
+      "data/processed/model_table.csv": "e41dba6569f5a1761b3944eec10989c08c319dc3544cf1e2f552f95de92ed80a",
+      "data/raw/mnroad/complete_2026/MnROAD_Complete_Data_2026/FIELD_STIFFNESS_FWD_MV/FIELD_STIFFNESS_FWD_MV.accdb": "f66d07d7d9b0a668e692c53bdd5a9e9a9db03a01d67688f1e0c8be196592ce64",
+      "data/raw/mnroad/complete_2026/MnROAD_Complete_Data_2026/MERRA_HUMID_HOUR/MERRA_HUMID_HOUR.accdb": "997bb76b95553d296337a49f29b7ba15886fe7c07189bcb6537346dec47ca308",
+      "data/raw/mnroad/complete_2026/MnROAD_Complete_Data_2026/MERRA_PRECIP_HOUR/MERRA_PRECIP_HOUR.accdb": "761a10b4c9bbe18aea04d3ace90d3a820d343ae1ce2cb92c471bee00a10d0a4c",
+      "data/raw/mnroad/complete_2026/MnROAD_Complete_Data_2026/MERRA_SOLAR_HOUR/MERRA_SOLAR_HOUR.accdb": "02589b8fa6c588863120dee6eab551971cd91ea59d08a5a55beb60a7219fb3fd",
+      "data/raw/mnroad/complete_2026/MnROAD_Complete_Data_2026/MERRA_TEMP_HOUR/MERRA_TEMP_HOUR.accdb": "3851aab53b4a9f88b791c3e4ddc9075ca1e666ad625f119c1d5a0859715f5820",
+      "data/raw/mnroad/complete_2026/MnROAD_Complete_Data_2026/MERRA_WIND_HOUR/MERRA_WIND_HOUR.accdb": "c0b29dc382bc4c36687ac8661ecb7ee672ba7d397964fb643fb040c3236f4335",
+      "data/raw/mnroad/complete_2026/MnROAD_Complete_Data_2026/MnROAD_2026/MnROAD_2026.accdb": "3ddcb650f65da0080503825af5c261a338f474bcea067c0e4fb299479fdea3d9"
+    },
+    "all_hashes_identical_before_and_after": true,
+    "trace_method": "(no inference): the surviving interim exports (fwd_sessions.csv, fwd_visits.csv) keep only visit keys\n(SECTION_ID, session date); UNITS, DROP_ID and station identifiers were dropped by the extraction SQL. The raw view still\nholds them. For each endpoint the script takes the raw rows with the same SECTION_ID and SESSION_DATE and re-applies the\npipeline's own recorded rules (config/multiloop.yaml and mnroad_extract.FWD_SQL: stress window, surface layer and\nwheelpath position, at least 3 drops per group, the four required offsets). It then compares the reproduced drop count and\nD0 with the stored visit. Only an exact reproduction is classed TRACED. Plausibility of offsets, stress or dates is never\nused to choose rows.",
+    "join_cardinality": {
+      "model_table_rows_pairs": 95,
+      "matched_triples_rows": 234,
+      "fwd_visits_rows": 18265,
+      "visit_features_rows": 234,
+      "triples_unique_on_cell_and_obsi_date": true,
+      "fwd_visits_has_UNITS_column": false,
+      "interim_exports_retain_session_or_drop_ids": false,
+      "identifiers_in_interim_exports": [
+        "cell (SECTION_ID)",
+        "date",
+        "pavement",
+        "n_drops (drops summed per section-date)"
+      ],
+      "raw_fwd_rows": 1913058,
+      "endpoints": 190,
+      "unique_visits": 127,
+      "t0_endpoints_with_stored_fwd_record": 95,
+      "t1_endpoints_with_stored_fwd_record": 95,
+      "endpoints_by_trace_status": {
+        "TRACED": 190
+      },
+      "endpoints_with_no_candidate_fwd_record_in_raw": 0,
+      "endpoints_with_multiple_candidate_raw_groups": 0,
+      "candidate_raw_groups_per_traced_endpoint": {
+        "1": 190
+      },
+      "endpoints_with_conflicting_UNITS_across_drops": 0,
+      "endpoints_where_units_could_not_be_established": 0
+    },
+    "units_breakdowns": {
+      "endpoint_level": {
+        "denominator": 190,
+        "counts": {
+          "Metric": 190
+        }
+      },
+      "unique_visit_level": {
+        "denominator": 127,
+        "counts": {
+          "Metric": 127
+        }
+      },
+      "pair_level_ordered_t0_t1": {
+        "denominator": 95,
+        "counts": {
+          "(Metric, Metric)": 95
+        }
+      },
+      "note": "MIXED:a+b means drops with more than one UNITS code contributed to that visit. No dominant code is assigned."
+    },
+    "all_190_endpoints_traced": true,
+    "offset_diagnostic": {
+      "purpose": "Descriptive validation diagnostic of the remapped sensor offsets, not a pass rate and not proof of the schema.",
+      "offsets_used": "remapped OFF1..OFF6 (the six offsets that carry deflections D1..D6 under FWD_REMAP)",
+      "standard_mm": [
+        0.0,
+        203.0,
+        305.0,
+        457.0,
+        610.0,
+        914.0
+      ],
+      "guide_inch_positions": [
+        0.0,
+        8.0,
+        12.0,
+        18.0,
+        24.0,
+        36.0
+      ],
+      "rule_order": [
+        "missing_sensor_spacing",
+        "insufficient_information_to_classify",
+        "expected_sensor_offsets",
+        "documented_minus_305mm_or_minus_12in_sensor10",
+        "unmatched_or_nonstandard_spacing"
+      ],
+      "rules": "One category per row, evaluated in this order (so the categories are mutually exclusive and exhaustive).\n\n    Offsets are the six remapped sensor offsets OFF1..OFF6 (the six that carry deflections under the remap).\n      missing_sensor_spacing        any of the six is null\n      insufficient_information      all six present and equal to the guide's INCH positions 0,8,12,18,24,36 (+-0.5). The same\n                                    numbers are not a millimetre spacing, and reading them as inches would assume the meaning of an\n                                    undocumented UNITS code, so the row is not classified\n      expected_sensor_offsets       all six within 2 mm of 0,203,305,457,610,914\n      documented_minus_305mm...     exactly one of the six differs from that standard and it equals -305 mm (+-2): the guide puts\n                                    Sensor 10 at -12 in.\n      unmatched_or_nonstandard      everything else",
+      "by_units": {
+        "0": {
+          "total_rows": 1095278,
+          "categories": {
+            "expected_sensor_offsets": 905558,
+            "documented_minus_305mm_or_minus_12in_sensor10": 138125,
+            "missing_sensor_spacing": 0,
+            "unmatched_or_nonstandard_spacing": 51595,
+            "insufficient_information_to_classify": 0
+          },
+          "descriptive_share_of_rows": {
+            "expected_sensor_offsets": 0.826784,
+            "documented_minus_305mm_or_minus_12in_sensor10": 0.12611,
+            "missing_sensor_spacing": 0.0,
+            "unmatched_or_nonstandard_spacing": 0.047107,
+            "insufficient_information_to_classify": 0.0
+          },
+          "reconciles_to_total": true,
+          "top_unmatched_vectors": {
+            "0,184,289,451,597,902": 40741,
+            "0,203,305,305,610,914": 6489,
+            "0,203,305,457,610,762": 3870
+          }
+        },
+        "1": {
+          "total_rows": 213062,
+          "categories": {
+            "expected_sensor_offsets": 158652,
+            "documented_minus_305mm_or_minus_12in_sensor10": 30042,
+            "missing_sensor_spacing": 0,
+            "unmatched_or_nonstandard_spacing": 24368,
+            "insufficient_information_to_classify": 0
+          },
+          "descriptive_share_of_rows": {
+            "expected_sensor_offsets": 0.744628,
+            "documented_minus_305mm_or_minus_12in_sensor10": 0.141001,
+            "missing_sensor_spacing": 0.0,
+            "unmatched_or_nonstandard_spacing": 0.11437,
+            "insufficient_information_to_classify": 0.0
+          },
+          "reconciles_to_total": true,
+          "top_unmatched_vectors": {
+            "0,300,450,600,900,1350": 23697,
+            "0,203,305,305,610,914": 450,
+            "0,400,450,600,900,1350": 221
+          }
+        },
+        "Metric": {
+          "total_rows": 604670,
+          "categories": {
+            "expected_sensor_offsets": 559326,
+            "documented_minus_305mm_or_minus_12in_sensor10": 4476,
+            "missing_sensor_spacing": 0,
+            "unmatched_or_nonstandard_spacing": 40868,
+            "insufficient_information_to_classify": 0
+          },
+          "descriptive_share_of_rows": {
+            "expected_sensor_offsets": 0.92501,
+            "documented_minus_305mm_or_minus_12in_sensor10": 0.007402,
+            "missing_sensor_spacing": 0.0,
+            "unmatched_or_nonstandard_spacing": 0.067587,
+            "insufficient_information_to_classify": 0.0
+          },
+          "reconciles_to_total": true,
+          "top_unmatched_vectors": {
+            "0,200,300,450,600,900": 16380,
+            "0,203,305,457,610,762": 16149,
+            "0,305,457,610,762,914": 3762
+          }
+        },
+        "US": {
+          "total_rows": 48,
+          "categories": {
+            "expected_sensor_offsets": 0,
+            "documented_minus_305mm_or_minus_12in_sensor10": 0,
+            "missing_sensor_spacing": 0,
+            "unmatched_or_nonstandard_spacing": 0,
+            "insufficient_information_to_classify": 48
+          },
+          "descriptive_share_of_rows": {
+            "expected_sensor_offsets": 0.0,
+            "documented_minus_305mm_or_minus_12in_sensor10": 0.0,
+            "missing_sensor_spacing": 0.0,
+            "unmatched_or_nonstandard_spacing": 0.0,
+            "insufficient_information_to_classify": 1.0
+          },
+          "reconciles_to_total": true,
+          "top_unmatched_vectors": {}
+        }
+      },
+      "rows_with_null_UNITS": 0,
+      "total_rows_all_codes": 1913058
+    }
+  }
+}

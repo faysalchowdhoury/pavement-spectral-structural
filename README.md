@@ -1,6 +1,6 @@
 # pavement-spectral-structural
 
-Reproducible pipeline and manuscript for *Empirical Benchmarking and Confounding Audit of Spectral-Structural Residual Decomposition for Joint Pavement Stiffness and Tire-Pavement Noise Prediction*.
+Reproducible pipeline and manuscript for *Empirical Benchmarking and Confounding Audit of Residual Decomposition for Paired Pavement Deflection and Tire-Pavement Noise Prediction*.
 
 The study is predictive only. Its main result is negative: a two-stage spectral-structural residual decomposition does not improve on ridge regression on the public MnROAD cohort.
 

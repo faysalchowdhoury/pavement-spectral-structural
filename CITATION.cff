@@ -1,6 +1,6 @@
 cff-version: 1.2.0
 message: "If you use this software, please cite it as below."
-title: "pavement-spectral-structural: Empirical Benchmarking and Confounding Audit of Spectral-Structural Residual Decomposition for Joint Pavement Stiffness and Tire-Pavement Noise Prediction"
+title: "pavement-spectral-structural: Empirical Benchmarking and Confounding Audit of Residual Decomposition for Paired Pavement Deflection and Tire-Pavement Noise Prediction"
 type: software
 authors:
   - family-names: "Chowdhoury"

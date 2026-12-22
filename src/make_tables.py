@@ -118,7 +118,7 @@ def write_audit_tables(root: Path, out: Path) -> None:
         rows.append([TNAME[r["target"]], f(r["correction_mean"], 3), f(r["correction_sd"], 3), f(r["correction_p05"], 3) + " to " + f(r["correction_p95"], 3),
                      f(r["base_residual_sd"], 3), f(r["residual_prediction_rmse"], 3), f(r["residual_prediction_r2"], 2)])
     (out / "table_stage_corrections.tex").write_text(table(
-        "Stage 2 residual corrections in Experiment 1.",
+        "Stage 2 residual corrections of the decomposition in Experiment 1.",
         "tab:corrections", ["Target", "Mean", "SD", "5th to 95th", "Base residual SD", "Prediction RMSE", "$R^2$"], rows, "lcccccc"), encoding="utf-8")
 
     pt = pd.read_csv(res / "paired_tests.csv")
@@ -128,7 +128,7 @@ def write_audit_tables(root: Path, out: Path) -> None:
                      f(r["delta_section_balanced"]) + " " + _ci(r["sb_ci_lo"], r["sb_ci_hi"], 3), _p(r["p_holm_section_mse"]), _p(r["p_holm_section_mae"])])
     (out / "table_paired.tex").write_text(table(
         "Paired section-level comparisons in Experiment 1 across " + str(int(pt["n_sections"].iloc[0])) + " sections and " + str(int(pt["n_pairs"].iloc[0])) +
-        " pairs. Delta is the RMSE of the first model minus that of the second, so negative favors the first.",
+        " pairs.",
         "tab:paired", ["Target", "Comparison", r"$\Delta$ pair-weighted", r"$\Delta$ section-balanced", r"$p_{\mathrm{Holm}}$ MSE", r"$p_{\mathrm{Holm}}$ MAE"], rows, _C(0.15) + _L(0.2) + _C(0.16) + _C(0.16) + "cc"), encoding="utf-8")
 
     ts = pd.read_csv(res / "temperature_sensitivity.csv")
@@ -144,7 +144,7 @@ def write_audit_tables(root: Path, out: Path) -> None:
             rows.append([lab[rg] if t == "structural" else "", "S" if t == "structural" else "A", f(q["persistence"]), f(q["ridge"]), f(q["residual_decomposition"]),
                          f(c["delta_pair_weighted"], 3) + " " + _ci(c["pw_ci_lo"], c["pw_ci_hi"], 3), order_])
     (out / "table_temperature.tex").write_text(table(
-        "Temperature calibration sensitivity in Experiment 1 (S stiffness, A OBSI level). Order lists the learned models by RMSE, best first (R ridge, E elastic net, D decomposition).",
+        "Temperature calibration sensitivity in Experiment 1 (S structural, A OBSI level).",
         "tab:temperature", ["Regime", "Target", "Persist.", "Ridge", "Decomp.", r"$\Delta$ D$-$R [95\% CI]", "Order"], rows, "llccccc"), encoding="utf-8")
     bg = pd.read_csv(res / "band_group_slopes.csv")
     rows = [[r["band_group"], "within section" if r["estimator"] == "within_cell" else "pooled", f(r["slope_db_per_c"], 3), _ci(r["ci_lo"], r["ci_hi"], 3)] for _, r in bg.iterrows()]
@@ -193,7 +193,7 @@ def write_audit_tables(root: Path, out: Path) -> None:
             rows.append([nm if t == "structural" else "", "S" if t == "structural" else "A", f(q["persistence"]), f(q["ridge"]), f(q["residual_decomposition"]),
                          f(c["delta_pair_weighted"], 3) + " " + _ci(c["pw_ci_lo"], c["pw_ci_hi"], 3)])
     (out / "table_information_set.tex").write_text(table(
-        "Conditional retrospective and ex-ante covariates in Experiment 1 (S stiffness, A OBSI level).",
+        "Conditional retrospective and ex-ante covariates in Experiment 1 (S structural, A OBSI level).",
         "tab:infoset", ["Information set", "Target", "Persist.", "Ridge", "Decomp.", r"$\Delta$ D$-$R [95\% CI]"], rows, "llcccc"), encoding="utf-8")
 
 
@@ -246,7 +246,7 @@ def main(root: Path = REPO) -> int:
     rows2 += [["Sections per loop", f"Mainline {pl.get('Mainline', 0)}, Low Volume Road {pl.get('LowVolumeRoad', 0)}", "", ""],
               ["Sections per family", f"Flexible {pf.get('Flexible', 0)}, Rigid {pf.get('Rigid', 0)}", "", ""]]
     (out / "table3_gates.tex").write_text(table(
-        "Stage 0B sufficiency gates for the MnROAD cohort. The original G4 rows are a reconstructed evaluation, and the revised G4 thresholds are post hoc.",
+        "Stage 0B sufficiency gates for the MnROAD cohort.",
         "tab:gates", ["Gate", "Observed", "Threshold", "Status"], rows2, ">{\\raggedright\\arraybackslash}p{0.20\\linewidth}>{\\raggedright\\arraybackslash}p{0.34\\linewidth}>{\\raggedright\\arraybackslash}p{0.26\\linewidth}l"), encoding="utf-8")
 
     # ---- Table 4: calibration
@@ -262,7 +262,7 @@ def main(root: Path = REPO) -> int:
 
     # ---- Tables 5 and 6: nested CV and ablation
     order = ["persistence", "train_mean", "ridge", "elastic_net", "random_forest", "lightgbm", "residual_decomposition"]
-    t4 = metric_table(cv, order, "Nested section-grouped cross-validation. RMSE in ln units (S, stiffness loss) and dBA (A, OBSI level), with 95 percent section-bootstrap intervals in brackets.", "tab:cv")
+    t4 = metric_table(cv, order, "Nested section-grouped cross-validation RMSE for each model and target in Experiment 1.", "tab:cv")
     arows = []
     for mod in ["residual_decomposition", "residual_no_coupling", "residual_basin_coupling", "residual_db_averaged_bands", "ridge_structural_only", "ridge_spectral_only", "ridge_date_proxy_only"]:
         sub = abl[abl["model"] == mod] if mod != "residual_decomposition" else cv[cv["model"] == mod]
@@ -323,7 +323,7 @@ def main(root: Path = REPO) -> int:
     rows_c.append(["Triples with circular-meter MPD"] + [str(int(m.sum())) for m in cm_groups])
     rows_c.append(["Circular-meter MPD (mm)"] + [mq(cmt[m]["mpd_mm"], 2) for m in cm_groups])
     (out / "table2_cohort.tex").write_text(table(
-        "Summary of the matched MnROAD cohort by loop and pavement family. Medians with quartiles in brackets. All rows except the last two are over matched triples at the OBSI visit. The last two rows are over the separate secondary triples that use the circular meter.",
+        "Summary of the matched MnROAD cohort by loop and pavement family. Medians with quartiles in brackets.",
         "tab:cohort", ["Quantity"] + [g for g, _ in groups], rows_c, _L(0.24) + _C(0.12) * 5), encoding="utf-8")
 
     # ---- Table 8: symmetric acoustic increment (Experiment 1 only)

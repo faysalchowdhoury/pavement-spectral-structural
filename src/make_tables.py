@@ -314,8 +314,16 @@ def main(root: Path = REPO) -> int:
                         ("OBSI 2000 Hz and above (dBA)", "L_high_raw", 1), ("Van macrotexture depth (mm)", "macrotexture_mm", 2),
                         ("Section age (years)", "age_yr", 1), ("Cumulative ESAL ($10^6$)", "esal_m", 2)):
         rows_c.append([lab] + [mq(tv[m][col], d) for _, m in groups])
+    # secondary triples (FWD, OBSI, circular-meter MPD): a separate matching, so it gets its own count row
+    cmt = pd.read_csv(proc / "matched_triples_circular_meter.csv", dtype={"cell": str})
+    cmv = pd.read_csv(proc / "texture_cm_visits.csv", dtype={"cell": str})[["rec_id", "mpd_mm"]]
+    cmt = cmt.merge(cmv, left_on="mpd_rec", right_on="rec_id", how="left")
+    cm_groups = [cmt["family"] == "Flexible", cmt["family"] == "Rigid", cmt["loop"] == "Mainline",
+                 cmt["loop"] == "LowVolumeRoad", cmt["cell"].notna()]
+    rows_c.append(["Triples with circular-meter MPD"] + [str(int(m.sum())) for m in cm_groups])
+    rows_c.append(["Circular-meter MPD (mm)"] + [mq(cmt[m]["mpd_mm"], 2) for m in cm_groups])
     (out / "table2_cohort.tex").write_text(table(
-        "Summary of the matched MnROAD cohort by loop and pavement family. Medians with quartiles in brackets, over matched triples at the OBSI visit.",
+        "Summary of the matched MnROAD cohort by loop and pavement family. Medians with quartiles in brackets. All rows except the last two are over matched triples at the OBSI visit. The last two rows are over the separate secondary triples that use the circular meter.",
         "tab:cohort", ["Quantity"] + [g for g, _ in groups], rows_c, _L(0.24) + _C(0.12) * 5), encoding="utf-8")
 
     # ---- Table 8: symmetric acoustic increment (Experiment 1 only)
